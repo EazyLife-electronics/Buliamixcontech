@@ -76,8 +76,8 @@
     const b = e.target.closest("[data-go]");
     if (!b) return;
     const id = b.dataset.go;
-    if (id === "cart") $("open").click();
-    else if (id === "account") $("acct").click();
+    if (id === "cart") document.dispatchEvent(new CustomEvent("buliamix:open-cart"));
+    else if (id === "account") document.dispatchEvent(new CustomEvent("buliamix:open-account"));
     else show(id);
   });
   $("q").addEventListener("focus", () => show("shop"));
