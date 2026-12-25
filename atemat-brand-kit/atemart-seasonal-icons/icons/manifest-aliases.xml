@@ -1,0 +1,81 @@
+<!-- Paste inside <application>. Enable only one launcher entry at a time. -->
+<activity-alias android:name=".Icon_christmas" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_christmas" android:roundIcon="@mipmap/ic_launcher_christmas">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_newyear" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_newyear" android:roundIcon="@mipmap/ic_launcher_newyear">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_easter" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_easter" android:roundIcon="@mipmap/ic_launcher_easter">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_ramadan" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_ramadan" android:roundIcon="@mipmap/ic_launcher_ramadan">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_eid_fitr" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_eid_fitr" android:roundIcon="@mipmap/ic_launcher_eid_fitr">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_eid_adha" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_eid_adha" android:roundIcon="@mipmap/ic_launcher_eid_adha">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_islamic_new_year" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_islamic_new_year" android:roundIcon="@mipmap/ic_launcher_islamic_new_year">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_mawlid" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_mawlid" android:roundIcon="@mipmap/ic_launcher_mawlid">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_independence" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_independence" android:roundIcon="@mipmap/ic_launcher_independence">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_democracy" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_democracy" android:roundIcon="@mipmap/ic_launcher_democracy">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_workers" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_workers" android:roundIcon="@mipmap/ic_launcher_workers">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_children" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_children" android:roundIcon="@mipmap/ic_launcher_children">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_valentine" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_valentine" android:roundIcon="@mipmap/ic_launcher_valentine">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_womens_day" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_womens_day" android:roundIcon="@mipmap/ic_launcher_womens_day">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_mothers_day" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_mothers_day" android:roundIcon="@mipmap/ic_launcher_mothers_day">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_fathers_day" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_fathers_day" android:roundIcon="@mipmap/ic_launcher_fathers_day">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_blackfriday" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_blackfriday" android:roundIcon="@mipmap/ic_launcher_blackfriday">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_halloween" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_halloween" android:roundIcon="@mipmap/ic_launcher_halloween">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_football_ng" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_football_ng" android:roundIcon="@mipmap/ic_launcher_football_ng">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>
+<activity-alias android:name=".Icon_flash_sale" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true"
+    android:icon="@mipmap/ic_launcher_flash_sale" android:roundIcon="@mipmap/ic_launcher_flash_sale">
+  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity-alias>

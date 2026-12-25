@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ÀtẹMart – Admin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#064B29">
+<link rel="icon" href="atemat-brand-kit/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="atemat-brand-kit/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="atemat-brand-kit/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--g:#087A32;--o:#F15A24;--bg:#f6f7f4;--card:#fff;--ink:#16221a;--mut:#5b6a5f;--line:#dfe5dc;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--g:#9AD83C;--o:#FF7900;--bg:#0e1710;--card:#16231a;--ink:#eef4ec;--mut:#9db0a1;--line:#27382b;--on:#064B29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.w{max-width:900px;margin:auto;padding:16px}
+h1{color:var(--g);font-size:22px;margin:0}
+h2{font-size:18px;margin:24px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:2px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--g);background:var(--g);color:var(--on);padding:9px 14px;font-weight:600}
+button.sec{background:none;color:var(--g)}
+button.del{background:none;color:var(--o);border-color:var(--o)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:8px;margin-top:14px}
+.err{color:var(--o);font-size:14px;min-height:1em}
+code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all;user-select:all}
+.shoplink{color:var(--g);font-weight:600;text-decoration:none;padding:9px 6px}
+.kwb{padding:3px 10px;font-size:13px;margin:2px;border-radius:999px}
+.mq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}
+.mq select{width:auto;max-width:100%;margin:0;flex:1;min-width:140px}
+[hidden]{display:none!important}
+.lnk{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border:1px solid var(--g);border-radius:999px;color:var(--g);text-decoration:none;font-weight:600;font-size:14px}
+.chipb{padding:6px 12px;font-size:14px;margin:0 6px 8px 0;border-radius:999px;background:none;color:var(--g)}
+.chipb.on{background:var(--g);color:var(--on)}
+#statusChips{margin:6px 0 4px}
+.trw{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
+.trw input{margin:0}
+.trw button{padding:9px 14px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:10000;max-width:90vw;font-size:14px;text-align:center}
+.tabs{flex-wrap:wrap}
+.bdg{display:inline-block;padding:1px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.bdg.ok{color:var(--g);border-color:var(--g)}.bdg.warn{color:#b45309;border-color:#b45309}.bdg.bad{color:#b91c1c;border-color:#b91c1c}
+@media (prefers-color-scheme:dark){.bdg.warn{color:#fbbf24;border-color:#fbbf24}.bdg.bad{color:#f87171;border-color:#f87171}}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.acts select{width:auto;margin:0;max-width:100%}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:18px;width:min(420px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+:focus-visible{outline:3px solid #f9a61a;outline-offset:2px}
+button{min-height:44px}
+.chipb{min-height:40px}
+.lnk{padding:10px 14px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;flex:none}
+.cnt{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#c2410c;color:#fff;font-size:12px;line-height:20px}
+.ocard>summary{list-style:none;cursor:pointer;display:grid;gap:6px}
+.ocard>summary::-webkit-details-marker{display:none}
+.ocard>summary::after{content:"Show details ▾";color:var(--g);font-size:13px;font-weight:600}
+.ocard[open]>summary::after{content:"Hide details ▴"}
+.ocard[open]>summary{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.otop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ototal{font-weight:700;white-space:nowrap}
+.omid{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><h1>ÀtẹMart Admin</h1><div style="display:flex;gap:8px;align-items:center"><a class="shoplink" href="./">← Shop</a><button class="sec" id="out" hidden>Sign out</button></div></div>
+
+<div id="toast" role="status" hidden></div>
+<dialog id="clientDlg" aria-labelledby="cdT"><h2 id="cdT" style="margin:0 0 10px">Edit customer</h2>
+<label for="cdN">Name</label><input id="cdN" maxlength="120">
+<label for="cdS">Shop name</label><input id="cdS" maxlength="120">
+<label for="cdA">Address</label><textarea id="cdA" rows="3" maxlength="500"></textarea>
+<div class="mut">Phone <strong id="cdP"></strong> cannot be changed. To use another number, add the customer again.</div>
+<div class="err" id="cdE" role="status"></div>
+<div class="acts"><button type="button" id="cdSave">Save</button><button type="button" class="sec" id="cdCancel">Cancel</button><button type="button" class="del" id="cdDel" style="margin-left:auto">Delete customer</button></div></dialog>
+<dialog id="blockDlg" aria-labelledby="bdT"><h2 id="bdT" style="margin:0 0 10px">Block customer</h2>
+<p id="bdWho" class="mut"></p>
+<label for="bdR">Reason (only admins see this)</label><textarea id="bdR" rows="3" maxlength="300" placeholder="e.g. Fake details, repeated registration"></textarea>
+<div class="acts"><button type="button" class="del" id="bdGo">Block</button><button type="button" class="sec" id="bdCancel">Cancel</button></div></dialog>
+<div id="adminBootError" class="card err" role="alert" hidden style="margin-top:12px"></div>
+<section id="login" class="card" style="margin-top:20px;max-width:420px">
+<p>Sign in with Google or your email. You can also create an account here.</p>
+<button id="in">Sign in or create account</button>
+</section>
+
+<section id="gate" class="card" style="margin-top:20px;max-width:520px" hidden>
+<p id="gt"></p>
+<div id="gb"></div>
+</section>
+
+<section id="app" hidden>
+<div class="tabs"><button id="t0">Overview</button><button class="sec" id="t1">Products</button><button class="sec" id="t2">Orders</button><button class="sec" id="t3">Customers</button><button class="sec" id="t4">Staff</button><button class="sec" id="t5">Inventory</button><button class="sec" id="t11">Stock network</button><button class="sec" id="t6">Purchases</button><button class="sec" id="t12">Supplier transit</button><button class="sec" id="t7">Reports</button><button class="sec" id="t10">Accounts &amp; Finance</button><button class="sec" id="t13">Staff cash</button><button class="sec" id="t8">Payment accounts</button><button class="sec" id="t9">Theme manager</button><button class="sec" id="t14">Media manager</button></div>
+
+<div id="th" hidden><h2>Theme &amp; Experience Manager</h2><div id="themeManager" class="mut">Loading theme controls…</div></div>
+<div id="mm" hidden><h2>Media manager</h2><p class="mut">Browse ÀtẹMart ImageKit files, check product references and safely remove unused or retired media. Usage checks cover product photos and 360° links.</p><div class="card"><div class="two"><div><label for="mediaManagerFolder">Folder</label><select id="mediaManagerFolder"><option value="all">All ÀtẹMart folders</option><option value="/atemart-hub/products/">Products</option><option value="/atemart-hub/general/">General</option><option value="/atemart-hub/spins/">Processed 360° views</option><option value="/atemart-hub/spin-videos/">Source 360° videos</option></select></div><div><label for="mediaManagerSearch">Search files</label><input id="mediaManagerSearch" type="search" placeholder="Filename or folder"></div></div><div class="item"><span id="mediaManagerStatus" class="mut" role="status">Open this tab to load your ImageKit library.</span><button type="button" class="sec" id="mediaManagerRefresh">Refresh library</button></div></div><div class="item" style="gap:10px;flex-wrap:wrap;margin:12px 0"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mediaManagerSelectVisible"> Select visible</label><span id="mediaManagerSelectionCount" class="mut">0 selected</span><button type="button" class="del" id="mediaManagerBulkDelete" disabled>Delete selected</button></div><div id="mediaManagerGrid" class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"></div></div>
+<div id="dv"><h2>Business overview</h2><p class="mut">Live sales and operations snapshot. Sales totals count confirmed, out-for-delivery and delivered orders.</p><div id="dashMetrics" class="two"></div><div class="card"><h2 style="margin-top:0">Best-selling products</h2><div id="dashProducts" class="mut">Waiting for order data…</div></div><div class="card"><h2 style="margin-top:0">Sales by staff</h2><div id="dashStaff" class="mut">Waiting for order data…</div></div><div class="card"><h2 style="margin-top:0">Stock intelligence</h2><p class="mut">Reorder suggestions use the last 30 days of confirmed sales and current recorded stock. Suggestions are estimates, not purchase orders.</p><div id="dashStockInsights" class="mut">Loading stock insights…</div></div></div>
+
+<div id="pv">
+<button id="addNew" type="button" style="margin-top:14px">+ Add a product</button>
+<h2 id="ft" hidden>Add a product</h2>
+<form class="card" id="f" hidden>
+<label for="nm">Name</label><input id="nm" required placeholder="Rice, 50kg bag">
+<div class="two">
+<div><label for="ct">Category</label><input id="ct" required placeholder="Grains"></div>
+<div><label for="un">Unit (singular, e.g. bag)</label><input id="un" required placeholder="bag"></div>
+</div>
+<label>Price breaks: the price per unit when a customer buys at least this quantity</label>
+<div id="tierRows"></div>
+<button type="button" class="sec" id="addTier" style="margin-bottom:6px">+ Add price break</button>
+<div class="err" id="tierWarn" role="status"></div>
+<label for="de">Description (shown on the product page)</label>
+<textarea id="de" rows="4" maxlength="1500" placeholder="Parboiled long-grain rice, 50kg bag. Clean and stone-free. Good for shops and restaurants."></textarea>
+<label for="sk">Search keywords and alternative names (comma-separated)</label>
+<input id="sk" placeholder="e.g. soda, fizzy drink, coke, carbonated drink">
+<div class="mut" style="margin:-4px 0 6px">Add words customers may search for even when they are not in the product name.</div>
+<button type="button" class="sec" id="skSuggest" style="margin-bottom:6px">Suggest keywords</button><div id="skIdeas" class="mut" style="margin-bottom:10px"></div>
+<label for="photoFiles">Upload product photos from your phone or computer (up to 6 total)</label>
+<input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
+<div class="mut" id="photoPreview">Choose up to 6 images. The first image will be the main product photo.</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px">
+<button type="button" class="sec" id="uploadPhotos">Upload selected photos</button>
+<button type="button" class="sec" id="browseMedia">Choose from media library</button>
+<span class="mut" id="uploadStatus" role="status"></span>
+</div>
+<label for="im">Uploaded photo links (first is main, up to 6). You can also paste HTTPS links.</label>
+<textarea id="im" rows="3" placeholder="Uploaded ImageKit links will appear here"></textarea>
+<div id="savedImagePreview" class="mut" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"></div>
+<label for="spinVideos">360° view (optional): choose 1 to 3 videos, one full turn each, level view first</label>
+<input id="spinVideos" type="file" accept="video/*" multiple>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px"><button type="button" class="sec" id="uploadSpinVideos">Upload 360° videos</button><button type="button" class="sec" id="browseSpinMedia">Choose processed 360° view from library</button><span class="mut" id="spinVideoStatus" role="status">Source videos are processed in your browser and are not stored in ImageKit. Only the finished 360° file is uploaded.</span></div>
+<div id="spinVideoSelection" class="mut" style="margin:4px 0 10px"></div>
+<label for="spinUrl">360° file link (clear this to remove the view)</label><input id="spinUrl" type="url">
+<label for="em2">Emoji (shown when there is no photo)</label><input id="em2" placeholder="🌾">
+<label><input id="pk" type="checkbox" style="width:auto;margin-right:6px">Price by packs (each full pack gets its own price)</label>
+<div class="mut" id="packPreview" style="margin:-2px 0 10px"></div>
+<label><input id="st" type="checkbox" checked style="width:auto;margin-right:6px">In stock</label>
+<div class="err" id="ferr" role="status"></div>
+<button type="submit" id="fs">Save product</button>
+<button type="button" class="sec" id="fc">Cancel</button>
+</form>
+<details id="missBox" class="card" hidden><summary><strong id="missT">Searches with no results</strong></summary>
+<p class="mut">What shoppers typed but did not find. Pick the product they probably meant and add their word to it, so next time it is found.</p><div id="missL"></div></details>
+<section class="card" id="productBulkTools">
+<strong>Bulk product management</strong>
+<p class="mut">Download a template, import an Excel/CSV catalogue with a review before saving, or export your current products.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+<button type="button" class="sec" id="bulkTemplate">Download Excel template</button>
+<button type="button" class="sec" id="bulkExport">Export products (.xlsx)</button>
+</div>
+<label for="bulkFile">Import products from Excel (.xlsx) or CSV (.csv)</label>
+<input id="bulkFile" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+<div id="bulkStatus" class="mut" role="status" aria-live="polite">Use a product ID from an export to update that product. Leave ID blank to add a new product.</div>
+<div id="bulkPreview" class="mut"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" id="bulkApply" disabled>Import valid rows</button><button type="button" class="sec" id="bulkCancel" hidden>Clear preview</button></div>
+</section>
+<section class="card" id="adminBusinessCatalogue" style="margin:12px 0">
+<strong>Business catalogue for buyers</strong>
+<p class="mut">Create a branded PDF catalogue with product photos (or emoji where no photo exists), or a clean Excel price list without images or emoji.</p>
+<div class="acts"><button type="button" class="sec" id="adminCataloguePdf">Export PDF catalogue</button><button type="button" class="sec" id="adminCatalogueExcel">Export Excel price list</button></div>
+<div class="mut" id="adminCatalogueStatus" role="status" aria-live="polite"></div>
+</section>
+<h2>Your products</h2>
+<label for="productManagerSearch">Search products by name, category, brand or keyword</label>
+<input id="productManagerSearch" type="search" placeholder="Try: soda, indomi, rice under 50000, out of stock…">
+<div id="productManagerCount" class="mut" aria-live="polite"></div>
+<div id="pl"></div>
+</div>
+
+<div id="cv" hidden><h2>Customers</h2>
+<label for="clientSearch">Search customers</label>
+<input id="clientSearch" type="search" placeholder="Name, shop, phone, address, salesman…">
+<label for="clientSalesman">Salesman</label>
+<select id="clientSalesman"><option value="">All salesmen</option></select>
+<div id="clientChips"></div><div id="clientCount" class="mut" aria-live="polite"></div><div id="clientList"></div></div>
+
+<div id="iv" hidden><h2>Inventory</h2><p class="mut">Private stock control and movement history.</p></div>
+<div id="pu" hidden><h2>Purchases &amp; Suppliers</h2></div>
+<div id="sn" hidden><h2>Warehouse &amp; salesperson stock</h2><p class="mut">Manage warehouse holdings, salesperson custody, approved transfers, returns and stock in transit.</p></div>
+<div id="supTransit" hidden><h2>Supplier orders &amp; stock in transit</h2><p class="mut">Track supplier commitments, ownership transfer, prepayments, credit and partial warehouse receipts.</p></div>
+<div id="rp" hidden><h2>Reports</h2></div>
+<div id="fn" hidden><h2>Finance &amp; business control</h2><p class="mut">Financial position, expenses, liabilities and business health.</p></div>
+<div id="sc" hidden><h2>Salesperson cash accountability</h2><p class="mut">Verify customer collections before they affect order balances. Record physical remittances separately so cash held by staff is never mistaken for money already received by the business.</p><div id="staffCashPanel"><div id="staffCashSummary"></div><h3>Collections awaiting verification</h3><div id="staffCashPending"></div><h3>Verified cash held by salespeople</h3><div id="staffCashBalances"></div><h3>Record cash remittance to the business</h3><form id="staffRemitForm" class="card"><label for="staffRemitPerson">Salesperson</label><select id="staffRemitPerson" required><option value="">Choose salesperson</option></select><label for="staffRemitAmount">Amount physically received (₦)</label><input id="staffRemitAmount" type="number" min="0.01" step="0.01" required><label for="staffRemitAccount">Received into</label><select id="staffRemitAccount"><option value="cash_on_hand">Cash on hand</option><option value="bank">Bank</option><option value="pos_clearing">POS / card clearing</option><option value="other_cash">Other cash</option></select><label for="staffRemitReference">Receipt / deposit reference</label><input id="staffRemitReference" maxlength="120"><button id="staffRemitSave" type="submit">Verify and record remittance</button></form><h3>Remittance history</h3><div id="staffRemitHistory"></div><h3>Reviewed collection history</h3><div id="staffCashHistory"></div></div></div>
+<div id="ba" hidden><h2>Official bank transfer accounts</h2><p class="mut">These details are displayed publicly to customers who choose bank transfer. Use only ÀtẹMart business accounts. Changes affect new orders; existing orders keep their saved account snapshot.</p><div id="bankAccountEditor" class="card">Loading payment account settings…</div></div>
+
+<div id="sv" hidden><h2>Staff</h2>
+<p class="mut">People request access on the staff page (<code>staff.html</code>) after signing in. Approve them here and choose their role.</p>
+<div id="stL"></div></div>
+
+<div id="ov" hidden><h2>Orders</h2>
+<div class="tabs" style="margin:8px 0 12px"><button type="button" id="ordersActive">Active orders <span class="cnt" id="activeOrderCount">0</span></button><button type="button" class="sec" id="ordersArchive">Order archive <span class="cnt" id="archiveOrderCount">0</span></button></div>
+<label for="orderSearch">Search orders</label><input id="orderSearch" type="search" placeholder="Name, phone, tracking code or item…">
+<div class="two"><div><label for="orderFrom">From date</label><input id="orderFrom" type="date"></div><div><label for="orderTo">To date</label><input id="orderTo" type="date"></div></div>
+<div class="item"><button type="button" class="sec" id="clearOrderDates">Clear dates</button><span class="mut" id="orderModeHint">Orders needing attention</span></div>
+<div id="statusChips"></div><div id="orderCount" class="mut" aria-live="polite"></div><div id="ol"></div></div>
+</section>
+</div>
+
+<script>
+(function(){
+  var started = false;
+  window.addEventListener("error", function(e){
+    var box = document.getElementById("adminBootError");
+    if (box) { box.hidden = false; box.textContent = "Admin page error: " + (e.message || "A script failed to load.") + " Reload this page and share this message."; }
+  }, true);
+  window.addEventListener("unhandledrejection", function(e){
+    var box = document.getElementById("adminBootError");
+    if (box) { box.hidden = false; box.textContent = "Admin startup error: " + ((e.reason && e.reason.message) || String(e.reason || "Unknown error")); }
+  });
+  window.setTimeout(function(){
+    if (!window.__atemartAdminStarted) {
+      var box = document.getElementById("adminBootError");
+      if (box) { box.hidden = false; box.textContent = "The admin JavaScript did not start. This is a page-loading problem, not an account-approval problem. Please send us a screenshot of this message."; }
+    }
+  }, 5000);
+})();
+</script>
+<script type="module">
+import { auth, db, openAuth, onAuthStateChanged, signOut, sendEmailVerification } from "./auth.js";
+import { collection, getDocs, addDoc, setDoc, doc, deleteDoc, updateDoc, orderBy, query, limit, serverTimestamp, writeBatch, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { buildProductIndex, searchProducts, buildOrderIndex, searchOrders, productKeywordIdeas } from "./search.js?v=20261220s";
+import { initInventory, updateOrderStatusWithInventory } from "./admin-inventory.mjs?v=20261222h";
+import { initStockNetwork } from "./admin-stock-network.mjs?v=20261222k";
+import { initPurchases } from "./admin-purchases.mjs?v=20261222f";
+import { initSupplierTransit } from "./admin-supplier-transit.mjs?v=20261222i";
+import { initReports } from "./admin-reports.mjs?v=20261222c";
+import { initBankAccounts } from "./admin-bank-accounts.mjs?v=20261221a";
+import "./admin-payments.mjs?v=20261222e";
+import { initStockInsights } from "./admin-stock-insights.mjs?v=20261221a";
+import { confirmDialog, alertDialog, formDialog, previewDialog } from "./ui.js?v=20261221a";
+import { whatsappText, smsText, whatsappUrl, smsUrl } from "./notify.js?v=20261221c";
+import { setupCatalogueExports } from "./catalogue-export.mjs?v=20261221c";
+import { initThemeManager } from "./admin-theme-manager.mjs?v=20261221a";
+import { makeSpin } from "./spin.mjs?v=1";
+import { initFinance } from "./admin-finance.mjs?v=20261222j";
+import { initStaffCash, stopStaffCash } from "./admin-staff-cash.mjs?v=20261222c";
+
+window.__atemartAdminStarted = true;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = x => "₦" + Number(x).toLocaleString("en-NG");
+let products = [], orders = [], misses = [], pIdx = null, oIdx = null, editId = null, current = null, productsLoaded = false;
+
+const show = id => ["login", "gate", "app"].forEach(x => { $(x).hidden = x !== id; });
+function gate(text, buttons) { $("gt").innerHTML = text; $("gb").innerHTML = buttons; show("gate"); }
+
+onAuthStateChanged(auth, u => {
+  current = u; $("out").hidden = !u;
+  if (u) check(u); else { if (unsubOrders) { unsubOrders(); unsubOrders = null; } if (unsubStaff) { unsubStaff(); unsubStaff = null; } if (unsubClients) { unsubClients(); unsubClients = null; } stopStaffCash(); show("login"); }
+});
+document.addEventListener("auth-profile", () => { if (current) check(current); });
+
+async function check(u) {
+  if (!u.emailVerified) {
+    gate(`Verify your email to continue. We sent a link to <strong>${esc(u.email)}</strong>.`,
+      '<button data-rv="1">Resend link</button> <button class="sec" data-rf="1">I’ve verified</button>');
+    return;
+  }
+  try { await watchOrders(); }
+  catch (e) {
+    if (e.code === "permission-denied") gate(
+      `<strong>${esc(u.email)}</strong> is signed in but is not an approved admin yet.<br><br>
+To approve it, create the document <code>adminAccess/${esc(u.uid)}</code> in Firestore with <code>role</code> = admin and <code>status</code> = approved (both text), then press Check again.`,
+      '<button data-rf="1">Check again</button> <button class="sec" data-so="1">Sign out</button>');
+    else gate("Could not reach the database. Check your connection and refresh.", "");
+    return;
+  }
+  show("app"); tab(tabFromHash()); renderDashboard(); initStockInsights(); initBankAccounts(); loadProducts(); watchStaff(); watchClients(); initThemeManager(current).catch(e => { const el=$("themeManager"); if(el)el.textContent="Theme manager could not load: "+e.message; });
+  setupCatalogueExports({getProducts:()=>products,idsPrefix:"admin"});
+}
+
+$("in").onclick = () => openAuth("in");
+$("out").onclick = () => signOut(auth);
+$("gate").onclick = async e => {
+  const d = e.target.dataset;
+  if (d.so) signOut(auth);
+  if (d.rv) { try { await sendEmailVerification(current); e.target.textContent = "Link sent"; } catch (x) { e.target.textContent = "Try again later"; } }
+  if (d.rf) { await current.reload(); await current.getIdToken(true); check(current); }
+};
+const VIEWS = { t0: "dv", t1: "pv", t2: "ov", t3: "cv", t4: "sv", t5: "iv", t11: "sn", t6: "pu", t12: "supTransit", t7: "rp", t8: "ba", t9: "th", t10: "fn", t13: "sc", t14: "mm" };
+const TABNAME = { t0: "overview", t1: "products", t2: "orders", t3: "customers", t4: "staff", t5: "inventory", t11: "stock-network", t6: "purchases", t12: "supplier-transit", t7: "reports", t8: "payment-accounts", t9: "theme-manager", t10: "finance", t13: "staff-cash", t14: "media-manager" };
+const tabFromHash = () => Object.keys(TABNAME).find(k => TABNAME[k] === location.hash.slice(1)) || "t0";
+function setTabCount(id, base, n) { $(id).innerHTML = esc(base) + (n ? `<span class="cnt" aria-label="${n} need attention">${n}</span>` : ""); }
+function tab(id) {
+  Object.entries(VIEWS).forEach(([b, v]) => { $(v).hidden = b !== id; $(b).className = b === id ? "" : "sec"; });
+  if (id === "t5") initInventory(); if (id === "t11") initStockNetwork(); if (id === "t6") initPurchases(); if (id === "t12") initSupplierTransit(); if (id === "t7") initReports(); if (id === "t10") initFinance(); if (id === "t13") initStaffCash(); if (id === "t14") loadMediaManager();
+  try { history.replaceState(null, "", "#" + TABNAME[id]); } catch (_) {}
+  if ($(id).scrollIntoView) $(id).scrollIntoView({ inline: "center", block: "nearest" });
+}
+Object.keys(VIEWS).forEach(b => { $(b).onclick = () => tab(b); });
+
+function orderDate(o) {
+  const v=o.createdAt;
+  if(!v)return null;
+  if(typeof v.toDate==="function")return v.toDate();
+  const d=v instanceof Date?v:new Date(v);
+  return Number.isNaN(d.getTime())?null:d;
+}
+function renderDashboard() {
+  const el=$("dashMetrics"); if(!el)return;
+  const now=new Date(), today=now.toLocaleDateString("en-CA"), month=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+  const approved=orders.filter(o=>["confirmed","dispatched","delivered"].includes(String(o.status||"").toLowerCase()));
+  const revenue=arr=>arr.reduce((s,o)=>s+(Number(o.total)||0),0);
+  const todayOrders=approved.filter(o=>{const d=orderDate(o);return d&&d.toLocaleDateString("en-CA")===today;});
+  const monthOrders=approved.filter(o=>{const d=orderDate(o);return d&&d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")===month;});
+  const pending=orders.filter(o=>o.status==="new").length, delivery=orders.filter(o=>o.status==="dispatched").length;
+  const cards=[
+    ["Today's sales",nf(revenue(todayOrders))],
+    ["This month's sales",nf(revenue(monthOrders))],
+    ["Awaiting approval",pending],
+    ["Out for delivery",delivery],
+    ["Orders counted",approved.length],
+    ["Products in catalogue",products.length]
+  ];
+  el.innerHTML=cards.map(x=>'<div class="card"><div class="mut">'+esc(x[0])+'</div><h2 style="margin:4px 0">'+esc(x[1])+'</h2></div>').join("");
+  const best=new Map(), staff=new Map();
+  approved.forEach(o=>{
+    (o.items||[]).forEach(i=>{
+      const id=String(i.id||i.name||"Unknown"), row=best.get(id)||{name:i.name||"Product",qty:0,sales:0};
+      row.qty+=Number(i.qty)||0;row.sales+=Number(i.lineTotal)||((Number(i.qty)||0)*(Number(i.price)||0));best.set(id,row);
+    });
+    const key=o.salesmanId||"direct", label=o.salesmanName||(o.createdByUid?"Staff sale":"Online / direct");
+    const row=staff.get(key)||{name:label,orders:0,sales:0};row.orders++;row.sales+=Number(o.total)||0;staff.set(key,row);
+  });
+  const top=[...best.values()].sort((a,b)=>b.qty-a.qty).slice(0,5);
+  $("dashProducts").innerHTML=top.map((x,i)=>'<div class="mq"><strong>'+(i+1)+'. '+esc(x.name)+'</strong><span>'+x.qty+' sold</span><span class="mut">'+moneyDash(x.sales)+'</span></div>').join("")||'<p class="mut">No approved sales yet. Product performance will appear here.</p>';
+  const sellers=[...staff.values()].sort((a,b)=>b.sales-a.sales);
+  $("dashStaff").innerHTML=sellers.map(x=>'<div class="mq"><strong>'+esc(x.name)+'</strong><span>'+x.orders+' order(s)</span><span class="mut">'+moneyDash(x.sales)+'</span></div>').join("")||'<p class="mut">No approved sales yet.</p>';
+}
+const moneyDash=n=>nf(n);
+
+/* ---------- Products ---------- */
+function renderProductManager() {
+  const q = $("productManagerSearch").value.trim();
+  const r = q && pIdx ? searchProducts(pIdx, q) : { items: products, total: products.length, closest: false, corrections: [] };
+  const fix = r.corrections && r.corrections.length ? ` · showing results for <b>${esc(r.corrections.map(c => c.to).join(", "))}</b>` : "";
+  $("productManagerCount").innerHTML = q ? `${r.total} ${r.closest ? "closest match(es)" : "match(es)"} · ${products.length} total${fix}` : `${products.length} product(s)`;
+  $("pl").innerHTML = r.items.length ? r.items.map(p => `<div class="card item"><div><strong>${esc(p.emoji || "")} ${esc(p.name)}</strong>
+<div class="mut">${esc(p.category)} · ${p.tiers.map(t => t.min + "+: " + nf(t.price)).join(", ")} per ${esc(p.unit)}${p.pricingMode === "pack" ? " · Pack pricing" : ""}${p.inStock === false ? " · Out of stock" : ""}</div></div>
+<div><button class="sec" data-st="${esc(p.id)}">${p.inStock === false ? "Mark in stock" : "Mark out of stock"}</button> <button class="sec" data-e="${esc(p.id)}">Edit</button> <button class="del" data-d="${esc(p.id)}">Delete</button></div></div>`).join("")
+    : `<p class="mut">${products.length ? "No matching products. Try another name, category or keyword." : "No products yet. Add your first one above."}</p>`;
+}
+$("productManagerSearch").addEventListener("input", renderProductManager);
+async function loadProducts() {
+  const s = await getDocs(query(collection(db, "products"), orderBy("name")));
+  products = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  productsLoaded = true;
+  pIdx = buildProductIndex(products);
+  renderProductManager(); renderDashboard(); loadMisses();
+}
+
+/* ---------- Product bulk Excel import/export ---------- */
+const BULK_COLUMNS = ["id","name","category","unit","emoji","description","search_terms","in_stock","pricing_mode","tiers_json","images_json"];
+let bulkRows = [], bulkReady = false;
+async function getXlsx() {
+  return await import("https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs");
+}
+function bulkWorkbook(XLSX, rows, filename) {
+  const ws = XLSX.utils.json_to_sheet(rows, { header: BULK_COLUMNS });
+  ws["!cols"] = [18,28,20,14,10,34,30,12,14,42,42].map(wch => ({ wch }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Products");
+  XLSX.writeFile(wb, filename);
+}
+function productBulkRow(p) {
+  return {
+    id: p.id || "", name: p.name || "", category: p.category || "", unit: p.unit || "",
+    emoji: p.emoji || "", description: p.description || "",
+    search_terms: termsOf(p).join(", "), in_stock: p.inStock === false ? "FALSE" : "TRUE",
+    pricing_mode: p.pricingMode === "pack" ? "pack" : "tier",
+    tiers_json: JSON.stringify(Array.isArray(p.tiers) ? p.tiers : []),
+    images_json: JSON.stringify(Array.isArray(p.images) ? p.images : (p.imageUrl ? [p.imageUrl] : []))
+  };
+}
+function clearBulkPreview() {
+  bulkRows = []; bulkReady = false; $("bulkApply").disabled = true;
+  $("bulkCancel").hidden = true; $("bulkPreview").textContent = "";
+  $("bulkStatus").textContent = "Use a product ID from an export to update that product. Leave ID blank to add a new product.";
+  $("bulkFile").value = "";
+}
+$("bulkTemplate").onclick = async () => {
+  try {
+    const XLSX = await getXlsx();
+    const example = {id:"",name:"Example Soft Drink",category:"Beverages",unit:"carton",emoji:"🥤",description:"Optional product description",search_terms:"soda, soft drink, fizzy drink",in_stock:"TRUE",pricing_mode:"tier",tiers_json:'[{"min":1,"price":12000}]',images_json:"[]"};
+    bulkWorkbook(XLSX,[example],"atemart-products-template.xlsx");
+    $("bulkStatus").textContent = "Template downloaded. Replace the example row with your products.";
+  } catch (e) { $("bulkStatus").textContent = "Could not prepare the Excel template. Check your connection and try again."; }
+};
+$("bulkExport").onclick = async () => {
+  try {
+    const XLSX = await getXlsx();
+    bulkWorkbook(XLSX,products.map(productBulkRow),"atemart-products-export.xlsx");
+    $("bulkStatus").textContent = products.length + " product(s) exported.";
+  } catch (e) { $("bulkStatus").textContent = "Could not export products. Check your connection and try again."; }
+};
+function parseBulkBoolean(value) {
+  const v=String(value ?? "").trim().toLowerCase();
+  if (!v || ["true","1","yes","in stock"].includes(v)) return true;
+  if (["false","0","no","out of stock"].includes(v)) return false;
+  throw new Error("in_stock must be TRUE or FALSE");
+}
+function parseBulkJson(value, fallback, label) {
+  if (value === undefined || value === null || String(value).trim() === "") return fallback;
+  try { return JSON.parse(String(value)); } catch (_) { throw new Error(label + " must contain valid JSON"); }
+}
+function validateBulkRow(raw, rowNo, knownIds, seenIds) {
+  const get=k=>raw[k]===undefined||raw[k]===null?"":String(raw[k]).trim();
+  const id=get("id"), name=get("name"), category=get("category"), unit=get("unit");
+  if (!name) throw new Error("name is required");
+  if (!category) throw new Error("category is required");
+  if (!unit) throw new Error("unit is required");
+  if (id && !knownIds.has(id)) throw new Error("unknown product ID; use a blank ID to add a new product");
+  if (id && seenIds.has(id)) throw new Error("duplicate product ID in this file");
+  if (id) seenIds.add(id);
+  const tiers=parseBulkJson(get("tiers_json"),null,"tiers_json");
+  if (!Array.isArray(tiers) || !tiers.length) throw new Error("tiers_json must be a non-empty JSON array");
+  const cleanTiers=tiers.map((t,i)=>{
+    const min=Number(t.min), price=Number(t.price);
+    if (!Number.isFinite(min)||min<1||!Number.isFinite(price)||price<0) throw new Error("tier "+(i+1)+" needs min ≥ 1 and a valid non-negative price");
+    return {min,price};
+  }).sort((a,b)=>a.min-b.min);
+  const images=parseBulkJson(get("images_json"),[],"images_json");
+  if (!Array.isArray(images)||images.length>6||images.some(x=>typeof x!=="string"||!/^https:\/\//i.test(x))) throw new Error("images_json must be an array of up to 6 HTTPS links");
+  const pricingMode=(get("pricing_mode")||"tier").toLowerCase();
+  if (!["tier","pack"].includes(pricingMode)) throw new Error("pricing_mode must be tier or pack");
+  const searchTerms=get("search_terms").split(",").map(x=>x.trim()).filter(Boolean).slice(0,30);
+  return {rowNo,id,data:{
+    name,category,unit,emoji:get("emoji"),description:get("description"),
+    searchTerms,inStock:parseBulkBoolean(get("in_stock")),pricingMode,
+    tiers:cleanTiers,images,imageUrl:images[0]||""
+  }};
+}
+$("bulkFile").onchange = async () => {
+  const file=$("bulkFile").files && $("bulkFile").files[0];
+  clearBulkPreview();
+  if(!file) return;
+  try {
+    const XLSX=await getXlsx();
+    const bytes=await file.arrayBuffer();
+    const wb=XLSX.read(bytes,{type:"array"});
+    const sheet=wb.Sheets[wb.SheetNames[0]];
+    const rawRows=XLSX.utils.sheet_to_json(sheet,{defval:"",raw:false});
+    if(!rawRows.length) throw new Error("The selected sheet has no product rows.");
+    const knownIds=new Set(products.map(p=>p.id)),seenIds=new Set(),errors=[];
+    bulkRows=[];
+    rawRows.forEach((raw,i)=>{
+      try { bulkRows.push(validateBulkRow(raw,i+2,knownIds,seenIds)); }
+      catch(e) { errors.push("Row "+(i+2)+": "+e.message); }
+    });
+    const updates=bulkRows.filter(x=>x.id).length, adds=bulkRows.length-updates;
+    $("bulkStatus").textContent=bulkRows.length+" valid row(s): "+adds+" new, "+updates+" update(s). "+errors.length+" error(s).";
+    $("bulkPreview").innerHTML=(errors.length?'<div style="color:var(--o);margin-top:6px"><strong>Fix these rows in Excel and re-upload:</strong><ul>'+errors.slice(0,12).map(x=>"<li>"+esc(x)+"</li>").join("")+(errors.length>12?"<li>…and "+(errors.length-12)+" more.</li>":"")+"</ul></div>":"<p>All rows passed validation. Existing products will be updated by ID; blank IDs create new products.</p>")+
+      (bulkRows.length?'<div class="mut">Preview: '+bulkRows.slice(0,5).map(x=>esc(x.data.name)+(x.id?" (update)":" (new)")).join(" · ")+(bulkRows.length>5?" · …":"")+"</div>":"");
+    bulkReady=errors.length===0&&bulkRows.length>0;
+    $("bulkApply").disabled=!bulkReady;
+    $("bulkCancel").hidden=false;
+  } catch(e) {
+    $("bulkStatus").textContent=e.message||"Could not read this spreadsheet.";
+    $("bulkApply").disabled=true;
+  }
+};
+$("bulkCancel").onclick=clearBulkPreview;
+$("bulkApply").onclick=async()=>{
+  if(!bulkReady||!bulkRows.length)return;
+  if(!await confirmDialog({title:"Import "+bulkRows.length+" product row(s)?",text:"This updates catalogue details only. Inventory, orders, payment records and stock movements will not be changed.",ok:"Import products"}))return;
+  $("bulkApply").disabled=true;
+  try {
+    for(let start=0;start<bulkRows.length;start+=400){
+      const batch=writeBatch(db);
+      bulkRows.slice(start,start+400).forEach(row=>{
+        if(row.id) batch.set(doc(db,"products",row.id),row.data,{merge:true});
+        else batch.set(doc(collection(db,"products")),{...row.data,createdAt:serverTimestamp()});
+      });
+      await batch.commit();
+    }
+    const count=bulkRows.length;
+    clearBulkPreview();
+    await loadProducts();
+    $("bulkStatus").textContent="Successfully imported "+count+" product(s).";
+    toast(count+" product(s) imported");
+  } catch(e) {
+    $("bulkStatus").textContent="Import stopped: "+(e.message||"check your connection and permissions")+". If a very large file was used, check the catalogue before retrying.";
+    $("bulkApply").disabled=false;
+  }
+};
+
+/* ---------- Teach the search ---------- */
+const termsOf = p => (Array.isArray(p.searchTerms) ? p.searchTerms : String(p.searchTerms || "").split(",")).map(x => x.trim()).filter(Boolean);
+async function loadMisses() {
+  try { misses = (await getDocs(query(collection(db, "searchMisses"), orderBy("count", "desc"), limit(30)))).docs.map(d => ({ id: d.id, ...d.data() })); }
+  catch (_) { $("missBox").hidden = true; return; }            // rules not published yet, or no access
+  $("missBox").hidden = !misses.length;
+  $("missT").textContent = `Searches with no results (${misses.length})`;
+  const opts = products.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+  $("missL").innerHTML = misses.map(m => {
+    const guess = pIdx ? (searchProducts(pIdx, m.q).items[0] || {}).id : "";
+    return `<div class="mq"><strong>“${esc(m.q)}”</strong><span class="mut">searched ${esc(m.count)}×</span>
+<select data-ms="${esc(m.id)}" aria-label="Product for ${esc(m.q)}"><option value="">Choose the product they meant…</option>${opts.replace(`value="${esc(guess || "")}"`, `value="${esc(guess || "")}" selected`)}</select>
+<button class="sec" data-ma="${esc(m.id)}">Add as keyword</button><button class="del" data-md="${esc(m.id)}">Dismiss</button></div>`;
+  }).join("");
+}
+$("missL").onclick = async e => {
+  const d = e.target.dataset, m = misses.find(x => x.id === (d.ma || d.md));
+  if (!m) return;
+  try {
+    if (d.ma) {
+      const pid = $("missL").querySelector(`select[data-ms="${CSS.escape(m.id)}"]`).value, p = products.find(x => x.id === pid);
+      if (!p) { alertDialog("Choose the product first."); return; }
+      const next = [...new Set([...termsOf(p), m.q])].slice(0, 30);
+      await updateDoc(doc(db, "products", pid), { searchTerms: next });
+    }
+    await deleteDoc(doc(db, "searchMisses", m.id));
+    loadProducts();
+  } catch (_) { alertDialog("Could not save that. Refresh and try again."); }
+};
+$("skSuggest").onclick = () => {
+  const have = $("sk").value.split(",").map(x => x.trim()).filter(Boolean);
+  const ideas = $("nm").value.trim() ? productKeywordIdeas({ name: $("nm").value, category: $("ct").value, searchTerms: have }).filter(x => !have.includes(x)) : [];
+  $("skIdeas").innerHTML = ideas.length ? "Tap to add: " + ideas.map(x => `<button type="button" class="sec kwb" data-kw="${esc(x)}">+ ${esc(x)}</button>`).join("") : ($("nm").value.trim() ? "No new ideas. The name already covers it." : "Type the product name first.");
+};
+$("skIdeas").onclick = e => {
+  const k = e.target.dataset.kw; if (!k) return;
+  $("sk").value = [...$("sk").value.split(",").map(x => x.trim()).filter(Boolean), k].join(", "); e.target.remove();
+};
+// ImageKit direct uploads. The Worker signs requests only for verified, approved admins.
+const IMAGEKIT_AUTH_URL = "https://atemart-media.damzyeazy.workers.dev/auth";
+const IMAGEKIT_FOLDER = "/atemart-hub/products/";
+let selectedPhotoFiles = [];
+let previewUrls = [];
+function clearPhotoPreviews() {
+  previewUrls.forEach(url => URL.revokeObjectURL(url));
+  previewUrls = [];
+}
+function showPhotoPreviews() {
+  clearPhotoPreviews();
+  const files = selectedPhotoFiles;
+  if (!files.length) { $("photoPreview").textContent = "Choose up to 6 images. The first image will be the main product photo."; return; }
+  $("photoPreview").innerHTML = files.map((file, i) => {
+    const url = URL.createObjectURL(file); previewUrls.push(url);
+    return `<span style="display:inline-flex;align-items:center;gap:6px;margin:6px 8px 0 0"><img src="${url}" alt="" style="width:58px;height:58px;object-fit:cover;border-radius:8px"><span class="mut">${i + 1}. ${esc(file.name)}</span></span>`;
+  }).join("");
+}
+$("photoFiles").onchange = () => {
+  const files = Array.from($("photoFiles").files || []);
+  const existing = $("im").value.split("\n").map(s => s.trim()).filter(Boolean);
+  if (files.length + existing.length > 6) {
+    $("uploadStatus").textContent = "There is room for " + Math.max(0, 6 - existing.length) + " more photo(s).";
+    $("photoFiles").value = ""; selectedPhotoFiles = []; showPhotoPreviews(); return;
+  }
+  const valid = files.every(f => /^image\/(jpeg|png|webp|avif)$/.test(f.type) && f.size <= 10 * 1024 * 1024);
+  if (!valid) {
+    $("uploadStatus").textContent = "Use JPG, PNG, WebP or AVIF images up to 10 MB each.";
+    $("photoFiles").value = ""; selectedPhotoFiles = []; showPhotoPreviews(); return;
+  }
+  selectedPhotoFiles = files; $("uploadStatus").textContent = ""; showPhotoPreviews();
+};
+// Uploads the chosen photos and appends their links to the photo box. Throws a readable error if anything fails.
+async function doUpload() {
+  if (!current || !current.emailVerified) throw new Error("Sign in with a verified admin account first.");
+  if (!selectedPhotoFiles.length) return 0;
+  const existing = $("im").value.split("\n").map(s => s.trim()).filter(Boolean);
+  if (existing.length + selectedPhotoFiles.length > 6) throw new Error("A product can have up to 6 photos.");
+  $("uploadStatus").textContent = "Checking admin access…";
+  const idToken = await current.getIdToken();
+  const uploaded = [];
+  for (let i = 0; i < selectedPhotoFiles.length; i++) {
+    const file = selectedPhotoFiles[i];
+    $("uploadStatus").textContent = `Authorising photo ${i + 1} of ${selectedPhotoFiles.length}…`;
+    // ImageKit upload tokens are one-time-use, so request a fresh signature for every file.
+    const authResponse = await fetch(IMAGEKIT_AUTH_URL, { method: "POST", headers: { Authorization: "Bearer " + idToken } });
+    const authData = await authResponse.json();
+    if (!authResponse.ok) throw new Error(authData.error || "Could not authorise uploads.");
+    $("uploadStatus").textContent = `Uploading ${i + 1} of ${selectedPhotoFiles.length}…`;
+    const body = new FormData();
+    body.append("file", file);
+    body.append("fileName", file.name.replace(/[^a-zA-Z0-9._-]/g, "_"));
+    body.append("publicKey", authData.publicKey);
+    body.append("token", authData.token);
+    body.append("expire", String(authData.expire));
+    body.append("signature", authData.signature);
+    body.append("folder", IMAGEKIT_FOLDER);
+    body.append("useUniqueFileName", "true");
+    const response = await fetch("https://upload.imagekit.io/api/v1/files/upload", { method: "POST", body });
+    const result = await response.json();
+    if (!response.ok || !result.url) throw new Error(result.message || "ImageKit upload failed.");
+    uploaded.push(result.url);
+  }
+  $("im").value = [...existing, ...uploaded].join("\n");
+  selectedPhotoFiles = []; $("photoFiles").value = ""; showPhotoPreviews(); renderAttachedImagePreviews();
+  $("uploadStatus").textContent = uploaded.length + " photo(s) uploaded.";
+  return uploaded.length;
+}
+$("uploadPhotos").onclick = async () => {
+  if (!selectedPhotoFiles.length) { $("uploadStatus").textContent = "Choose photos first."; return; }
+  $("uploadPhotos").disabled = true;
+  try { await doUpload(); }
+  catch (error) { $("uploadStatus").textContent = error.message || "Upload failed. Please try again."; }
+  finally { $("uploadPhotos").disabled = false; }
+};
+
+
+/* ---------- ÀtẹMart ImageKit media library / picker ---------- */
+let mediaPickerSelected = new Set();
+let mediaPickerAssets = [];
+let mediaPickerModal = null;
+
+function renderAttachedImagePreviews() {
+  const host = $("savedImagePreview");
+  if (!host) return;
+  host.replaceChildren();
+  const urls = $("im").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 6);
+  if (!urls.length) {
+    const note = document.createElement("span");
+    note.textContent = "No product photos selected yet.";
+    host.appendChild(note);
+    return;
+  }
+  urls.forEach((url, index) => {
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "width:76px";
+    const img = document.createElement("img");
+    img.src = url; img.alt = "Product photo " + (index + 1);
+    img.style.cssText = "width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--line)";
+    img.onerror = () => { img.style.display = "none"; };
+    const label = document.createElement("div");
+    label.className = "mut"; label.style.cssText = "font-size:11px;text-align:center";
+    label.textContent = "Photo " + (index + 1);
+    wrap.append(img, label); host.appendChild(wrap);
+  });
+}
+
+function ensureMediaPicker() {
+  if (mediaPickerModal) return mediaPickerModal;
+  mediaPickerModal = document.createElement("div");
+  mediaPickerModal.id = "mediaPickerModal";
+  mediaPickerModal.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0009;display:none;align-items:center;justify-content:center;padding:12px";
+  mediaPickerModal.innerHTML =
+    '<section style="background:var(--card);color:var(--ink);width:min(760px,100%);max-height:90vh;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><strong>ÀtẹMart media library</strong><div class="mut" style="font-size:12px">Choose previously uploaded product images.</div></div><button type="button" id="mediaPickerClose" class="sec">Close</button></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><select id="mediaPickerFolder" style="flex:1;min-width:160px;margin:0"><option value="/atemart-hub/products/">Products</option><option value="/atemart-hub/general/">General</option></select><input id="mediaPickerSearch" type="search" placeholder="Search image names…" style="flex:2;min-width:160px;margin:0"></div>' +
+    '<div id="mediaPickerStatus" class="mut" role="status">Loading images…</div>' +
+    '<div id="mediaPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;overflow:auto;min-height:140px;flex:1"></div>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span id="mediaPickerCount" class="mut">0 selected</span><button type="button" id="mediaPickerApply">Add selected images</button></div></section>';
+  document.body.appendChild(mediaPickerModal);
+  $("mediaPickerClose").onclick = closeMediaPicker;
+  mediaPickerModal.addEventListener("click", e => { if (e.target === mediaPickerModal) closeMediaPicker(); });
+  $("mediaPickerFolder").onchange = loadMediaPicker;
+  $("mediaPickerSearch").oninput = renderMediaPickerGrid;
+  $("mediaPickerApply").onclick = applyMediaPickerSelection;
+  return mediaPickerModal;
+}
+function closeMediaPicker() { if (mediaPickerModal) mediaPickerModal.style.display = "none"; }
+
+function renderMediaPickerGrid() {
+  const grid = $("mediaPickerGrid");
+  const q = $("mediaPickerSearch").value.trim().toLowerCase();
+  const list = mediaPickerAssets.filter(x => (x.name || x.filePath || "").toLowerCase().includes(q));
+  grid.replaceChildren();
+  if (!list.length) {
+    const empty = document.createElement("p"); empty.className = "mut";
+    empty.textContent = "No images found in this folder."; grid.appendChild(empty); return;
+  }
+  list.forEach(asset => {
+    const url = asset.url || asset.thumbnailUrl || asset.thumbnail;
+    if (!url) return;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.style.cssText = "padding:5px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;text-align:left;min-width:0";
+    const img = document.createElement("img");
+    img.src = asset.thumbnail || asset.thumbnailUrl || url;
+    img.alt = asset.name || "Uploaded image"; img.loading = "lazy";
+    img.style.cssText = "width:100%;height:92px;object-fit:cover;border-radius:6px";
+    const name = document.createElement("div");
+    name.textContent = asset.name || (asset.filePath || "Image").split("/").pop();
+    name.style.cssText = "font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px";
+    const state = document.createElement("div");
+    const selected = mediaPickerSelected.has(url);
+    state.textContent = selected ? "✓ Selected" : "Tap to select";
+    state.style.cssText = "font-size:10px;color:var(--g);margin-top:3px";
+    card.append(img, name, state);
+    card.style.outline = selected ? "2px solid var(--g)" : "none";
+    card.onclick = () => {
+      if (mediaPickerSelected.has(url)) mediaPickerSelected.delete(url);
+      else if (mediaPickerSelected.size < 6) mediaPickerSelected.add(url);
+      renderMediaPickerGrid();
+    };
+    grid.appendChild(card);
+  });
+  $("mediaPickerCount").textContent = mediaPickerSelected.size + " selected (maximum 6 total)";
+}
+
+async function loadMediaPicker() {
+  const folder = $("mediaPickerFolder").value;
+  $("mediaPickerStatus").textContent = "Loading your uploaded images…";
+  $("mediaPickerGrid").replaceChildren();
+  try {
+    if (!current || !current.emailVerified) throw new Error("Sign in with your verified admin account first.");
+    const token = await current.getIdToken();
+    const url = IMAGEKIT_AUTH_URL.replace("/auth", "/files") + "?path=" + encodeURIComponent(folder) + "&limit=100&skip=0";
+    const response = await fetch(url, { headers: { Authorization: "Bearer " + token } });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || "Could not load the media library (" + response.status + ").");
+    mediaPickerAssets = Array.isArray(payload) ? payload : (payload.files || payload.images || []);
+    mediaPickerAssets = mediaPickerAssets.filter(x => (x.fileType === "image" || !x.fileType) && (x.url || x.thumbnail || x.thumbnailUrl));
+    $("mediaPickerStatus").textContent = mediaPickerAssets.length + " image(s) available in this folder.";
+    renderMediaPickerGrid();
+  } catch (error) { $("mediaPickerStatus").textContent = error.message || "Could not load images."; }
+}
+function openMediaPicker() {
+  ensureMediaPicker();
+  mediaPickerSelected = new Set();
+  $("mediaPickerFolder").value = "/atemart-hub/products/";
+  $("mediaPickerSearch").value = "";
+  mediaPickerModal.style.display = "flex";
+  loadMediaPicker();
+}
+function applyMediaPickerSelection() {
+  const existing = $("im").value.split("\n").map(x => x.trim()).filter(Boolean);
+  const combined = [...existing];
+  mediaPickerSelected.forEach(url => { if (!combined.includes(url) && combined.length < 6) combined.push(url); });
+  $("im").value = combined.join("\n");
+  renderAttachedImagePreviews();
+  closeMediaPicker();
+}
+$("browseMedia").onclick = openMediaPicker;
+$("im").addEventListener("input", renderAttachedImagePreviews);
+renderAttachedImagePreviews();
+
+/* Reusable source-video library for 360° product views */
+const SPIN_VIDEO_FOLDER = "/atemart-hub/spin-videos/";
+const SPIN_OUTPUT_FOLDER = "/atemart-hub/spins/";
+let spinLibraryAssets = [], selectedSpinOutput = null, spinPickerModal = null;
+function renderSpinVideoSelection() {
+  const host = $("spinVideoSelection"); if (!host) return;
+  const local = [...($("spinVideos").files || [])];
+  const names = selectedSpinOutput ? [selectedSpinOutput.name || "Processed 360° view"] : local.map(x => x.name);
+  host.textContent = names.length ? "Selected: " + names.join(" · ") : "No 360° view selected.";
+}
+$("spinVideos").onchange = () => {
+  const files = [...($("spinVideos").files || [])]; selectedSpinOutput = null;
+  if (files.length > 3 || files.some(f => !f.type.startsWith("video/") && !/\.(mp4|mov|m4v|webm|avi|mkv)$/i.test(f.name))) {
+    $("spinVideos").value = "";
+    $("spinVideoStatus").textContent = files.length > 3 ? "Choose at most 3 videos." : "Please choose video files only.";
+  } else $("spinVideoStatus").textContent = files.length ? "Ready to process " + files.length + " video(s). Tap Upload 360° videos." : "Select source video(s). They are processed locally; only the finished 360° file is uploaded.";
+  renderSpinVideoSelection();
+};
+function closeSpinPicker() { if (spinPickerModal) spinPickerModal.style.display = "none"; }
+function isSpinOutput(x) {
+  const name = (x.name || x.filePath || "").toLowerCase(), mime = (x.mime || x.mimeType || "").toLowerCase();
+  return name.endsWith(".json") || mime.includes("json");
+}
+const spinPreviewCache = new Map();
+async function loadSpinPreview(asset, image, fallback) {
+  if (spinPreviewCache.has(asset.url)) {
+    const cached = spinPreviewCache.get(asset.url);
+    if (cached) { image.src = cached; image.hidden = false; fallback.hidden = true; }
+    else fallback.textContent = "Preview unavailable";
+    return;
+  }
+  try {
+    const response = await fetch(asset.url);
+    if (!response.ok) throw new Error("preview");
+    const payload = await response.json();
+    const firstFrame = payload?.rows?.[0]?.[0];
+    if (typeof firstFrame !== "string" || !firstFrame.startsWith("data:image/")) throw new Error("preview");
+    spinPreviewCache.set(asset.url, firstFrame);
+    image.src = firstFrame;
+    image.hidden = false;
+    fallback.hidden = true;
+  } catch {
+    spinPreviewCache.set(asset.url, null);
+    fallback.textContent = "Preview unavailable";
+  }
+}
+function renderSpinPickerGrid() {
+  const grid = $("spinPickerGrid"), q = $("spinPickerSearch").value.trim().toLowerCase();
+  const list = spinLibraryAssets.filter(x => isSpinOutput(x) && (x.name || x.filePath || "").toLowerCase().includes(q));
+  grid.replaceChildren();
+  if (!list.length) {
+    const empty = document.createElement("p"); empty.className = "mut";
+    empty.textContent = "No processed 360° views found in the spins library.";
+    grid.appendChild(empty);
+  }
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const card = entry.target; observer.unobserve(card);
+      loadSpinPreview(card._spinAsset, card._spinImage, card._spinFallback);
+    });
+  }, { root: grid, rootMargin: "180px" }) : null;
+  list.forEach(asset => {
+    if (!asset.url) return;
+    const card = document.createElement("button"); card.type = "button";
+    card.style.cssText = "padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;text-align:left;min-width:0;overflow:hidden";
+    const frame = document.createElement("div");
+    frame.style.cssText = "width:100%;aspect-ratio:1;background:var(--soft);border-radius:7px;overflow:hidden;display:grid;place-items:center;position:relative";
+    const preview = document.createElement("img"); preview.alt = "First frame preview of " + (asset.name || "360° product view");
+    preview.hidden = true; preview.loading = "lazy";
+    preview.style.cssText = "width:100%;height:100%;object-fit:contain;display:block";
+    const fallback = document.createElement("span"); fallback.textContent = "Loading preview…";
+    fallback.style.cssText = "font-size:12px;color:var(--mut);padding:8px;text-align:center";
+    frame.append(preview, fallback);
+    const name = document.createElement("div");
+    name.textContent = asset.name || (asset.filePath || "360° view").split("/").pop();
+    name.style.cssText = "font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:7px";
+    const state = document.createElement("div"), selected = selectedSpinOutput?.url === asset.url;
+    state.textContent = selected ? "✓ Selected" : "Tap to use this view";
+    state.style.cssText = "font-size:10px;color:var(--g);margin-top:4px";
+    card.append(frame, name, state); card.style.outline = selected ? "2px solid var(--g)" : "none";
+    card._spinAsset = asset; card._spinImage = preview; card._spinFallback = fallback;
+    card.onclick = () => { selectedSpinOutput = asset; renderSpinPickerGrid(); $("spinPickerCount").textContent = "1 processed view selected"; };
+    grid.appendChild(card);
+    if (observer) observer.observe(card); else loadSpinPreview(asset, preview, fallback);
+  });
+  $("spinPickerCount").textContent = selectedSpinOutput ? "1 processed view selected" : "No view selected";
+}
+async function loadSpinPicker() {
+  $("spinPickerStatus").textContent = "Loading processed 360° views…"; $("spinPickerGrid").replaceChildren();
+  try {
+    if (!current || !current.emailVerified) throw new Error("Sign in with your verified admin account first.");
+    const token = await current.getIdToken(), url = IMAGEKIT_AUTH_URL.replace("/auth", "/files") + "?path=" + encodeURIComponent(SPIN_OUTPUT_FOLDER) + "&limit=100&skip=0";
+    const response = await fetch(url, { headers: { Authorization: "Bearer " + token } }), payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || "Could not load the video library (" + response.status + ").");
+    spinLibraryAssets = (Array.isArray(payload) ? payload : (payload.files || [])).filter(isSpinOutput);
+    $("spinPickerStatus").textContent = spinLibraryAssets.length + " processed 360° view(s) available."; renderSpinPickerGrid();
+  } catch (error) { $("spinPickerStatus").textContent = error.message || "Could not load videos."; }
+}
+function openSpinPicker() {
+  if (!spinPickerModal) {
+    spinPickerModal = document.createElement("div"); spinPickerModal.id = "spinMediaPickerModal";
+    spinPickerModal.style.cssText = "position:fixed;inset:0;z-index:10000;background:#0009;display:none;align-items:center;justify-content:center;padding:12px";
+    spinPickerModal.innerHTML = '<section style="background:var(--card);color:var(--ink);width:min(760px,100%);max-height:90vh;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><strong>ÀtẹMart 360° video library</strong><div class="mut" style="font-size:12px">Choose an already processed 360° spin file. Its URL will be attached directly to this product; no reprocessing or re-uploading.</div></div><button type="button" id="spinPickerClose" class="sec">Close</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="spinPickerSearch" type="search" placeholder="Search processed 360° views…" style="flex:2;min-width:160px;margin:0"></div><div id="spinPickerStatus" class="mut" role="status">Loading videos…</div><div id="spinPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;overflow:auto;min-height:140px;flex:1"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span id="spinPickerCount" class="mut">No view selected</span><button type="button" id="spinPickerApply">Use this 360° view</button></div></section>';
+    document.body.appendChild(spinPickerModal);
+    $("spinPickerClose").onclick = closeSpinPicker;
+    spinPickerModal.addEventListener("click", e => { if (e.target === spinPickerModal) closeSpinPicker(); });
+    $("spinPickerSearch").oninput = renderSpinPickerGrid;
+    $("spinPickerApply").onclick = () => { if (!selectedSpinOutput) { $("spinPickerStatus").textContent = "Select one processed 360° view first."; return; } $("spinUrl").value = selectedSpinOutput.url; $("spinVideos").value = ""; renderSpinVideoSelection(); $("spinVideoStatus").textContent = "Existing processed 360° view attached. It will be reused directly without processing or uploading."; closeSpinPicker(); };
+  }
+  selectedSpinOutput = null; $("spinPickerSearch").value = ""; spinPickerModal.style.display = "flex"; loadSpinPicker();
+}
+$("browseSpinMedia").onclick = openSpinPicker;
+
+function toast(t) {
+  const el = $("toast"); el.textContent = t; el.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3500);
+}
+
+
+/* ---------- ImageKit media manager ---------- */
+const MEDIA_ROOT = "/atemart-hub/";
+const MEDIA_FOLDERS = ["/atemart-hub/products/","/atemart-hub/general/","/atemart-hub/spins/","/atemart-hub/spin-videos/"];
+let mediaManagerAssets = [], mediaManagerLoading = false, mediaManagerDeleting = false;
+const mediaManagerSelected = new Set();
+function mediaUrlKey(value) {
+  try { const u = new URL(String(value || "")); return u.hostname.toLowerCase() + u.pathname.replace(/\/+$/, ""); }
+  catch (_) { return String(value || "").split("?")[0].replace(/\/+$/, ""); }
+}
+function mediaUsage(asset) {
+  const key = mediaUrlKey(asset.url);
+  if (!key) return [];
+  return products.filter(p => {
+    const refs = [...(Array.isArray(p.images) ? p.images : []), p.imageUrl || "", p.spinUrl || ""];
+    return refs.some(ref => ref && mediaUrlKey(ref) === key);
+  }).map(p => ({ id: p.id, name: p.name || "Unnamed product" }));
+}
+function mediaSize(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1048576).toFixed(1) + " MB";
+}
+async function mediaManagerRequest(path, options = {}) {
+  if (!current || !current.emailVerified) throw new Error("Sign in with your verified admin account first.");
+  const token = await current.getIdToken();
+  const response = await fetch(IMAGEKIT_AUTH_URL.replace("/auth", "/files") + path, {
+    ...options, headers: { Authorization: "Bearer " + token, ...(options.headers || {}) }
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = payload.error;
+    const message = typeof detail === "string" ? detail : (detail && typeof detail === "object" ? (detail.message || detail.error || JSON.stringify(detail)) : "ImageKit request failed");
+    const provider = payload.providerStatus ? " (ImageKit HTTP " + payload.providerStatus + ")" : "";
+    throw new Error(message + provider + " [HTTP " + response.status + "]");
+  }
+  return payload;
+}
+async function listMediaFolder(folder) {
+  const all = [];
+  for (let skip = 0; skip < 1000; skip += 100) {
+    const payload = await mediaManagerRequest("?path=" + encodeURIComponent(folder) + "&limit=100&skip=" + skip);
+    const files = Array.isArray(payload) ? payload : (payload.files || []);
+    all.push(...files);
+    if (files.length < 100) break;
+  }
+  return all;
+}
+function renderMediaManager() {
+  const grid = $("mediaManagerGrid");
+  if (!grid) return;
+  const q = $("mediaManagerSearch").value.trim().toLowerCase();
+  const list = mediaManagerAssets.filter(a => {
+    const hay = [a.name, a.filePath, a.fileType, a.mime].join(" ").toLowerCase();
+    return !q || hay.includes(q);
+  });
+  const selectedVisible = list.filter(a => a.fileId && mediaManagerSelected.has(a.fileId)).length;
+  const selectVisible = $("mediaManagerSelectVisible");
+  if (selectVisible) {
+    selectVisible.checked = list.length > 0 && selectedVisible === list.filter(a => a.fileId).length;
+    selectVisible.indeterminate = selectedVisible > 0 && selectedVisible < list.filter(a => a.fileId).length;
+    selectVisible.disabled = mediaManagerDeleting || !list.some(a => a.fileId);
+  }
+  $("mediaManagerSelectionCount").textContent = mediaManagerSelected.size + " selected";
+  $("mediaManagerBulkDelete").disabled = mediaManagerDeleting || mediaManagerSelected.size === 0;
+  $("mediaManagerBulkDelete").textContent = mediaManagerDeleting ? "Deleting…" : "Delete selected (" + mediaManagerSelected.size + ")";
+  grid.replaceChildren();
+  if (!list.length) {
+    const empty = document.createElement("p"); empty.className = "mut";
+    empty.textContent = "No files found. Try another folder or search.";
+    grid.appendChild(empty); return;
+  }
+  const spinObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const target = entry.target; spinObserver.unobserve(target);
+      loadSpinPreview(target._spinAsset, target._spinImage, target._spinFallback);
+    });
+  }, { root: grid, rootMargin: "180px" }) : null;
+  list.forEach(asset => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.style.cssText = "min-width:0;margin:0;padding:9px;display:flex;flex-direction:column;gap:6px";
+    const isSpin = isSpinOutput(asset);
+    const isImage = asset.fileType === "image" || String(asset.mime || asset.mimeType || "").startsWith("image/");
+    const preview = document.createElement("div");
+    preview.style.cssText = "aspect-ratio:1;background:var(--bg);border-radius:8px;overflow:hidden;display:grid;place-items:center;position:relative";
+    if (isSpin) {
+      const img = document.createElement("img"); img.alt = "First frame preview of " + (asset.name || "360° product view");
+      img.hidden = true; img.loading = "lazy"; img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block";
+      const fallback = document.createElement("span"); fallback.textContent = "Loading 360° preview…";
+      fallback.style.cssText = "font-size:12px;color:var(--mut);padding:8px;text-align:center";
+      preview.append(img, fallback);
+      card._spinAsset = asset; card._spinImage = img; card._spinFallback = fallback;
+      if (spinObserver) spinObserver.observe(card); else loadSpinPreview(asset, img, fallback);
+      const watermark = document.createElement("span"); watermark.textContent = "↻ 360°";
+      watermark.style.cssText = "position:absolute;right:7px;bottom:7px;background:rgba(6,75,41,.88);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;letter-spacing:.2px;pointer-events:none";
+      preview.appendChild(watermark);
+    } else if (isImage && (asset.thumbnail || asset.thumbnailUrl || asset.url)) {
+      const img = document.createElement("img"); img.src = asset.thumbnail || asset.thumbnailUrl || asset.url;
+      img.alt = asset.name || "ImageKit media"; img.loading = "lazy";
+      img.style.cssText = "width:100%;height:100%;object-fit:contain"; preview.appendChild(img);
+    } else {
+      const glyph = document.createElement("span");
+      glyph.style.fontSize = "36px"; glyph.textContent = /\.(mp4|mov|m4v|webm|avi|mkv)$/i.test(asset.name || asset.filePath || "") ? "▶" : "FILE";
+      preview.appendChild(glyph);
+    }
+    const name = document.createElement("strong"); name.textContent = asset.name || (asset.filePath || "Media file").split("/").pop();
+    name.style.cssText = "font-size:13px;overflow-wrap:anywhere";
+    const path = document.createElement("div"); path.className = "mut"; path.style.cssText = "font-size:11px;overflow-wrap:anywhere"; path.textContent = asset.filePath || "Folder not supplied";
+    const meta = document.createElement("div"); meta.className = "mut"; meta.style.fontSize = "11px";
+    const kind = asset.fileType || asset.mime || "File";
+    meta.textContent = kind + " · " + mediaSize(asset.size) + (asset.createdAt ? " · " + new Date(asset.createdAt).toLocaleDateString() : "");
+    const usage = mediaUsage(asset);
+    const used = document.createElement("div");
+    used.className = "mut"; used.style.cssText = "font-size:11px;color:" + (usage.length ? "var(--o)" : "var(--g)");
+    used.textContent = usage.length ? "In use by " + usage.length + " product(s): " + usage.map(x => x.name).join(", ") : "No product references found";
+    const selectLabel = document.createElement("label"); selectLabel.style.cssText = "display:flex;align-items:center;gap:7px;font-size:12px";
+    const select = document.createElement("input"); select.type = "checkbox"; select.checked = mediaManagerSelected.has(asset.fileId); select.disabled = mediaManagerDeleting || !asset.fileId; select.setAttribute("aria-label", "Select " + (asset.name || "media file"));
+    select.onchange = () => { if (select.checked) mediaManagerSelected.add(asset.fileId); else mediaManagerSelected.delete(asset.fileId); renderMediaManager(); };
+    selectLabel.append(select, document.createTextNode("Select"));
+    const actions = document.createElement("div"); actions.className = "acts";
+    const del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = usage.length ? "Review & delete" : "Delete file";
+    del.disabled = mediaManagerDeleting;
+    del.onclick = () => bulkDeleteManagedMedia(asset);
+    actions.appendChild(del);
+    if (asset.url) {
+      const open = document.createElement("a"); open.href = asset.url; open.target = "_blank"; open.rel = "noopener"; open.className = "lnk"; open.textContent = "Open";
+      actions.appendChild(open);
+    }
+    card.append(preview, name, path, meta, used, selectLabel, actions); grid.appendChild(card);
+  });
+}
+async function loadMediaManager() {
+  if (mediaManagerLoading) return;
+  mediaManagerLoading = true;
+  $("mediaManagerStatus").textContent = "Loading ImageKit folders…";
+  $("mediaManagerGrid").replaceChildren();
+  try {
+    if (!productsLoaded) await loadProducts();
+    const selected = $("mediaManagerFolder").value;
+    const folders = selected === "all" ? MEDIA_FOLDERS : [selected];
+    const results = await Promise.all(folders.map(listMediaFolder));
+    const seen = new Set();
+    mediaManagerAssets = results.flat().filter(a => {
+      const key = a.fileId || a.url || a.filePath;
+      if (!key || seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+    $("mediaManagerStatus").textContent = mediaManagerAssets.length + " file(s) loaded across " + folders.length + " folder(s). Usage checks compare product photo and 360° links.";
+    renderMediaManager();
+  } catch (error) {
+    $("mediaManagerStatus").textContent = error.message || "Could not load ImageKit media.";
+  } finally { mediaManagerLoading = false; }
+}
+async function deleteMediaAsset(asset) {
+  if (!asset.fileId) throw new Error("Missing ImageKit file ID for " + (asset.name || "a selected file"));
+  const usage = mediaUsage(asset);
+  for (const ref of usage) {
+    const product = products.find(p => p.id === ref.id);
+    if (!product) continue;
+    const oldImages = Array.isArray(product.images) ? product.images : (product.imageUrl ? [product.imageUrl] : []);
+    const nextImages = oldImages.filter(url => mediaUrlKey(url) !== mediaUrlKey(asset.url));
+    const patch = {};
+    if (nextImages.length !== oldImages.length || mediaUrlKey(product.imageUrl) === mediaUrlKey(asset.url)) {
+      patch.images = nextImages;
+      patch.imageUrl = nextImages[0] || "";
+    }
+    if (product.spinUrl && mediaUrlKey(product.spinUrl) === mediaUrlKey(asset.url)) patch.spinUrl = "";
+    if (Object.keys(patch).length) {
+      await updateDoc(doc(db, "products", product.id), patch);
+      Object.assign(product, patch);
+    }
+  }
+  await mediaManagerRequest("", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileId: asset.fileId }) });
+}
+async function bulkDeleteManagedMedia(singleAsset = null) {
+  if (mediaManagerDeleting) return;
+  const selected = singleAsset ? [singleAsset] : mediaManagerAssets.filter(a => mediaManagerSelected.has(a.fileId));
+  if (!selected.length) return;
+  const planned = selected.map(asset => ({ asset, usage: mediaUsage(asset) }));
+  const used = planned.filter(x => x.usage.length);
+  const usedLines = used.slice(0, 12).map(x => "• " + (x.asset.name || x.asset.filePath) + " — " + x.usage.map(p => p.name).join(", "));
+  if (used.length > 12) usedLines.push("…and " + (used.length - 12) + " more file(s) currently in use.");
+  const summary = used.length
+    ? "\n\nCurrently used files (" + used.length + "):\n" + usedLines.join("\n") + "\n\nTheir matching product photo/360° links will be removed before deleting those files."
+    : "\n\nNo matching product photo or 360° references were found.";
+  const ok = await confirmDialog({
+    title: "Delete " + selected.length + " media file(s)?",
+    text: "This permanently deletes the selected files from ImageKit. This cannot be undone." + summary + "\n\nFiles will be processed one at a time. If one fails, the remaining files will still be attempted.",
+    ok: used.length ? "Remove links & delete selected" : "Delete selected permanently",
+    danger: true
+  });
+  if (!ok) return;
+  mediaManagerDeleting = true;
+  $("mediaManagerStatus").textContent = "Deleting " + selected.length + " file(s) one at a time…";
+  renderMediaManager();
+  const deleted = [], failed = [];
+  for (const asset of selected) {
+    try {
+      await deleteMediaAsset(asset);
+      deleted.push(asset);
+      mediaManagerSelected.delete(asset.fileId);
+    } catch (error) {
+      failed.push({ asset, message: error?.message || "Delete failed" });
+    }
+    $("mediaManagerStatus").textContent = "Processed " + (deleted.length + failed.length) + " of " + selected.length + " · " + deleted.length + " deleted · " + failed.length + " failed";
+  }
+  try { await loadProducts(); } catch (_) {}
+  mediaManagerDeleting = false;
+  try { await loadMediaManager(); } catch (_) { renderMediaManager(); }
+  if (failed.length) {
+    const details = failed.slice(0, 8).map(x => "• " + (x.asset.name || x.asset.filePath) + ": " + x.message).join("\n");
+    alertDialog(deleted.length + " file(s) deleted. " + failed.length + " file(s) could not be deleted and remain selected.\n\n" + details + (failed.length > 8 ? "\n…plus " + (failed.length - 8) + " more." : ""), "Bulk delete finished with some failures");
+  } else {
+    toast(deleted.length + " media file(s) deleted successfully.");
+  }
+}
+
+$("mediaManagerFolder").onchange = () => { mediaManagerSelected.clear(); loadMediaManager(); };
+$("mediaManagerSelectVisible").onchange = () => {
+  const q = $("mediaManagerSearch").value.trim().toLowerCase();
+  const visible = mediaManagerAssets.filter(a => !q || [a.name, a.filePath, a.fileType, a.mime].join(" ").toLowerCase().includes(q));
+  if ($("mediaManagerSelectVisible").checked) visible.forEach(a => { if (a.fileId) mediaManagerSelected.add(a.fileId); });
+  else visible.forEach(a => mediaManagerSelected.delete(a.fileId));
+  renderMediaManager();
+};
+$("mediaManagerBulkDelete").onclick = () => bulkDeleteManagedMedia();
+$("mediaManagerSearch").oninput = renderMediaManager;
+$("mediaManagerRefresh").onclick = () => { mediaManagerSelected.clear(); loadMediaManager(); };
+
+/* ---- price break rows ---- */
+const tierRow = (m = "", p = "") => `<div class="trw"><input type="number" inputmode="numeric" min="1" step="1" placeholder="From qty" value="${esc(m)}" data-tm aria-label="From quantity"><input type="number" inputmode="decimal" min="0" step="any" placeholder="₦ per unit" value="${esc(p)}" data-tp aria-label="Price per unit in naira"><button type="button" class="del" data-tx aria-label="Remove this price break">×</button></div>`;
+function renderTiers(list) {
+  $("tierRows").innerHTML = (list && list.length ? list : [{ min: 1, price: "" }]).map(t => tierRow(t.min, t.price)).join("");
+  tierCheck();
+}
+function checkTiers() {                      // -> { tiers, warn } or { error }
+  const raw = [...$("tierRows").querySelectorAll(".trw")].map(r => ({ m: r.querySelector("[data-tm]").value.trim(), p: r.querySelector("[data-tp]").value.trim() })).filter(r => r.m || r.p);
+  if (!raw.length) return { error: "Add at least one price break." };
+  const t = raw.map(r => ({ min: Number(r.m), price: Number(r.p) }));
+  if (raw.some((r, i) => !r.m || !r.p || !Number.isInteger(t[i].min) || t[i].min < 1 || !(t[i].price > 0))) return { error: "Each price break needs a whole quantity (1 or more) and a price above 0." };
+  t.sort((x, y) => x.min - y.min);
+  if (t.some((x, i) => i && x.min === t[i - 1].min)) return { error: "Two price breaks have the same quantity." };
+  const warn = [];
+  if (t[0].min !== 1) warn.push("The first price break starts at " + t[0].min + ". Smaller orders will be charged that first price.");
+  if (t.some((x, i) => i && x.price > t[i - 1].price)) warn.push("A bigger quantity costs more per unit than a smaller one. Check the prices.");
+  return { tiers: t, warn };
+}
+function tierCheck() { const r = checkTiers(); $("tierWarn").textContent = r.warn && r.warn.length ? "⚠ " + r.warn.join(" ") : ""; packPreview(); }
+// Shows what the switch does, using this product's own price breaks.
+function packPreview() {
+  const el = $("packPreview"); if (!el) return;
+  const r = checkTiers(), t = r.tiers;
+  if (!t || t.length < 2) { el.textContent = $("pk").checked ? "Add at least two price breaks for pack pricing to have an effect." : ""; return; }
+  const split = q => { const out = []; let rem = q; for (let i = t.length - 1; i > 0; i--) { const n = Math.floor(rem / t[i].min) * t[i].min; if (n > 0) { out.push([n, t[i].price]); rem -= n; } } if (rem > 0) out.push([rem, t[0].price]); return out; };
+  if (!$("pk").checked) { const q = t[1].min + 3, u = [...t].reverse().find(x => q >= x.min).price; el.textContent = `Off: the price for the whole quantity applies to every unit. Example: ${q} → ${q} × ${nf(u)} = ${nf(q * u)}.`; return; }
+  const qs = [...new Set(t.slice(1).map(x => x.min + Math.max(1, Math.floor(x.min / 4))))].slice(0, 3);
+  el.innerHTML = "On: biggest packs first, leftovers at the base price.<br>" + qs.map(q => { const p = split(q); return `${q} → ${p.map(([n, pr]) => n + " × " + nf(pr)).join(" + ")} = ${nf(p.reduce((s, [n, pr]) => s + n * pr, 0))}`; }).join("<br>");
+}
+$("pk").addEventListener("change", packPreview);
+$("tierRows").addEventListener("input", tierCheck);
+$("tierRows").addEventListener("click", e => {
+  if (!e.target.closest("[data-tx]")) return;
+  e.target.closest(".trw").remove();
+  if (!$("tierRows").children.length) renderTiers([]);
+  tierCheck();
+});
+$("addTier").onclick = () => { $("tierRows").insertAdjacentHTML("beforeend", tierRow()); $("tierRows").lastElementChild.querySelector("[data-tm]").focus(); };
+
+/* ---- add / edit form (collapsed until needed) ---- */
+function openForm() { $("ft").hidden = false; $("f").hidden = false; $("addNew").hidden = true; $("f").scrollIntoView({ behavior: "smooth", block: "start" }); }
+function closeForm() { $("ft").hidden = true; $("f").hidden = true; $("addNew").hidden = false; }
+function reset() {
+  editId = null; $("f").reset(); renderTiers([]);
+  selectedPhotoFiles = []; showPhotoPreviews(); renderAttachedImagePreviews();
+  selectedSpinOutput = null; $("spinVideos").value = ""; renderSpinVideoSelection(); $("spinVideoStatus").textContent = "Select source video(s), then upload them here.";
+  $("uploadStatus").textContent = ""; $("skIdeas").innerHTML = ""; $("st").checked = true;
+  $("ft").textContent = "Add a product"; $("ferr").textContent = ""; packPreview();
+}
+$("addNew").onclick = () => { reset(); openForm(); $("nm").focus(); };
+$("fc").onclick = () => { reset(); closeForm(); };
+renderTiers([]);
+
+let saving = false;
+async function imageKitUpload(file, folder, fallbackName) {
+  const idToken = await auth.currentUser.getIdToken();
+  const res = await fetch(IMAGEKIT_AUTH_URL, { method: "POST", headers: { Authorization: "Bearer " + idToken } });
+  const a = await res.json(); if (!res.ok) throw new Error(a.error || "Could not authorise media upload.");
+  const body = new FormData();
+  Object.entries({ fileName: (file.name || fallbackName).replace(/[^a-zA-Z0-9._-]/g, "_"), publicKey: a.publicKey, token: a.token, expire: a.expire, signature: a.signature, folder, useUniqueFileName: "true" }).forEach(([k, v]) => body.append(k, v));
+  body.append("file", file, file.name || fallbackName);
+  const up = await fetch("https://upload.imagekit.io/api/v1/files/upload", { method: "POST", body }), out = await up.json();
+  if (!up.ok || !out.url) throw new Error(out.message || "Media upload failed.");
+  return out;
+}
+let uploadingSpin = false;
+async function uploadSpinToLibrary() {
+  if (uploadingSpin) return;
+  const localFiles = [...$("spinVideos").files];
+  if (!localFiles.length) { $("spinVideoStatus").textContent = "Choose one to three videos to process first."; return; }
+  if (localFiles.length > 3) { $("spinVideoStatus").textContent = "Choose at most 3 videos."; return; }
+  if (localFiles.some(f => !f.type.startsWith("video/") && !/\.(mp4|mov|m4v|webm|avi|mkv)$/i.test(f.name))) { $("spinVideoStatus").textContent = "Please choose video files only."; return; }
+  const button = $("uploadSpinVideos"); uploadingSpin = true; button.disabled = true; button.textContent = "Processing…";
+  $("spinVideoStatus").textContent = "Preparing 360° view…";
+  try {
+    const say = message => { $("spinVideoStatus").textContent = message; };
+    const spinBlob = await makeSpin(localFiles, say);
+    say("Uploading the finished 360° view…");
+    const out = await imageKitUpload(new File([spinBlob], "product.spin.json", { type: "application/json" }), SPIN_OUTPUT_FOLDER, "product.spin.json");
+    $("spinUrl").value = out.url; $("spinVideos").value = ""; selectedSpinOutput = null; renderSpinVideoSelection();
+    $("spinVideoStatus").textContent = "✓ 360° view uploaded successfully and attached to this product. You can now save the product, or continue editing.";
+  } catch (error) {
+    $("spinVideoStatus").textContent = (error.message === "video" ? "That video could not be read. Try an MP4." : (error.message || "360° upload failed.")) + " The source videos were not saved to ImageKit. Your product has not been saved.";
+  } finally { uploadingSpin = false; button.disabled = false; button.textContent = "Upload 360° videos"; }
+}
+$("uploadSpinVideos").onclick = uploadSpinToLibrary;
+const productForm = $("f");
+if (productForm) productForm.onsubmit = async e => {
+  e.preventDefault();
+  if (saving) return;
+  const tr = checkTiers();
+  if (tr.error) { $("ferr").textContent = tr.error; return; }
+  if (tr.warn.length && !(await confirmDialog({ title: "Check these prices", text: tr.warn.join("\n"), ok: "Save anyway" }))) return;
+  saving = true; $("fs").disabled = true; $("fs").textContent = "Saving…"; $("ferr").textContent = "";
+  try {
+    if ($("spinVideos").files.length) { $("ferr").textContent = "Upload the selected 360° videos first, then save the product."; return; }
+    if (selectedPhotoFiles.length) {          // photos picked but not uploaded yet: upload them now, so they are never lost
+      $("ferr").textContent = "Uploading photos…";
+      try { await doUpload(); }
+      catch (x) { $("ferr").textContent = (x.message || "Photo upload failed.") + " Nothing was saved."; return; }
+      $("ferr").textContent = "";
+    }
+    $("ferr").textContent = "";
+    const images = $("im").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 6);
+    if (images.some(s => !/^https:\/\//.test(s))) { $("ferr").textContent = "Each photo link must start with https://"; return; }
+    const searchTerms = $("sk").value.split(",").map(x => x.trim()).filter(Boolean).slice(0, 30);
+    const data = { name: $("nm").value.trim(), category: $("ct").value.trim(), unit: $("un").value.trim(), tiers: tr.tiers, emoji: $("em2").value.trim(), images, imageUrl: images[0] || "", description: $("de").value.trim(), spinUrl: $("spinUrl").value.trim(), searchTerms, inStock: $("st").checked, pricingMode: $("pk").checked ? "pack" : "tier" };
+    const wasEdit = !!editId;
+    try {
+      if (editId) await setDoc(doc(db, "products", editId), data, { merge: true });
+      else await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() });
+    } catch (err) { $("ferr").textContent = "Could not save. Confirm this account is approved in adminAccess."; return; }
+    toast(wasEdit ? "Product updated" : "Product added");
+    reset(); closeForm(); loadProducts();
+  } finally { saving = false; $("fs").disabled = false; $("fs").textContent = "Save product"; }
+};
+
+$("pl").onclick = async e => {
+  const d = e.target.dataset;
+  if (d.st) {                                  // one-tap stock toggle
+    const p = products.find(x => x.id === d.st); if (!p) return;
+    const next = p.inStock === false;
+    e.target.disabled = true;
+    try {
+      await updateDoc(doc(db, "products", p.id), { inStock: next });
+      p.inStock = next; pIdx = buildProductIndex(products); renderProductManager();
+      toast(p.name + (next ? " is back in stock" : " is marked out of stock"));
+    } catch (_) { e.target.disabled = false; toast("Could not update. Try again."); }
+  }
+  if (d.e) {
+    const p = products.find(x => x.id === d.e); reset(); editId = p.id;
+    $("nm").value = p.name; $("ct").value = p.category; $("un").value = p.unit;
+    renderTiers(p.tiers);
+    $("em2").value = p.emoji || ""; $("st").checked = p.inStock !== false; $("pk").checked = p.pricingMode === "pack"; packPreview();
+    $("im").value = (p.images && p.images.length ? p.images : (p.imageUrl ? [p.imageUrl] : [])).join("\n");
+    $("spinUrl").value = p.spinUrl || ""; $("de").value = p.description || ""; $("sk").value = Array.isArray(p.searchTerms) ? p.searchTerms.join(", ") : (p.searchTerms || ""); renderAttachedImagePreviews();
+    $("ft").textContent = "Edit product"; openForm();
+  }
+  if (d.d) {
+    const p = products.find(x => x.id === d.d);
+    if (await confirmDialog({ title: `Delete "${p ? p.name : "this product"}"?`, text: "Customers will no longer see it. Past orders keep their own copy of the details.", ok: "Delete product", danger: true })) {
+      try { await deleteDoc(doc(db, "products", d.d)); toast("Product deleted"); loadProducts(); }
+      catch (_) { toast("Could not delete. Try again."); }
+    }
+  }
+};
+
+
+/* ---------- Staff and customers (admin) ---------- */
+let staff = [], clients = [], unsubStaff = null, unsubClients = null, cfilter = "all", editClient = null, blockClient = null;
+const fold2 = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+const phoneShow = id => { const l = "0" + String(id).slice(3); return l.slice(0, 4) + " " + l.slice(4, 7) + " " + l.slice(7); };
+const sdate = ts => ts && ts.toDate ? ts.toDate().toLocaleDateString("en-NG") : "just now";
+const salesmen = () => staff.filter(s => s.role === "salesman" && s.status === "approved");
+const deliveryStaff = () => staff.filter(s => ["delivery","salesman"].includes(s.role) && s.status === "approved");
+
+function watchStaff() {
+  if (unsubStaff) unsubStaff();
+  unsubStaff = onSnapshot(collection(db, "staff"), snap => {
+    staff = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderStaff(); fillSalesmanFilter(); renderClients(); renderOrders();
+  }, () => { $("stL").innerHTML = '<p class="mut">Could not load staff. Publish the latest Firestore rules first.</p>'; });
+}
+function watchClients() {
+  if (unsubClients) unsubClients();
+  unsubClients = onSnapshot(query(collection(db, "clients"), orderBy("createdAt", "desc")), snap => {
+    clients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderClients();
+  }, () => { $("clientList").innerHTML = '<p class="mut">Could not load customers. Publish the latest Firestore rules first.</p>'; });
+}
+
+/* Staff */
+const SBADGE = { pending: ["warn", "Waiting for approval"], approved: ["ok", "Approved"], suspended: ["bad", "Suspended"] };
+function renderStaff() {
+  const pend = staff.filter(s => s.status === "pending").length;
+  setTabCount("t4", "Staff", pend);
+  const order = { pending: 0, approved: 1, suspended: 2 };
+  const list = staff.slice().sort((x, y) => (order[x.status] ?? 3) - (order[y.status] ?? 3) || String(x.name).localeCompare(String(y.name)));
+  $("stL").innerHTML = list.length ? list.map(s => {
+    const [cls, lab] = SBADGE[s.status] || ["", s.status];
+    const btn = s.status === "pending" ? `<button data-sid="${esc(s.id)}" data-sv="approved">Approve</button><button class="del" data-sid="${esc(s.id)}" data-sv="suspended">Reject</button>`
+      : s.status === "approved" ? `<button class="del" data-sid="${esc(s.id)}" data-sv="suspended">Suspend</button>`
+      : `<button data-sid="${esc(s.id)}" data-sv="approved">Reinstate</button>`;
+    return `<div class="card"><div class="item"><strong>${esc(s.name)}</strong><span class="bdg ${cls}">${esc(lab)}</span></div>
+<div class="mut">${esc(s.email)} · ${esc(s.phone)}</div>
+<div class="acts"><select data-sr="${esc(s.id)}" aria-label="Role for ${esc(s.name)}"><option value="salesman" ${s.role === "salesman" ? "selected" : ""}>Salesman</option><option value="delivery" ${s.role === "delivery" ? "selected" : ""}>Delivery</option></select>${btn}</div></div>`;
+  }).join("") : '<p class="mut">No staff yet. People request access on staff.html after signing in.</p>';
+}
+$("stL").onclick = async e => {
+  const b = e.target.closest("[data-sid]"); if (!b) return;
+  const s = staff.find(x => x.id === b.dataset.sid); if (!s) return;
+  if (b.dataset.sv === "suspended" && s.status === "approved" && !(await confirmDialog({ title: `Suspend ${s.name}?`, text: "They lose access immediately.", ok: "Suspend", danger: true }))) return;
+  try { await updateDoc(doc(db, "staff", s.id), { status: b.dataset.sv, approvedAt: serverTimestamp(), approvedBy: current.uid }); toast(`${s.name}: ${b.dataset.sv}`); }
+  catch (_) { toast("Could not update. Try again."); }
+};
+$("stL").onchange = async e => {
+  const id = e.target.dataset.sr; if (!id) return;
+  try { await updateDoc(doc(db, "staff", id), { role: e.target.value }); toast("Role updated"); }
+  catch (_) { toast("Could not update. Try again."); }
+};
+
+/* Customers */
+const CBADGE = { pending: ["warn", "Awaiting verification"], verified: ["ok", "Verified"], blocked: ["bad", "Blocked"] };
+function dupSet() {                 // customers that share a shop name, or the same name and address start, with another
+  const m = {}, keys = c => [fold2(c.shopName) && "s:" + fold2(c.shopName), fold2(c.name) && "n:" + fold2(c.name) + "|" + fold2(c.address).slice(0, 20)].filter(Boolean);
+  clients.forEach(c => keys(c).forEach(k => { m[k] = (m[k] || 0) + 1; }));
+  return new Set(clients.filter(c => keys(c).some(k => m[k] > 1)).map(c => c.id));
+}
+function fillSalesmanFilter() {
+  const cur = $("clientSalesman").value;
+  $("clientSalesman").innerHTML = '<option value="">All salesmen</option>' + salesmen().map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+  $("clientSalesman").value = cur;
+}
+function renderClients() {
+  const dups = dupSet(), q = fold2($("clientSearch").value), sm = $("clientSalesman").value;
+  const counts = { all: clients.length, pending: 0, verified: 0, blocked: 0, dup: dups.size };
+  clients.forEach(c => { if (counts[c.status] !== undefined) counts[c.status]++; });
+  setTabCount("t3", "Customers", counts.pending);
+  $("clientChips").innerHTML = [["all", "All"], ["pending", "To verify"], ["verified", "Verified"], ["blocked", "Blocked"], ["dup", "Possible duplicates"]].map(([k, l]) => `<button type="button" class="chipb${cfilter === k ? " on" : ""}" data-cf="${k}">${l} (${counts[k]})</button>`).join("");
+  let items = clients;
+  if (cfilter === "dup") items = items.filter(c => dups.has(c.id)); else if (cfilter !== "all") items = items.filter(c => c.status === cfilter);
+  if (sm) items = items.filter(c => c.salesmanId === sm);
+  if (q) items = items.filter(c => fold2([c.name, c.shopName, c.phone, c.address, c.salesmanName].join(" ")).includes(q));
+  $("clientCount").textContent = `${items.length} of ${clients.length} customer(s)`;
+  const opts = salesmen().map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+  $("clientList").innerHTML = !clients.length ? '<p class="mut">No customers yet. Salesmen add them from the staff page.</p>' : !items.length ? '<p class="mut">No customers match.</p>' : items.map(c => {
+    const [cls, lab] = CBADGE[c.status] || ["", c.status], id = esc(c.id), tel = "+" + esc(c.phone);
+    const act = c.status === "verified" ? "" : c.status === "blocked" ? `<button data-cv="${id}" data-op="unblock">Unblock</button>` : `<button data-cv="${id}" data-op="verify">Verify</button>`;
+    return `<div class="card"><div class="item"><strong>${esc(c.name)} · ${esc(c.shopName)}</strong><span class="bdg ${cls}">${esc(lab)}</span></div>
+<div class="mut">${esc(phoneShow(c.phone))} · ${esc(c.address)}</div>
+<div class="mut">Salesman: ${esc(c.salesmanName)} · Added ${esc(sdate(c.createdAt))}${dups.has(c.id) ? " · ⚠ Possible duplicate" : ""}${c.status === "blocked" && c.blockReason ? " · Reason: " + esc(c.blockReason) : ""}</div>
+<div class="acts"><a class="lnk" href="${tel.replace("+", "tel:+")}">Call</a>${act}${c.status !== "blocked" ? `<button class="del" data-cv="${id}" data-op="block">Block</button>` : ""}<button class="sec" data-cv="${id}" data-op="edit">Edit</button>
+<select data-cr="${id}" aria-label="Reassign ${esc(c.name)}"><option value="">Reassign to…</option>${opts}</select></div></div>`;
+  }).join("");
+}
+$("clientSearch").addEventListener("input", renderClients);
+$("clientSalesman").addEventListener("change", renderClients);
+$("clientChips").onclick = e => { const k = e.target.dataset.cf; if (!k) return; cfilter = k; renderClients(); };
+$("clientList").onclick = async e => {
+  const b = e.target.closest("[data-cv]"); if (!b) return;
+  const c = clients.find(x => x.id === b.dataset.cv); if (!c) return;
+  const op = b.dataset.op;
+  try {
+    if (op === "verify") { await updateDoc(doc(db, "clients", c.id), { status: "verified", verifiedAt: serverTimestamp(), verifiedBy: current.uid, blockReason: "" }); toast("Customer verified"); }
+    if (op === "unblock") { await updateDoc(doc(db, "clients", c.id), { status: "pending", blockReason: "" }); toast("Unblocked. Verify again when ready."); }
+    if (op === "block") { blockClient = c; $("bdWho").textContent = `${c.name} · ${c.shopName} (${phoneShow(c.phone)})`; $("bdR").value = ""; $("blockDlg").showModal(); }
+    if (op === "edit") { editClient = c; $("cdN").value = c.name; $("cdS").value = c.shopName; $("cdA").value = c.address; $("cdP").textContent = phoneShow(c.phone); $("cdE").textContent = ""; $("clientDlg").showModal(); }
+  } catch (_) { toast("Could not update. Try again."); }
+};
+$("clientList").onchange = async e => {
+  const id = e.target.dataset.cr, sid = e.target.value; if (!id || !sid) return;
+  const s = staff.find(x => x.id === sid), c = clients.find(x => x.id === id); if (!s || !c) return;
+  if (!(await confirmDialog({ title: "Reassign customer?", text: `Move ${c.name} to ${s.name}?`, ok: "Reassign" }))) { renderClients(); return; }
+  try { await updateDoc(doc(db, "clients", id), { salesmanId: s.id, salesmanName: s.name, reassignedAt: serverTimestamp() }); toast("Reassigned to " + s.name); }
+  catch (_) { toast("Could not reassign. Try again."); renderClients(); }
+};
+$("cdCancel").onclick = () => $("clientDlg").close();
+$("cdDel").onclick = async () => {
+  const c = editClient; if (!c) return;
+  $("clientDlg").close();
+  if (!(await confirmDialog({ title: `Delete ${c.name}?`, text: "This removes the customer record. If they are fake or a mistake, Block is usually better because it keeps the history.", ok: "Delete customer", danger: true }))) return;
+  try { await deleteDoc(doc(db, "clients", c.id)); toast("Customer deleted"); } catch (_) { toast("Could not delete. Try again."); }
+};
+$("cdSave").onclick = async () => {
+  const name = $("cdN").value.trim(), shopName = $("cdS").value.trim(), address = $("cdA").value.trim();
+  if (!name || !shopName || !address) { $("cdE").textContent = "Name, shop name and address are all required."; return; }
+  try { await updateDoc(doc(db, "clients", editClient.id), { name, shopName, address, updatedAt: serverTimestamp() }); $("clientDlg").close(); toast("Customer updated"); }
+  catch (_) { $("cdE").textContent = "Could not save. Try again."; }
+};
+$("bdCancel").onclick = () => $("blockDlg").close();
+$("bdGo").onclick = async () => {
+  try { await updateDoc(doc(db, "clients", blockClient.id), { status: "blocked", blockReason: $("bdR").value.trim(), blockedAt: serverTimestamp(), blockedBy: current.uid }); $("blockDlg").close(); toast("Customer blocked"); }
+  catch (_) { $("bdR").placeholder = "Could not block. Try again."; }
+};
+
+/* ---------- Orders (live: new orders appear without refreshing) ---------- */
+const STATUSES = [["new", "New"], ["confirmed", "Confirmed"], ["dispatched", "Out for delivery"], ["delivered", "Delivered"], ["returned", "Returned"], ["cancelled", "Cancelled"]];
+const SLABEL = Object.fromEntries(STATUSES);
+const NEXT_STATUS = { new: ["confirmed","dispatched","cancelled"], confirmed: ["dispatched","delivered","cancelled"], dispatched: ["delivered","cancelled"], delivered: ["returned"], cancelled: [], returned: [] };
+const BASE_TITLE = document.title;
+let sfilter = "all", orderMode = "active", unsubOrders = null, ordersShown = 25, ordersDirty = false;
+const orderOpen = new Map();      // remembers cards the admin opened or closed, across live updates
+const intl = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "234" + d.slice(1); return d; };
+function watchOrders() {
+  if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+  return new Promise((resolve, reject) => {
+    let first = true;
+    unsubOrders = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
+      orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      oIdx = buildOrderIndex(orders); renderOrders(); renderDashboard();
+      if (first) { first = false; resolve(); }
+    }, err => { if (first) { first = false; reject(err); } });
+  });
+}
+function renderOrders() {
+  const activeOrderCount = orders.filter(o => ["new", "confirmed", "dispatched"].includes(o.status)).length;
+  const archiveOrderCount = orders.filter(o => ["delivered", "cancelled", "returned"].includes(o.status)).length;
+  $("activeOrderCount").textContent = activeOrderCount;
+  $("archiveOrderCount").textContent = archiveOrderCount;
+  const ae = document.activeElement;      // do not rebuild the list while someone is typing in an order card
+  if (ae && ae !== document.body && $("ol").contains(ae) && ae.matches("input,textarea")) { ordersDirty = true; return; }
+  const q = $("orderSearch").value.trim();
+  const r = q && oIdx ? searchOrders(oIdx, q) : { items: orders, closest: false };
+  const archived = ["delivered", "cancelled", "returned"];
+  const allowed = orderMode === "archive" ? archived : ["new", "confirmed", "dispatched"];
+  const from = $("orderFrom").value ? new Date($("orderFrom").value + "T00:00:00") : null;
+  const to = $("orderTo").value ? new Date($("orderTo").value + "T23:59:59.999") : null;
+  const scoped = r.items.filter(o => {
+    if (!allowed.includes(o.status)) return false;
+    const d = orderDate(o);
+    if (from && (!d || d < from)) return false;
+    if (to && (!d || d > to)) return false;
+    return true;
+  });
+  const counts = { all: scoped.length };
+  const visibleStatuses = STATUSES.filter(([k]) => allowed.includes(k));
+  visibleStatuses.forEach(([k]) => { counts[k] = scoped.filter(o => o.status === k).length; });
+  $("ordersActive").className = orderMode === "active" ? "" : "sec";
+  $("ordersArchive").className = orderMode === "archive" ? "" : "sec";
+  $("orderModeHint").textContent = orderMode === "archive" ? "Completed and closed orders" : "Orders needing attention";
+  $("statusChips").innerHTML = [["all", "All"], ...visibleStatuses].map(([k, l]) => `<button type="button" class="chipb${sfilter === k ? " on" : ""}" data-sf="${k}">${l} (${counts[k] || 0})</button>`).join("");
+  let items = sfilter === "all" ? scoped : scoped.filter(o => o.status === sfilter);
+  if (sfilter === "all" && !q) items = items.slice().sort((x, y) => (y.status === "new") - (x.status === "new"));
+  const n = orders.filter(o => o.status === "new").length;
+  setTabCount("t2", "Orders", n);
+  document.title = (n ? `(${n}) ` : "") + BASE_TITLE;
+  const sum = items.filter(o => o.status !== "cancelled").reduce((t, o) => t + (Number(o.total) || 0), 0);
+  $("orderCount").textContent = !items.length ? (orderMode === "archive" ? "No archived orders match these filters." : "No active orders match these filters.") : `${items.length} matching ${orderMode === "archive" ? "archived" : "active"} order(s)${r.closest ? " (closest)" : ""} · ${nf(sum)} excluding cancelled`;
+  const shown = items.slice(0, ordersShown), more = items.length > shown.length ? `<button type="button" class="sec" data-more="1" style="width:100%">Show ${Math.min(25, items.length - shown.length)} more (${items.length - shown.length} left)</button>` : "";
+  $("ol").innerHTML = !orders.length ? '<p class="mut">No orders yet.</p>' : !items.length ? '<p class="mut">No matching orders. Try another filter, name, phone number, tracking code or item.</p>' : shown.map(o => {
+    const orderCreated = orderDate(o);
+    const when = orderCreated ? orderCreated.toLocaleString("en-NG") : "";
+    const code = o.trackingCode || o.id, tel = String(o.phone || "").replace(/[^\d+]/g, "");
+    const wa = whatsappUrl(o.phone, whatsappText(o)), sms = smsUrl(o.phone, smsText(o));
+    const opts = [[o.status, SLABEL[o.status] || o.status], ...(NEXT_STATUS[o.status] || []).map(k => [k, SLABEL[k] || k])];
+    const isOpen = orderOpen.has(o.id) ? orderOpen.get(o.id) : o.status === "new";
+    const short = o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleDateString("en-NG", { day: "numeric", month: "short" }) : "";
+    const sCls = { new: "warn", delivered: "ok", cancelled: "bad", returned: "bad" }[o.status] || "";
+    const pm = ["cancelled", "returned"].includes(o.status) ? null : ({ paid: ["ok", "Paid"], partial: ["warn", "Part paid"], unpaid: ["bad", "Unpaid"], overpaid: ["warn", "Overpaid"] }[o.paymentStatus || "unpaid"] || ["", "Unpaid"]);
+    return `<details class="card ocard" data-order-card="${esc(o.id)}" ${isOpen ? "open" : ""}><summary><span class="otop"><strong>${esc(o.name)}${o.clientShopName ? " · " + esc(o.clientShopName) : ""}</strong><span class="ototal">${nf(o.total)}</span></span><span class="omid"><span class="bdg ${sCls}">${esc(SLABEL[o.status] || o.status)}</span>${pm ? `<span class="bdg ${pm[0]}">${pm[1]}</span>` : ""}<span class="mut">${esc(o.trackingCode || o.id)} · ${esc(short)}</span></span></summary><div class="obody"><div class="item"><span class="mut">Status</span>
+<select data-s="${esc(o.id)}" aria-label="Status for ${esc(code)}" style="width:auto;margin:0">${opts.map(([k, l]) => `<option value="${esc(k)}" ${o.status === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+<div class="mut">${esc(code)} · ${esc(when)} · ${esc(o.clientId ? phoneShow(o.phone) : o.phone)} · ${esc(o.address)}${o.email ? " · " + esc(o.email) : (o.createdByUid ? " · staff sale" : " · guest")}${o.clientShopName ? " · Shop: " + esc(o.clientShopName) : ""}${o.salesmanName ? " · Sold by: " + esc(o.salesmanName) : ""}</div>
+<div>${(o.items || []).map(i => (i.breakdown ? `${esc(i.name)}: ${esc(i.breakdown)} = ${nf(i.lineTotal)}` : `${i.qty} × ${esc(i.name)} @ ${nf(i.price)}`)).join("<br>")}</div>
+<div><a class="lnk" href="tel:${esc(tel)}">Call</a><a class="lnk" href="${esc(wa)}" target="_blank" rel="noopener">Send by WhatsApp</a><a class="lnk" href="${esc(sms)}">Send by SMS</a><button type="button" class="sec" data-print="${esc(o.id)}">Print order slip</button></div>
+<div class="acts"><span class="mut">Delivery</span><select data-driver="${esc(o.id)}" aria-label="Delivery person for ${esc(code)}" style="width:auto;margin:0" ${["new","cancelled","delivered"].includes(o.status)?"disabled":""}><option value="">Unassigned</option>${deliveryStaff().map(s=>`<option value="${esc(s.id)}" ${o.deliveryUid===s.id?"selected":""}>${esc(s.name)} · ${s.role==="salesman"?"Salesman":"Delivery"}</option>`).join("")}</select><span class="mut">${o.deliveryName?"Assigned: "+esc(o.deliveryName)+" · "+esc(o.deliveryStatus||"assigned"):"No delivery person assigned"}${o.deliveryNote?" · Issue: "+esc(o.deliveryNote):""}</span></div></div></details>`;
+  }).join("") + more;
+}
+async function assignDelivery(id, personId) {
+  const order = orders.find(o => o.id === id), person = deliveryStaff().find(s => s.id === personId);
+  if (!person) { renderOrders(); return; }
+  if (!order || !["confirmed", "dispatched"].includes(order.status)) { await alertDialog("Only confirmed orders can be assigned for delivery."); renderOrders(); return; }
+  if (!(await confirmDialog({ title: "Assign delivery?", text: `${person.name} will see order ${order.trackingCode || id} on their staff page.`, ok: "Assign" }))) { renderOrders(); return; }
+  try { await updateDoc(doc(db, "orders", id), { deliveryUid: person.id, deliveryName: person.name || "", deliveryPhone: person.phone || "", deliveryStatus: "assigned", deliveryNote: "", deliveryAssignedAt: serverTimestamp(), deliveryAssignedBy: current.uid }); toast("Delivery assigned to " + person.name); }
+  catch (err) { await alertDialog("Could not assign delivery: " + err.message); renderOrders(); }
+}
+$("orderSearch").addEventListener("input", () => { ordersShown = 25; renderOrders(); });
+$("ol").addEventListener("click", e => {
+  const btn=e.target.closest("[data-print]"); if(!btn)return;
+  const o=orders.find(x=>x.id===btn.dataset.print); if(!o)return;
+  const code=o.trackingCode||o.id, date=orderDate(o);
+  const moneyText=n=>"₦"+Number(n||0).toLocaleString("en-NG",{maximumFractionDigits:2});
+  const status=SLABEL[o.status]||o.status||"New";
+  const itemRows=(o.items||[]).map((i,index)=>{
+    const qty=Number(i.qty)||0, line=Number(i.lineTotal??(qty*(Number(i.price)||0)))||0;
+    return `<tr><td class="num">${index+1}</td><td><strong>${esc(i.name||"Product")}</strong>${i.breakdown?`<small>${esc(i.breakdown)}</small>`:""}<small>${esc(i.unit||"")}</small></td><td class="right">${qty.toLocaleString("en-NG")}</td><td class="right">${moneyText(i.price)}</td><td class="right strong">${moneyText(line)}</td></tr>`;
+  }).join("");
+  const paidKnown=o.paymentTotal!=null, paid=Math.max(0,Number(o.paymentTotal)||0);
+  const balance=o.paymentBalance==null?Math.max(0,Number(o.total||0)-paid):Math.max(0,Number(o.paymentBalance)||0);
+  const paymentLabel=o.paymentMethod==="bank_transfer"?"Bank transfer":o.paymentMethod==="arrange"?"Arrange with ÀtẹMart":(o.paymentMethod||"Not specified");
+  const paymentBlock=paidKnown?`<div class="totalrow"><span>Payment received</span><strong>${moneyText(paid)}</strong></div><div class="totalrow balance"><span>Outstanding balance</span><strong>${moneyText(balance)}</strong></div>`:"";
+  const account=o.paymentAccountSnapshot?`<p><b>Transfer account:</b> ${esc(o.paymentAccountSnapshot.bankName)} · ${esc(o.paymentAccountSnapshot.accountName)} · ${esc(o.paymentAccountSnapshot.accountNumber)}</p>`:"";
+  const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ÀtẹMart order ${esc(code)}</title><style>
+  *{box-sizing:border-box}body{font:13px/1.45 Arial,Helvetica,sans-serif;color:#1d2b21;margin:0;background:#fff}
+  .sheet{max-width:900px;margin:0 auto;padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid #087a32;padding-bottom:16px}
+  h1{font-size:27px;letter-spacing:-.6px;color:#064b29;margin:0}.tag{font-size:10px;letter-spacing:1.4px;font-weight:bold;color:#718073;margin-top:3px}
+  .doc{text-align:right}.doc h2{font-size:19px;margin:0 0 4px;color:#064b29}.ref{font-size:15px;font-weight:bold}.muted{color:#647268}
+  .pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.pill{border-radius:20px;background:#edf4ed;color:#064b29;padding:4px 9px;font-size:11px;font-weight:bold}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.panel{border:1px solid #dce5dc;border-radius:9px;padding:12px;min-width:0}.panel h3{margin:0 0 8px;color:#064b29;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+  .panel p{margin:3px 0;overflow-wrap:anywhere}.items{width:100%;border-collapse:collapse;margin-top:12px}.items th{background:#064b29;color:white;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;text-align:left}
+  .items td{padding:10px 8px;border-bottom:1px solid #e3e9e2;vertical-align:top}.items tbody tr:nth-child(even){background:#f7faf6}.items small{display:block;color:#6a776c;font-size:10px}.num{color:#78847a;width:28px}.right{text-align:right;white-space:nowrap}.strong{font-weight:bold}
+  .summary{margin:14px 0 0 auto;max-width:340px;border:1px solid #dce5dc;border-radius:9px;padding:12px}.totalrow{display:flex;justify-content:space-between;gap:18px;padding:4px 0}.grand{border-top:1px solid #dce5dc;margin-top:6px;padding-top:10px;font-size:18px;color:#064b29;font-weight:bold}.balance{color:#9a4a00}
+  .notice{margin-top:18px;padding:10px 12px;background:#fff8e8;border-left:3px solid #f0a12b;color:#5e4a25;font-size:11px}.foot{border-top:1px solid #e0e6df;margin-top:24px;padding-top:10px;color:#718073;font-size:10px;display:flex;justify-content:space-between;gap:12px}
+  @page{size:A4;margin:12mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{max-width:none;padding:0}.panel,.summary,.items tr{break-inside:avoid}thead{display:table-header-group}}
+  @media(max-width:560px){.sheet{padding:16px}.top{flex-direction:column}.doc{text-align:left}.grid{grid-template-columns:1fr}.items{font-size:11px}.items th,.items td{padding:7px 4px}}
+  </style></head><body><main class="sheet">
+  <header class="top"><div><h1>ÀtẹMart</h1><div class="tag">SHOP SMART. LIVE BETTER.</div><p class="muted">Wholesale orders · Ibadan, Nigeria</p></div><div class="doc"><h2>ORDER SUMMARY</h2><div class="ref">${esc(code)}</div><div class="muted">${esc(date?date.toLocaleString("en-NG"):"Date unavailable")}</div><div class="pills"><span class="pill">${esc(status)}</span><span class="pill">${esc((o.paymentStatus||"unpaid").toUpperCase())}</span></div></div></header>
+  <section class="grid"><div class="panel"><h3>Customer</h3><p><b>${esc(o.name||"Customer")}</b></p>${o.clientShopName?`<p>${esc(o.clientShopName)}</p>`:""}<p>${esc(o.phone||"")}</p>${o.email?`<p>${esc(o.email)}</p>`:""}<p>${esc(o.address||"Delivery address not provided")}</p></div>
+  <div class="panel"><h3>Order handling</h3><p><b>Payment:</b> ${esc(paymentLabel)}</p><p><b>Salesperson:</b> ${esc(o.salesmanName||"Online / direct")}</p><p><b>Delivery:</b> ${esc(o.deliveryName||"Not assigned")}</p>${o.deliveryStatus?`<p><b>Delivery status:</b> ${esc(o.deliveryStatus)}</p>`:""}${o.deliveryNote?`<p><b>Delivery note:</b> ${esc(o.deliveryNote)}</p>`:""}${account}</div></section>
+  <h3 style="color:#064b29;margin:20px 0 6px">Items ordered · ${(o.items||[]).length} line(s)</h3><table class="items"><thead><tr><th>#</th><th>Product / details</th><th class="right">Qty</th><th class="right">Unit price</th><th class="right">Line total</th></tr></thead><tbody>${itemRows||'<tr><td colspan="5">No item details available.</td></tr>'}</tbody></table>
+  <section class="summary"><div class="totalrow grand"><span>Order total</span><span>${moneyText(o.total)}</span></div>${paymentBlock}</section>
+  <div class="notice"><b>Payment note:</b> This document is an order summary, not a payment receipt. Bank transfers are marked paid only after ÀtẹMart verifies the credit.</div>
+  <footer class="foot"><span>Thank you for choosing ÀtẹMart.</span><span>Order reference: ${esc(code)}</span></footer>
+  </main><\/script>
+</body></html>`;
+  previewDialog({title:"Order summary · "+code,html});
+});
+$("statusChips").onclick = e => { const k = e.target.dataset.sf; if (!k) return; sfilter = k; ordersShown = 25; renderOrders(); };
+function setOrderMode(mode) { orderMode = mode; sfilter = "all"; ordersShown = 25; renderOrders(); }
+$("ordersActive").onclick = () => setOrderMode("active");
+$("ordersArchive").onclick = () => setOrderMode("archive");
+["orderFrom", "orderTo"].forEach(id => $(id).addEventListener("change", () => { ordersShown = 25; renderOrders(); }));
+$("clearOrderDates").onclick = () => { $("orderFrom").value = ""; $("orderTo").value = ""; ordersShown = 25; renderOrders(); };
+const CONFIRM_TEXT = {
+  confirmed: "Stock for these items will be deducted from inventory.",
+  dispatched: "The customer will see this order as out for delivery. Stock is deducted now if it was not already.",
+  delivered: "Only do this once the goods have been handed over.",
+  returned: "The returned goods go back into inventory.",
+  cancelled: "The order is closed. If stock was already deducted, it goes back into inventory."
+};
+const CONFIRM_OK = { confirmed: "Confirm order", dispatched: "Mark out for delivery", delivered: "Mark delivered", returned: "Mark returned", cancelled: "Cancel order" };
+$("ol").onchange = async e => {
+  if (e.target.dataset.driver) { await assignDelivery(e.target.dataset.driver, e.target.value); return; }
+  const code = e.target.dataset.s; if (!code) return;
+  const next = e.target.value, order = orders.find(o => o.id === code);
+  if (!order || next === order.status) return;
+  const ok = await confirmDialog({ title: `Change to “${SLABEL[next] || next}”?`, text: `${order.name} · ${nf(order.total)} · ${order.trackingCode || code}\n\n${CONFIRM_TEXT[next] || ""}`, ok: CONFIRM_OK[next] || "Yes, change it", danger: next === "cancelled" || next === "returned" });
+  if (!ok) { renderOrders(); return; }
+  e.target.disabled = true;
+  try { await updateOrderStatusWithInventory(code, next); toast("Order updated"); }
+  catch (err) { await alertDialog(err.message || "Could not update this order. Refresh and try again."); renderOrders(); }
+  finally { e.target.disabled = false; }
+};
+$("ol").addEventListener("click", e => {
+  if (e.target.closest("[data-more]")) { ordersShown += 25; renderOrders(); return; }
+  const sum = e.target.closest("summary");
+  if (sum) { const card = sum.parentElement; setTimeout(() => orderOpen.set(card.dataset.orderCard, card.open), 0); }
+});
+$("ol").addEventListener("focusout", () => { if (ordersDirty) { ordersDirty = false; setTimeout(renderOrders, 0); } });
+</script>
+<script type="module" src="./theme-runtime.mjs?v=20261221e"></script>
+</body>
+</html>
