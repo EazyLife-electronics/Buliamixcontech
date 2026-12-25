@@ -336,6 +336,7 @@ let P = [], cart = {}, cat = "All", term = "", user = null, paymentAccounts = []
 let isAdmin = false, isSalesman = false, staffSale = false, sellerName = "", staffClients = [], selectedClient = null;
 let unsel = new Set();                                  // cart lines ticked off: kept for later, not ordered now
 let saved = { name: "", phone: "", address: "" };       // remembered name, phone and delivery address
+document.documentElement.dataset.whatsapp = WHATSAPP;
 const nf = x => "₦" + Number(x).toLocaleString("en-NG");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
