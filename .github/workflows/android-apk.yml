@@ -1,6 +1,13 @@
 name: Build Buliamix Android APK
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/android-apk.yml"
   push:
     branches: [main, feature/buliamix-android-wrapper, feature/buliamix-brand-identity]
     paths:
