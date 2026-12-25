@@ -30,6 +30,7 @@
 <div class="cats"></div>
 <div id="banner"><div><h2>Shop Buliamix</h2><p>We Sell. We Repair. We Swap.</p><button type="button" data-go="cats">Shop now</button></div>${icon("laptop")}</div>
 <div id="perks"><div><b>Sales</b>Laptops &amp; phones</div><div><b>Repairs</b>Device support</div><div><b>Swap</b>Ask us</div></div>
+<div id="repairCard"><h3>Need a laptop or phone repaired?</h3><p>Tell us what is wrong with your device and request a repair assessment.</p><button type="button" id="repairOpen">Request a repair</button></div>
 <div class="sec"><span>Recommended for you</span><button type="button" data-go="shop">View all</button></div>
 </section>
 <section id="catview"><h3 class="title">Categories</h3><div class="cats"></div></section>`);
@@ -40,9 +41,24 @@
   const nav = document.createElement("nav");
   nav.id = "tabs";
   nav.setAttribute("aria-label", "Main");
-  nav.innerHTML = [["home", "Home"], ["cats", "Categories"], ["track", "Orders"], ["cart", "Cart"], ["account", "Account"]]
+  nav.innerHTML = [["home", "Home"], ["cats", "Categories"], ["track", "Track order"], ["cart", "Cart"], ["account", "Account"]]
     .map(([id, label]) => `<button type="button" data-go="${id}">${icon(id)}<span>${label}</span>${id === "cart" ? "<em hidden></em>" : ""}</button>`).join("");
   document.body.appendChild(nav);
+
+  const repair = document.createElement("dialog");
+  repair.id = "repairDlg";
+  repair.setAttribute("aria-labelledby","repairTitle");
+  repair.innerHTML = `<form id="repairForm"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="repairTitle">Request a repair</h2><button type="button" id="repairClose" aria-label="Close" style="border:0;background:none;color:inherit;font-size:24px">×</button></div><p class="mut">Share a few details so our team can understand the issue before you bring in the device.</p><label>Device type<select name="device" required><option value="">Choose device</option><option>Laptop</option><option>Desktop computer</option><option>Phone</option><option>Tablet</option><option>Other device</option></select></label><label>Brand and model<input name="model" maxlength="100" placeholder="e.g. HP EliteBook 840 G5" required></label><label>What is wrong with it?<textarea name="issue" rows="4" maxlength="1000" placeholder="Describe the fault, symptoms or repair needed" required></textarea></label><label>Your name<input name="name" maxlength="100" autocomplete="name" placeholder="Your name"></label><label>Phone number<input name="phone" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="Your phone number"></label><p id="repairMsg" class="mut" role="status"></p><div class="repair-actions"><button type="button" class="cancel" id="repairCancel">Cancel</button><button type="submit">Continue on WhatsApp</button></div></form>`;
+  document.body.appendChild(repair);
+  const closeRepair=()=>repair.close();
+  $("repairOpen").addEventListener("click",()=>{repair.showModal();});
+  $("repairClose").addEventListener("click",closeRepair); $("repairCancel").addEventListener("click",closeRepair);
+  $("repairForm").addEventListener("submit",e=>{
+    e.preventDefault(); const f=new FormData(e.currentTarget), number=(document.documentElement.dataset.whatsapp||"").replace(/\\D/g,"");
+    if(!number || number.length<10){$("repairMsg").textContent="Repair enquiries are not connected yet. Please contact Buliamix Contech through the business contact details once they are published.";return;}
+    const message=["Hello Buliamix Contech, I would like to request a repair assessment.","Device: "+f.get("device"),"Brand/model: "+f.get("model"),"Issue: "+f.get("issue"),"Name: "+(f.get("name")||"Not provided"),"Phone: "+(f.get("phone")||"Not provided")].join("\\n");
+    window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank","noopener"); closeRepair();
+  });
 
   const show = view => {
     if (document.body.dataset.view === view) return;
