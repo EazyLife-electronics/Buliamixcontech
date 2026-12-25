@@ -1378,4 +1378,140 @@ function watchOrders() {
   });
 }
 function renderOrders() {
-  const activeOrderCount = orders.filter(o => ["new", "confirmed", "dispatched"].includes(o.s
+  const activeOrderCount = orders.filter(o => ["new", "confirmed", "dispatched"].includes(o.status)).length;
+  const archiveOrderCount = orders.filter(o => ["delivered", "cancelled", "returned"].includes(o.status)).length;
+  $("activeOrderCount").textContent = activeOrderCount;
+  $("archiveOrderCount").textContent = archiveOrderCount;
+  const ae = document.activeElement;      // do not rebuild the list while someone is typing in an order card
+  if (ae && ae !== document.body && $("ol").contains(ae) && ae.matches("input,textarea")) { ordersDirty = true; return; }
+  const q = $("orderSearch").value.trim();
+  const r = q && oIdx ? searchOrders(oIdx, q) : { items: orders, closest: false };
+  const archived = ["delivered", "cancelled", "returned"];
+  const allowed = orderMode === "archive" ? archived : ["new", "confirmed", "dispatched"];
+  const from = $("orderFrom").value ? new Date($("orderFrom").value + "T00:00:00") : null;
+  const to = $("orderTo").value ? new Date($("orderTo").value + "T23:59:59.999") : null;
+  const scoped = r.items.filter(o => {
+    if (!allowed.includes(o.status)) return false;
+    const d = orderDate(o);
+    if (from && (!d || d < from)) return false;
+    if (to && (!d || d > to)) return false;
+    return true;
+  });
+  const counts = { all: scoped.length };
+  const visibleStatuses = STATUSES.filter(([k]) => allowed.includes(k));
+  visibleStatuses.forEach(([k]) => { counts[k] = scoped.filter(o => o.status === k).length; });
+  $("ordersActive").className = orderMode === "active" ? "" : "sec";
+  $("ordersArchive").className = orderMode === "archive" ? "" : "sec";
+  $("orderModeHint").textContent = orderMode === "archive" ? "Completed and closed orders" : "Orders needing attention";
+  $("statusChips").innerHTML = [["all", "All"], ...visibleStatuses].map(([k, l]) => `<button type="button" class="chipb${sfilter === k ? " on" : ""}" data-sf="${k}">${l} (${counts[k] || 0})</button>`).join("");
+  let items = sfilter === "all" ? scoped : scoped.filter(o => o.status === sfilter);
+  if (sfilter === "all" && !q) items = items.slice().sort((x, y) => (y.status === "new") - (x.status === "new"));
+  const n = orders.filter(o => o.status === "new").length;
+  setTabCount("t2", "Orders", n);
+  document.title = (n ? `(${n}) ` : "") + BASE_TITLE;
+  const sum = items.filter(o => o.status !== "cancelled").reduce((t, o) => t + (Number(o.total) || 0), 0);
+  $("orderCount").textContent = !items.length ? (orderMode === "archive" ? "No archived orders match these filters." : "No active orders match these filters.") : `${items.length} matching ${orderMode === "archive" ? "archived" : "active"} order(s)${r.closest ? " (closest)" : ""} · ${nf(sum)} excluding cancelled`;
+  const shown = items.slice(0, ordersShown), more = items.length > shown.length ? `<button type="button" class="sec" data-more="1" style="width:100%">Show ${Math.min(25, items.length - shown.length)} more (${items.length - shown.length} left)</button>` : "";
+  $("ol").innerHTML = !orders.length ? '<p class="mut">No orders yet.</p>' : !items.length ? '<p class="mut">No matching orders. Try another filter, name, phone number, tracking code or item.</p>' : shown.map(o => {
+    const orderCreated = orderDate(o);
+    const when = orderCreated ? orderCreated.toLocaleString("en-NG") : "";
+    const code = o.trackingCode || o.id, tel = String(o.phone || "").replace(/[^\d+]/g, "");
+    const wa = whatsappUrl(o.phone, whatsappText(o)), sms = smsUrl(o.phone, smsText(o));
+    const opts = [[o.status, SLABEL[o.status] || o.status], ...(NEXT_STATUS[o.status] || []).map(k => [k, SLABEL[k] || k])];
+    const isOpen = orderOpen.has(o.id) ? orderOpen.get(o.id) : o.status === "new";
+    const short = o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleDateString("en-NG", { day: "numeric", month: "short" }) : "";
+    const sCls = { new: "warn", delivered: "ok", cancelled: "bad", returned: "bad" }[o.status] || "";
+    const pm = ["cancelled", "returned"].includes(o.status) ? null : ({ paid: ["ok", "Paid"], partial: ["warn", "Part paid"], unpaid: ["bad", "Unpaid"], overpaid: ["warn", "Overpaid"] }[o.paymentStatus || "unpaid"] || ["", "Unpaid"]);
+    return `<details class="card ocard" data-order-card="${esc(o.id)}" ${isOpen ? "open" : ""}><summary><span class="otop"><strong>${esc(o.name)}${o.clientShopName ? " · " + esc(o.clientShopName) : ""}</strong><span class="ototal">${nf(o.total)}</span></span><span class="omid"><span class="bdg ${sCls}">${esc(SLABEL[o.status] || o.status)}</span>${pm ? `<span class="bdg ${pm[0]}">${pm[1]}</span>` : ""}<span class="mut">${esc(o.trackingCode || o.id)} · ${esc(short)}</span></span></summary><div class="obody"><div class="item"><span class="mut">Status</span>
+<select data-s="${esc(o.id)}" aria-label="Status for ${esc(code)}" style="width:auto;margin:0">${opts.map(([k, l]) => `<option value="${esc(k)}" ${o.status === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+<div class="mut">${esc(code)} · ${esc(when)} · ${esc(o.clientId ? phoneShow(o.phone) : o.phone)} · ${esc(o.address)}${o.email ? " · " + esc(o.email) : (o.createdByUid ? " · staff sale" : " · guest")}${o.clientShopName ? " · Shop: " + esc(o.clientShopName) : ""}${o.salesmanName ? " · Sold by: " + esc(o.salesmanName) : ""}</div>
+<div>${(o.items || []).map(i => (i.breakdown ? `${esc(i.name)}: ${esc(i.breakdown)} = ${nf(i.lineTotal)}` : `${i.qty} × ${esc(i.name)} @ ${nf(i.price)}`)).join("<br>")}</div>
+<div><a class="lnk" href="tel:${esc(tel)}">Call</a><a class="lnk" href="${esc(wa)}" target="_blank" rel="noopener">Send by WhatsApp</a><a class="lnk" href="${esc(sms)}">Send by SMS</a><button type="button" class="sec" data-print="${esc(o.id)}">Print order slip</button></div>
+<div class="acts"><span class="mut">Delivery</span><select data-driver="${esc(o.id)}" aria-label="Delivery person for ${esc(code)}" style="width:auto;margin:0" ${["new","cancelled","delivered"].includes(o.status)?"disabled":""}><option value="">Unassigned</option>${deliveryStaff().map(s=>`<option value="${esc(s.id)}" ${o.deliveryUid===s.id?"selected":""}>${esc(s.name)} · ${s.role==="salesman"?"Salesman":"Delivery"}</option>`).join("")}</select><span class="mut">${o.deliveryName?"Assigned: "+esc(o.deliveryName)+" · "+esc(o.deliveryStatus||"assigned"):"No delivery person assigned"}${o.deliveryNote?" · Issue: "+esc(o.deliveryNote):""}</span></div></div></details>`;
+  }).join("") + more;
+}
+async function assignDelivery(id, personId) {
+  const order = orders.find(o => o.id === id), person = deliveryStaff().find(s => s.id === personId);
+  if (!person) { renderOrders(); return; }
+  if (!order || !["confirmed", "dispatched"].includes(order.status)) { await alertDialog("Only confirmed orders can be assigned for delivery."); renderOrders(); return; }
+  if (!(await confirmDialog({ title: "Assign delivery?", text: `${person.name} will see order ${order.trackingCode || id} on their staff page.`, ok: "Assign" }))) { renderOrders(); return; }
+  try { await updateDoc(doc(db, "orders", id), { deliveryUid: person.id, deliveryName: person.name || "", deliveryPhone: person.phone || "", deliveryStatus: "assigned", deliveryNote: "", deliveryAssignedAt: serverTimestamp(), deliveryAssignedBy: current.uid }); toast("Delivery assigned to " + person.name); }
+  catch (err) { await alertDialog("Could not assign delivery: " + err.message); renderOrders(); }
+}
+$("orderSearch").addEventListener("input", () => { ordersShown = 25; renderOrders(); });
+$("ol").addEventListener("click", e => {
+  const btn=e.target.closest("[data-print]"); if(!btn)return;
+  const o=orders.find(x=>x.id===btn.dataset.print); if(!o)return;
+  const code=o.trackingCode||o.id, date=orderDate(o);
+  const moneyText=n=>"₦"+Number(n||0).toLocaleString("en-NG",{maximumFractionDigits:2});
+  const status=SLABEL[o.status]||o.status||"New";
+  const itemRows=(o.items||[]).map((i,index)=>{
+    const qty=Number(i.qty)||0, line=Number(i.lineTotal??(qty*(Number(i.price)||0)))||0;
+    return `<tr><td class="num">${index+1}</td><td><strong>${esc(i.name||"Product")}</strong>${i.breakdown?`<small>${esc(i.breakdown)}</small>`:""}<small>${esc(i.unit||"")}</small></td><td class="right">${qty.toLocaleString("en-NG")}</td><td class="right">${moneyText(i.price)}</td><td class="right strong">${moneyText(line)}</td></tr>`;
+  }).join("");
+  const paidKnown=o.paymentTotal!=null, paid=Math.max(0,Number(o.paymentTotal)||0);
+  const balance=o.paymentBalance==null?Math.max(0,Number(o.total||0)-paid):Math.max(0,Number(o.paymentBalance)||0);
+  const paymentLabel=o.paymentMethod==="bank_transfer"?"Bank transfer":o.paymentMethod==="arrange"?"Arrange with Buliamix Contech":(o.paymentMethod||"Not specified");
+  const paymentBlock=paidKnown?`<div class="totalrow"><span>Payment received</span><strong>${moneyText(paid)}</strong></div><div class="totalrow balance"><span>Outstanding balance</span><strong>${moneyText(balance)}</strong></div>`:"";
+  const account=o.paymentAccountSnapshot?`<p><b>Transfer account:</b> ${esc(o.paymentAccountSnapshot.bankName)} · ${esc(o.paymentAccountSnapshot.accountName)} · ${esc(o.paymentAccountSnapshot.accountNumber)}</p>`:"";
+  const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Buliamix Contech order ${esc(code)}</title><style>
+  *{box-sizing:border-box}body{font:13px/1.45 Poppins,system-ui,sans-serif;color:#1d2b21;margin:0;background:#fff}
+  .sheet{max-width:900px;margin:0 auto;padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid #087E76;padding-bottom:16px}
+  h1{font-size:27px;letter-spacing:-.6px;color:#03241F;margin:0}.tag{font-size:10px;letter-spacing:1.4px;font-weight:bold;color:#718073;margin-top:3px}
+  .doc{text-align:right}.doc h2{font-size:19px;margin:0 0 4px;color:#03241F}.ref{font-size:15px;font-weight:bold}.muted{color:#647268}
+  .pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.pill{border-radius:20px;background:#E4F8F3;color:#03241F;padding:4px 9px;font-size:11px;font-weight:bold}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.panel{border:1px solid #D9EAE5;border-radius:9px;padding:12px;min-width:0}.panel h3{margin:0 0 8px;color:#03241F;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+  .panel p{margin:3px 0;overflow-wrap:anywhere}.items{width:100%;border-collapse:collapse;margin-top:12px}.items th{background:#03241F;color:white;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;text-align:left}
+  .items td{padding:10px 8px;border-bottom:1px solid #e3e9e2;vertical-align:top}.items tbody tr:nth-child(even){background:#f7faf6}.items small{display:block;color:#6a776c;font-size:10px}.num{color:#78847a;width:28px}.right{text-align:right;white-space:nowrap}.strong{font-weight:bold}
+  .summary{margin:14px 0 0 auto;max-width:340px;border:1px solid #D9EAE5;border-radius:9px;padding:12px}.totalrow{display:flex;justify-content:space-between;gap:18px;padding:4px 0}.grand{border-top:1px solid #D9EAE5;margin-top:6px;padding-top:10px;font-size:18px;color:#03241F;font-weight:bold}.balance{color:#9a4a00}
+  .notice{margin-top:18px;padding:10px 12px;background:#fff8e8;border-left:3px solid #f0a12b;color:#5e4a25;font-size:11px}.foot{border-top:1px solid #e0e6df;margin-top:24px;padding-top:10px;color:#718073;font-size:10px;display:flex;justify-content:space-between;gap:12px}
+  @page{size:A4;margin:12mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{max-width:none;padding:0}.panel,.summary,.items tr{break-inside:avoid}thead{display:table-header-group}}
+  @media(max-width:560px){.sheet{padding:16px}.top{flex-direction:column}.doc{text-align:left}.grid{grid-template-columns:1fr}.items{font-size:11px}.items th,.items td{padding:7px 4px}}
+  </style></head><body><main class="sheet">
+  <header class="top"><div><h1>Buliamix Contech</h1><div class="tag">WE SELL. WE REPAIR. WE SWAP.</div><p class="muted">Technology sales & repairs · Nigeria</p></div><div class="doc"><h2>ORDER SUMMARY</h2><div class="ref">${esc(code)}</div><div class="muted">${esc(date?date.toLocaleString("en-NG"):"Date unavailable")}</div><div class="pills"><span class="pill">${esc(status)}</span><span class="pill">${esc((o.paymentStatus||"unpaid").toUpperCase())}</span></div></div></header>
+  <section class="grid"><div class="panel"><h3>Customer</h3><p><b>${esc(o.name||"Customer")}</b></p>${o.clientShopName?`<p>${esc(o.clientShopName)}</p>`:""}<p>${esc(o.phone||"")}</p>${o.email?`<p>${esc(o.email)}</p>`:""}<p>${esc(o.address||"Delivery address not provided")}</p></div>
+  <div class="panel"><h3>Order handling</h3><p><b>Payment:</b> ${esc(paymentLabel)}</p><p><b>Salesperson:</b> ${esc(o.salesmanName||"Online / direct")}</p><p><b>Delivery:</b> ${esc(o.deliveryName||"Not assigned")}</p>${o.deliveryStatus?`<p><b>Delivery status:</b> ${esc(o.deliveryStatus)}</p>`:""}${o.deliveryNote?`<p><b>Delivery note:</b> ${esc(o.deliveryNote)}</p>`:""}${account}</div></section>
+  <h3 style="color:#03241F;margin:20px 0 6px">Items ordered · ${(o.items||[]).length} line(s)</h3><table class="items"><thead><tr><th>#</th><th>Product / details</th><th class="right">Qty</th><th class="right">Unit price</th><th class="right">Line total</th></tr></thead><tbody>${itemRows||'<tr><td colspan="5">No item details available.</td></tr>'}</tbody></table>
+  <section class="summary"><div class="totalrow grand"><span>Order total</span><span>${moneyText(o.total)}</span></div>${paymentBlock}</section>
+  <div class="notice"><b>Payment note:</b> This document is an order summary, not a payment receipt. Bank transfers are marked paid only after Buliamix Contech verifies the credit.</div>
+  <footer class="foot"><span>Thank you for choosing Buliamix Contech.</span><span>Order reference: ${esc(code)}</span></footer>
+  </main><\/script>
+</body></html>`;
+  previewDialog({title:"Order summary · "+code,html});
+});
+$("statusChips").onclick = e => { const k = e.target.dataset.sf; if (!k) return; sfilter = k; ordersShown = 25; renderOrders(); };
+function setOrderMode(mode) { orderMode = mode; sfilter = "all"; ordersShown = 25; renderOrders(); }
+$("ordersActive").onclick = () => setOrderMode("active");
+$("ordersArchive").onclick = () => setOrderMode("archive");
+["orderFrom", "orderTo"].forEach(id => $(id).addEventListener("change", () => { ordersShown = 25; renderOrders(); }));
+$("clearOrderDates").onclick = () => { $("orderFrom").value = ""; $("orderTo").value = ""; ordersShown = 25; renderOrders(); };
+const CONFIRM_TEXT = {
+  confirmed: "Stock for these items will be deducted from inventory.",
+  dispatched: "The customer will see this order as out for delivery. Stock is deducted now if it was not already.",
+  delivered: "Only do this once the goods have been handed over.",
+  returned: "The returned goods go back into inventory.",
+  cancelled: "The order is closed. If stock was already deducted, it goes back into inventory."
+};
+const CONFIRM_OK = { confirmed: "Confirm order", dispatched: "Mark out for delivery", delivered: "Mark delivered", returned: "Mark returned", cancelled: "Cancel order" };
+$("ol").onchange = async e => {
+  if (e.target.dataset.driver) { await assignDelivery(e.target.dataset.driver, e.target.value); return; }
+  const code = e.target.dataset.s; if (!code) return;
+  const next = e.target.value, order = orders.find(o => o.id === code);
+  if (!order || next === order.status) return;
+  const ok = await confirmDialog({ title: `Change to “${SLABEL[next] || next}”?`, text: `${order.name} · ${nf(order.total)} · ${order.trackingCode || code}\n\n${CONFIRM_TEXT[next] || ""}`, ok: CONFIRM_OK[next] || "Yes, change it", danger: next === "cancelled" || next === "returned" });
+  if (!ok) { renderOrders(); return; }
+  e.target.disabled = true;
+  try { await updateOrderStatusWithInventory(code, next); toast("Order updated"); }
+  catch (err) { await alertDialog(err.message || "Could not update this order. Refresh and try again."); renderOrders(); }
+  finally { e.target.disabled = false; }
+};
+$("ol").addEventListener("click", e => {
+  if (e.target.closest("[data-more]")) { ordersShown += 25; renderOrders(); return; }
+  const sum = e.target.closest("summary");
+  if (sum) { const card = sum.parentElement; setTimeout(() => orderOpen.set(card.dataset.orderCard, card.open), 0); }
+});
+$("ol").addEventListener("focusout", () => { if (ordersDirty) { ordersDirty = false; setTimeout(renderOrders, 0); } });
+</script>
+<script type="module" src="./theme-runtime.mjs?v=20261221e"></script>
+</body>
+</html>
