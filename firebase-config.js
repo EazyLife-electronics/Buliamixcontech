@@ -1,6 +1,6 @@
 // Buliamix Contech Firebase configuration.
 // Create a dedicated Firebase project and replace these placeholders before use.
-// Never copy ÀtẹMart's Firebase project configuration into this file.
+// Never reuse another business's Firebase project configuration in this file.
 const liveConfig = {
   apiKey: "YOUR_BULIAMIX_FIREBASE_API_KEY",
   authDomain: "YOUR_BULIAMIX_PROJECT.firebaseapp.com",

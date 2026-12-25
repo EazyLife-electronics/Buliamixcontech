@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ÀtẹMart – Admin</title>
+<title>Buliamix Contech – Admin</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#064B29">
-<link rel="icon" href="atemat-brand-kit/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="atemat-brand-kit/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="atemat-brand-kit/apple-touch-icon.png">
+<meta name="theme-color" content="#03241F">
+<link rel="icon" href="buliamix-brand-kit/brand/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="buliamix-brand-kit/brand/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="buliamix-brand-kit/brand/icons/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--g:#087A32;--o:#F15A24;--bg:#f6f7f4;--card:#fff;--ink:#16221a;--mut:#5b6a5f;--line:#dfe5dc;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--g:#9AD83C;--o:#FF7900;--bg:#0e1710;--card:#16231a;--ink:#eef4ec;--mut:#9db0a1;--line:#27382b;--on:#064B29}}
+:root{--g:#087E76;--o:#19DCC8;--bg:#f6f7f4;--card:#fff;--ink:#07100E;--mut:#526A65;--line:#D9EAE5;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--g:#5FEFAE;--o:#19DCC8;--bg:#07100E;--card:#0D1D19;--ink:#F2FFFB;--mut:#A2BDB5;--line:#1C3A33;--on:#03241F}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif}
 .w{max-width:900px;margin:auto;padding:16px}
 h1{color:var(--g);font-size:22px;margin:0}
 h2{font-size:18px;margin:24px 0 10px}
@@ -71,7 +71,7 @@ button{min-height:44px}
 </head>
 <body>
 <div class="w">
-<div class="top"><h1>ÀtẹMart Admin</h1><div style="display:flex;gap:8px;align-items:center"><a class="shoplink" href="./">← Shop</a><button class="sec" id="out" hidden>Sign out</button></div></div>
+<div class="top"><h1>Buliamix Contech Admin</h1><div style="display:flex;gap:8px;align-items:center"><a class="shoplink" href="./">← Shop</a><button class="sec" id="out" hidden>Sign out</button></div></div>
 
 <div id="toast" role="status" hidden></div>
 <dialog id="clientDlg" aria-labelledby="cdT"><h2 id="cdT" style="margin:0 0 10px">Edit customer</h2>
@@ -100,7 +100,7 @@ button{min-height:44px}
 <div class="tabs"><button id="t0">Overview</button><button class="sec" id="t1">Products</button><button class="sec" id="t2">Orders</button><button class="sec" id="t3">Customers</button><button class="sec" id="t4">Staff</button><button class="sec" id="t5">Inventory</button><button class="sec" id="t11">Stock network</button><button class="sec" id="t6">Purchases</button><button class="sec" id="t12">Supplier transit</button><button class="sec" id="t7">Reports</button><button class="sec" id="t10">Accounts &amp; Finance</button><button class="sec" id="t13">Staff cash</button><button class="sec" id="t8">Payment accounts</button><button class="sec" id="t9">Theme manager</button><button class="sec" id="t14">Media manager</button></div>
 
 <div id="th" hidden><h2>Theme &amp; Experience Manager</h2><div id="themeManager" class="mut">Loading theme controls…</div></div>
-<div id="mm" hidden><h2>Media manager</h2><p class="mut">Browse ÀtẹMart ImageKit files, check product references and safely remove unused or retired media. Usage checks cover product photos and 360° links.</p><div class="card"><div class="two"><div><label for="mediaManagerFolder">Folder</label><select id="mediaManagerFolder"><option value="all">All ÀtẹMart folders</option><option value="/atemart-hub/products/">Products</option><option value="/atemart-hub/general/">General</option><option value="/atemart-hub/spins/">Processed 360° views</option><option value="/atemart-hub/spin-videos/">Source 360° videos</option></select></div><div><label for="mediaManagerSearch">Search files</label><input id="mediaManagerSearch" type="search" placeholder="Filename or folder"></div></div><div class="item"><span id="mediaManagerStatus" class="mut" role="status">Open this tab to load your ImageKit library.</span><button type="button" class="sec" id="mediaManagerRefresh">Refresh library</button></div></div><div class="item" style="gap:10px;flex-wrap:wrap;margin:12px 0"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mediaManagerSelectVisible"> Select visible</label><span id="mediaManagerSelectionCount" class="mut">0 selected</span><button type="button" class="del" id="mediaManagerBulkDelete" disabled>Delete selected</button></div><div id="mediaManagerGrid" class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"></div></div>
+<div id="mm" hidden><h2>Media manager</h2><p class="mut">Browse Buliamix Contech ImageKit files, check product references and safely remove unused or retired media. Usage checks cover product photos and 360° links.</p><div class="card"><div class="two"><div><label for="mediaManagerFolder">Folder</label><select id="mediaManagerFolder"><option value="all">All Buliamix Contech folders</option><option value="/buliamix-contech/products/">Products</option><option value="/buliamix-contech/general/">General</option><option value="/buliamix-contech/spins/">Processed 360° views</option><option value="/buliamix-contech/spin-videos/">Source 360° videos</option></select></div><div><label for="mediaManagerSearch">Search files</label><input id="mediaManagerSearch" type="search" placeholder="Filename or folder"></div></div><div class="item"><span id="mediaManagerStatus" class="mut" role="status">Open this tab to load your ImageKit library.</span><button type="button" class="sec" id="mediaManagerRefresh">Refresh library</button></div></div><div class="item" style="gap:10px;flex-wrap:wrap;margin:12px 0"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mediaManagerSelectVisible"> Select visible</label><span id="mediaManagerSelectionCount" class="mut">0 selected</span><button type="button" class="del" id="mediaManagerBulkDelete" disabled>Delete selected</button></div><div id="mediaManagerGrid" class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"></div></div>
 <div id="dv"><h2>Business overview</h2><p class="mut">Live sales and operations snapshot. Sales totals count confirmed, out-for-delivery and delivered orders.</p><div id="dashMetrics" class="two"></div><div class="card"><h2 style="margin-top:0">Best-selling products</h2><div id="dashProducts" class="mut">Waiting for order data…</div></div><div class="card"><h2 style="margin-top:0">Sales by staff</h2><div id="dashStaff" class="mut">Waiting for order data…</div></div><div class="card"><h2 style="margin-top:0">Stock intelligence</h2><p class="mut">Reorder suggestions use the last 30 days of confirmed sales and current recorded stock. Suggestions are estimates, not purchase orders.</p><div id="dashStockInsights" class="mut">Loading stock insights…</div></div></div>
 
 <div id="pv">
@@ -188,7 +188,7 @@ button{min-height:44px}
 <div id="rp" hidden><h2>Reports</h2></div>
 <div id="fn" hidden><h2>Finance &amp; business control</h2><p class="mut">Financial position, expenses, liabilities and business health.</p></div>
 <div id="sc" hidden><h2>Salesperson cash accountability</h2><p class="mut">Verify customer collections before they affect order balances. Record physical remittances separately so cash held by staff is never mistaken for money already received by the business.</p><div id="staffCashPanel"><div id="staffCashSummary"></div><h3>Collections awaiting verification</h3><div id="staffCashPending"></div><h3>Verified cash held by salespeople</h3><div id="staffCashBalances"></div><h3>Record cash remittance to the business</h3><form id="staffRemitForm" class="card"><label for="staffRemitPerson">Salesperson</label><select id="staffRemitPerson" required><option value="">Choose salesperson</option></select><label for="staffRemitAmount">Amount physically received (₦)</label><input id="staffRemitAmount" type="number" min="0.01" step="0.01" required><label for="staffRemitAccount">Received into</label><select id="staffRemitAccount"><option value="cash_on_hand">Cash on hand</option><option value="bank">Bank</option><option value="pos_clearing">POS / card clearing</option><option value="other_cash">Other cash</option></select><label for="staffRemitReference">Receipt / deposit reference</label><input id="staffRemitReference" maxlength="120"><button id="staffRemitSave" type="submit">Verify and record remittance</button></form><h3>Remittance history</h3><div id="staffRemitHistory"></div><h3>Reviewed collection history</h3><div id="staffCashHistory"></div></div></div>
-<div id="ba" hidden><h2>Official bank transfer accounts</h2><p class="mut">These details are displayed publicly to customers who choose bank transfer. Use only ÀtẹMart business accounts. Changes affect new orders; existing orders keep their saved account snapshot.</p><div id="bankAccountEditor" class="card">Loading payment account settings…</div></div>
+<div id="ba" hidden><h2>Official bank transfer accounts</h2><p class="mut">These details are displayed publicly to customers who choose bank transfer. Use only Buliamix Contech business accounts. Changes affect new orders; existing orders keep their saved account snapshot.</p><div id="bankAccountEditor" class="card">Loading payment account settings…</div></div>
 
 <div id="sv" hidden><h2>Staff</h2>
 <p class="mut">People request access on the staff page (<code>staff.html</code>) after signing in. Approve them here and choose their role.</p>
@@ -215,7 +215,7 @@ button{min-height:44px}
     if (box) { box.hidden = false; box.textContent = "Admin startup error: " + ((e.reason && e.reason.message) || String(e.reason || "Unknown error")); }
   });
   window.setTimeout(function(){
-    if (!window.__atemartAdminStarted) {
+    if (!window.__buliamixAdminStarted) {
       var box = document.getElementById("adminBootError");
       if (box) { box.hidden = false; box.textContent = "The admin JavaScript did not start. This is a page-loading problem, not an account-approval problem. Please send us a screenshot of this message."; }
     }
@@ -242,7 +242,7 @@ import { makeSpin } from "./spin.mjs?v=1";
 import { initFinance } from "./admin-finance.mjs?v=20261222j";
 import { initStaffCash, stopStaffCash } from "./admin-staff-cash.mjs?v=20261222c";
 
-window.__atemartAdminStarted = true;
+window.__buliamixAdminStarted = true;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = x => "₦" + Number(x).toLocaleString("en-NG");
@@ -389,14 +389,14 @@ $("bulkTemplate").onclick = async () => {
   try {
     const XLSX = await getXlsx();
     const example = {id:"",name:"Example Soft Drink",category:"Beverages",unit:"carton",emoji:"🥤",description:"Optional product description",search_terms:"soda, soft drink, fizzy drink",in_stock:"TRUE",pricing_mode:"tier",tiers_json:'[{"min":1,"price":12000}]',images_json:"[]"};
-    bulkWorkbook(XLSX,[example],"atemart-products-template.xlsx");
+    bulkWorkbook(XLSX,[example],"buliamix-products-template.xlsx");
     $("bulkStatus").textContent = "Template downloaded. Replace the example row with your products.";
   } catch (e) { $("bulkStatus").textContent = "Could not prepare the Excel template. Check your connection and try again."; }
 };
 $("bulkExport").onclick = async () => {
   try {
     const XLSX = await getXlsx();
-    bulkWorkbook(XLSX,products.map(productBulkRow),"atemart-products-export.xlsx");
+    bulkWorkbook(XLSX,products.map(productBulkRow),"buliamix-products-export.xlsx");
     $("bulkStatus").textContent = products.length + " product(s) exported.";
   } catch (e) { $("bulkStatus").textContent = "Could not export products. Check your connection and try again."; }
 };
@@ -530,8 +530,8 @@ $("skIdeas").onclick = e => {
   $("sk").value = [...$("sk").value.split(",").map(x => x.trim()).filter(Boolean), k].join(", "); e.target.remove();
 };
 // ImageKit direct uploads. The Worker signs requests only for verified, approved admins.
-const IMAGEKIT_AUTH_URL = "https://atemart-media.damzyeazy.workers.dev/auth";
-const IMAGEKIT_FOLDER = "/atemart-hub/products/";
+const IMAGEKIT_AUTH_URL = "https://YOUR-BULIAMIX-MEDIA-WORKER.workers.dev/auth";
+const IMAGEKIT_FOLDER = "/buliamix-contech/products/";
 let selectedPhotoFiles = [];
 let previewUrls = [];
 function clearPhotoPreviews() {
@@ -606,7 +606,7 @@ $("uploadPhotos").onclick = async () => {
 };
 
 
-/* ---------- ÀtẹMart ImageKit media library / picker ---------- */
+/* ---------- Buliamix Contech ImageKit media library / picker ---------- */
 let mediaPickerSelected = new Set();
 let mediaPickerAssets = [];
 let mediaPickerModal = null;
@@ -643,8 +643,8 @@ function ensureMediaPicker() {
   mediaPickerModal.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0009;display:none;align-items:center;justify-content:center;padding:12px";
   mediaPickerModal.innerHTML =
     '<section style="background:var(--card);color:var(--ink);width:min(760px,100%);max-height:90vh;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><strong>ÀtẹMart media library</strong><div class="mut" style="font-size:12px">Choose previously uploaded product images.</div></div><button type="button" id="mediaPickerClose" class="sec">Close</button></div>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><select id="mediaPickerFolder" style="flex:1;min-width:160px;margin:0"><option value="/atemart-hub/products/">Products</option><option value="/atemart-hub/general/">General</option></select><input id="mediaPickerSearch" type="search" placeholder="Search image names…" style="flex:2;min-width:160px;margin:0"></div>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><strong>Buliamix Contech media library</strong><div class="mut" style="font-size:12px">Choose previously uploaded product images.</div></div><button type="button" id="mediaPickerClose" class="sec">Close</button></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><select id="mediaPickerFolder" style="flex:1;min-width:160px;margin:0"><option value="/buliamix-contech/products/">Products</option><option value="/buliamix-contech/general/">General</option></select><input id="mediaPickerSearch" type="search" placeholder="Search image names…" style="flex:2;min-width:160px;margin:0"></div>' +
     '<div id="mediaPickerStatus" class="mut" role="status">Loading images…</div>' +
     '<div id="mediaPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;overflow:auto;min-height:140px;flex:1"></div>' +
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span id="mediaPickerCount" class="mut">0 selected</span><button type="button" id="mediaPickerApply">Add selected images</button></div></section>';
@@ -716,7 +716,7 @@ async function loadMediaPicker() {
 function openMediaPicker() {
   ensureMediaPicker();
   mediaPickerSelected = new Set();
-  $("mediaPickerFolder").value = "/atemart-hub/products/";
+  $("mediaPickerFolder").value = "/buliamix-contech/products/";
   $("mediaPickerSearch").value = "";
   mediaPickerModal.style.display = "flex";
   loadMediaPicker();
@@ -734,8 +734,8 @@ $("im").addEventListener("input", renderAttachedImagePreviews);
 renderAttachedImagePreviews();
 
 /* Reusable source-video library for 360° product views */
-const SPIN_VIDEO_FOLDER = "/atemart-hub/spin-videos/";
-const SPIN_OUTPUT_FOLDER = "/atemart-hub/spins/";
+const SPIN_VIDEO_FOLDER = "/buliamix-contech/spin-videos/";
+const SPIN_OUTPUT_FOLDER = "/buliamix-contech/spins/";
 let spinLibraryAssets = [], selectedSpinOutput = null, spinPickerModal = null;
 function renderSpinVideoSelection() {
   const host = $("spinVideoSelection"); if (!host) return;
@@ -836,7 +836,7 @@ function openSpinPicker() {
   if (!spinPickerModal) {
     spinPickerModal = document.createElement("div"); spinPickerModal.id = "spinMediaPickerModal";
     spinPickerModal.style.cssText = "position:fixed;inset:0;z-index:10000;background:#0009;display:none;align-items:center;justify-content:center;padding:12px";
-    spinPickerModal.innerHTML = '<section style="background:var(--card);color:var(--ink);width:min(760px,100%);max-height:90vh;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><strong>ÀtẹMart 360° video library</strong><div class="mut" style="font-size:12px">Choose an already processed 360° spin file. Its URL will be attached directly to this product; no reprocessing or re-uploading.</div></div><button type="button" id="spinPickerClose" class="sec">Close</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="spinPickerSearch" type="search" placeholder="Search processed 360° views…" style="flex:2;min-width:160px;margin:0"></div><div id="spinPickerStatus" class="mut" role="status">Loading videos…</div><div id="spinPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;overflow:auto;min-height:140px;flex:1"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span id="spinPickerCount" class="mut">No view selected</span><button type="button" id="spinPickerApply">Use this 360° view</button></div></section>';
+    spinPickerModal.innerHTML = '<section style="background:var(--card);color:var(--ink);width:min(760px,100%);max-height:90vh;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><strong>Buliamix Contech 360° video library</strong><div class="mut" style="font-size:12px">Choose an already processed 360° spin file. Its URL will be attached directly to this product; no reprocessing or re-uploading.</div></div><button type="button" id="spinPickerClose" class="sec">Close</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="spinPickerSearch" type="search" placeholder="Search processed 360° views…" style="flex:2;min-width:160px;margin:0"></div><div id="spinPickerStatus" class="mut" role="status">Loading videos…</div><div id="spinPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;overflow:auto;min-height:140px;flex:1"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span id="spinPickerCount" class="mut">No view selected</span><button type="button" id="spinPickerApply">Use this 360° view</button></div></section>';
     document.body.appendChild(spinPickerModal);
     $("spinPickerClose").onclick = closeSpinPicker;
     spinPickerModal.addEventListener("click", e => { if (e.target === spinPickerModal) closeSpinPicker(); });
@@ -854,8 +854,8 @@ function toast(t) {
 
 
 /* ---------- ImageKit media manager ---------- */
-const MEDIA_ROOT = "/atemart-hub/";
-const MEDIA_FOLDERS = ["/atemart-hub/products/","/atemart-hub/general/","/atemart-hub/spins/","/atemart-hub/spin-videos/"];
+const MEDIA_ROOT = "/buliamix-contech/";
+const MEDIA_FOLDERS = ["/buliamix-contech/products/","/buliamix-contech/general/","/buliamix-contech/spins/","/buliamix-contech/spin-videos/"];
 let mediaManagerAssets = [], mediaManagerLoading = false, mediaManagerDeleting = false;
 const mediaManagerSelected = new Set();
 function mediaUrlKey(value) {
@@ -1452,30 +1452,30 @@ $("ol").addEventListener("click", e => {
   }).join("");
   const paidKnown=o.paymentTotal!=null, paid=Math.max(0,Number(o.paymentTotal)||0);
   const balance=o.paymentBalance==null?Math.max(0,Number(o.total||0)-paid):Math.max(0,Number(o.paymentBalance)||0);
-  const paymentLabel=o.paymentMethod==="bank_transfer"?"Bank transfer":o.paymentMethod==="arrange"?"Arrange with ÀtẹMart":(o.paymentMethod||"Not specified");
+  const paymentLabel=o.paymentMethod==="bank_transfer"?"Bank transfer":o.paymentMethod==="arrange"?"Arrange with Buliamix Contech":(o.paymentMethod||"Not specified");
   const paymentBlock=paidKnown?`<div class="totalrow"><span>Payment received</span><strong>${moneyText(paid)}</strong></div><div class="totalrow balance"><span>Outstanding balance</span><strong>${moneyText(balance)}</strong></div>`:"";
   const account=o.paymentAccountSnapshot?`<p><b>Transfer account:</b> ${esc(o.paymentAccountSnapshot.bankName)} · ${esc(o.paymentAccountSnapshot.accountName)} · ${esc(o.paymentAccountSnapshot.accountNumber)}</p>`:"";
-  const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ÀtẹMart order ${esc(code)}</title><style>
-  *{box-sizing:border-box}body{font:13px/1.45 Arial,Helvetica,sans-serif;color:#1d2b21;margin:0;background:#fff}
-  .sheet{max-width:900px;margin:0 auto;padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid #087a32;padding-bottom:16px}
-  h1{font-size:27px;letter-spacing:-.6px;color:#064b29;margin:0}.tag{font-size:10px;letter-spacing:1.4px;font-weight:bold;color:#718073;margin-top:3px}
-  .doc{text-align:right}.doc h2{font-size:19px;margin:0 0 4px;color:#064b29}.ref{font-size:15px;font-weight:bold}.muted{color:#647268}
-  .pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.pill{border-radius:20px;background:#edf4ed;color:#064b29;padding:4px 9px;font-size:11px;font-weight:bold}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.panel{border:1px solid #dce5dc;border-radius:9px;padding:12px;min-width:0}.panel h3{margin:0 0 8px;color:#064b29;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
-  .panel p{margin:3px 0;overflow-wrap:anywhere}.items{width:100%;border-collapse:collapse;margin-top:12px}.items th{background:#064b29;color:white;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;text-align:left}
+  const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Buliamix Contech order ${esc(code)}</title><style>
+  *{box-sizing:border-box}body{font:13px/1.45 Poppins,system-ui,sans-serif;color:#1d2b21;margin:0;background:#fff}
+  .sheet{max-width:900px;margin:0 auto;padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid #087E76;padding-bottom:16px}
+  h1{font-size:27px;letter-spacing:-.6px;color:#03241F;margin:0}.tag{font-size:10px;letter-spacing:1.4px;font-weight:bold;color:#718073;margin-top:3px}
+  .doc{text-align:right}.doc h2{font-size:19px;margin:0 0 4px;color:#03241F}.ref{font-size:15px;font-weight:bold}.muted{color:#647268}
+  .pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.pill{border-radius:20px;background:#E4F8F3;color:#03241F;padding:4px 9px;font-size:11px;font-weight:bold}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.panel{border:1px solid #D9EAE5;border-radius:9px;padding:12px;min-width:0}.panel h3{margin:0 0 8px;color:#03241F;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+  .panel p{margin:3px 0;overflow-wrap:anywhere}.items{width:100%;border-collapse:collapse;margin-top:12px}.items th{background:#03241F;color:white;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;text-align:left}
   .items td{padding:10px 8px;border-bottom:1px solid #e3e9e2;vertical-align:top}.items tbody tr:nth-child(even){background:#f7faf6}.items small{display:block;color:#6a776c;font-size:10px}.num{color:#78847a;width:28px}.right{text-align:right;white-space:nowrap}.strong{font-weight:bold}
-  .summary{margin:14px 0 0 auto;max-width:340px;border:1px solid #dce5dc;border-radius:9px;padding:12px}.totalrow{display:flex;justify-content:space-between;gap:18px;padding:4px 0}.grand{border-top:1px solid #dce5dc;margin-top:6px;padding-top:10px;font-size:18px;color:#064b29;font-weight:bold}.balance{color:#9a4a00}
+  .summary{margin:14px 0 0 auto;max-width:340px;border:1px solid #D9EAE5;border-radius:9px;padding:12px}.totalrow{display:flex;justify-content:space-between;gap:18px;padding:4px 0}.grand{border-top:1px solid #D9EAE5;margin-top:6px;padding-top:10px;font-size:18px;color:#03241F;font-weight:bold}.balance{color:#9a4a00}
   .notice{margin-top:18px;padding:10px 12px;background:#fff8e8;border-left:3px solid #f0a12b;color:#5e4a25;font-size:11px}.foot{border-top:1px solid #e0e6df;margin-top:24px;padding-top:10px;color:#718073;font-size:10px;display:flex;justify-content:space-between;gap:12px}
   @page{size:A4;margin:12mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{max-width:none;padding:0}.panel,.summary,.items tr{break-inside:avoid}thead{display:table-header-group}}
   @media(max-width:560px){.sheet{padding:16px}.top{flex-direction:column}.doc{text-align:left}.grid{grid-template-columns:1fr}.items{font-size:11px}.items th,.items td{padding:7px 4px}}
   </style></head><body><main class="sheet">
-  <header class="top"><div><h1>ÀtẹMart</h1><div class="tag">SHOP SMART. LIVE BETTER.</div><p class="muted">Wholesale orders · Ibadan, Nigeria</p></div><div class="doc"><h2>ORDER SUMMARY</h2><div class="ref">${esc(code)}</div><div class="muted">${esc(date?date.toLocaleString("en-NG"):"Date unavailable")}</div><div class="pills"><span class="pill">${esc(status)}</span><span class="pill">${esc((o.paymentStatus||"unpaid").toUpperCase())}</span></div></div></header>
+  <header class="top"><div><h1>Buliamix Contech</h1><div class="tag">WE SELL. WE REPAIR. WE SWAP.</div><p class="muted">Technology sales & repairs · Nigeria</p></div><div class="doc"><h2>ORDER SUMMARY</h2><div class="ref">${esc(code)}</div><div class="muted">${esc(date?date.toLocaleString("en-NG"):"Date unavailable")}</div><div class="pills"><span class="pill">${esc(status)}</span><span class="pill">${esc((o.paymentStatus||"unpaid").toUpperCase())}</span></div></div></header>
   <section class="grid"><div class="panel"><h3>Customer</h3><p><b>${esc(o.name||"Customer")}</b></p>${o.clientShopName?`<p>${esc(o.clientShopName)}</p>`:""}<p>${esc(o.phone||"")}</p>${o.email?`<p>${esc(o.email)}</p>`:""}<p>${esc(o.address||"Delivery address not provided")}</p></div>
   <div class="panel"><h3>Order handling</h3><p><b>Payment:</b> ${esc(paymentLabel)}</p><p><b>Salesperson:</b> ${esc(o.salesmanName||"Online / direct")}</p><p><b>Delivery:</b> ${esc(o.deliveryName||"Not assigned")}</p>${o.deliveryStatus?`<p><b>Delivery status:</b> ${esc(o.deliveryStatus)}</p>`:""}${o.deliveryNote?`<p><b>Delivery note:</b> ${esc(o.deliveryNote)}</p>`:""}${account}</div></section>
-  <h3 style="color:#064b29;margin:20px 0 6px">Items ordered · ${(o.items||[]).length} line(s)</h3><table class="items"><thead><tr><th>#</th><th>Product / details</th><th class="right">Qty</th><th class="right">Unit price</th><th class="right">Line total</th></tr></thead><tbody>${itemRows||'<tr><td colspan="5">No item details available.</td></tr>'}</tbody></table>
+  <h3 style="color:#03241F;margin:20px 0 6px">Items ordered · ${(o.items||[]).length} line(s)</h3><table class="items"><thead><tr><th>#</th><th>Product / details</th><th class="right">Qty</th><th class="right">Unit price</th><th class="right">Line total</th></tr></thead><tbody>${itemRows||'<tr><td colspan="5">No item details available.</td></tr>'}</tbody></table>
   <section class="summary"><div class="totalrow grand"><span>Order total</span><span>${moneyText(o.total)}</span></div>${paymentBlock}</section>
-  <div class="notice"><b>Payment note:</b> This document is an order summary, not a payment receipt. Bank transfers are marked paid only after ÀtẹMart verifies the credit.</div>
-  <footer class="foot"><span>Thank you for choosing ÀtẹMart.</span><span>Order reference: ${esc(code)}</span></footer>
+  <div class="notice"><b>Payment note:</b> This document is an order summary, not a payment receipt. Bank transfers are marked paid only after Buliamix Contech verifies the credit.</div>
+  <footer class="foot"><span>Thank you for choosing Buliamix Contech.</span><span>Order reference: ${esc(code)}</span></footer>
   </main><\/script>
 </body></html>`;
   previewDialog({title:"Order summary · "+code,html});

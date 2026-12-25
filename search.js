@@ -1,4 +1,4 @@
-/* ÀtẹMart search engine
+/* Buliamix Contech search engine
  *
  * One small, dependency-free module shared by the storefront and the admin page.
  * No server, no paid service, no AI call: everything runs in the browser, instantly, offline.

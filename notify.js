@@ -43,13 +43,13 @@ export function whatsappText(o = {}) {
   const delivery = o.deliveryName ? "\n*Delivery:* " + o.deliveryName : "";
   const note = o.deliveryNote ? "\n*Delivery note:* " + o.deliveryNote : "";
   const itemBlock = lines.length ? "\n\n*Items*\n" + lines.join("\n") : "";
-  return "*ÀtẹMart | " + status + "*\nHello " + (o.name || "there") + ",\n" +
+  return "*Buliamix Contech | " + status + "*\nHello " + (o.name || "there") + ",\n" +
     (UPDATE[o.status] || "Here is an update on your order.") +
     "\n\n*Order:* " + code + "\n*Status:* " + status +
     itemBlock + "\n\n*Order total:* " + moneyWa(o.total) + payment +
     shop + seller + delivery + note +
     "\n\nTrack your order: " + trackLink(code) +
-    "\n\nThank you for choosing ÀtẹMart.";
+    "\n\nThank you for choosing Buliamix Contech.";
 }
 
 // SMS uses GSM-safe ASCII and compact wording. It is allowed to span multiple SMS
@@ -62,7 +62,7 @@ export function smsText(o = {}) {
   const paid = Math.max(0, Number(o.paymentTotal) || 0);
   const balance = o.paymentBalance == null ? Math.max(0, Number(o.total || 0) - paid) : Math.max(0, Number(o.paymentBalance) || 0);
   const payment = paidKnown ? (paid > 0 ? "; paid " + Math.round(paid).toLocaleString("en-NG") : "") + (balance > 0 ? "; due " + Math.round(balance).toLocaleString("en-NG") : "") : "";
-  const raw = "ATEMART " + code + " " + status + "; " + count + " item" + (count === 1 ? "" : "s") +
+  const raw = "BULIAMIX " + code + " " + status + "; " + count + " item" + (count === 1 ? "" : "s") +
     "; NGN" + Math.round(Number(o.total) || 0).toLocaleString("en-NG") + payment +
     ". Track " + trackLink(code);
   return raw.normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[’‘]/g, "'").replace(/[–—]/g, "-").replace(/[^\x20-\x7E]/g, "");

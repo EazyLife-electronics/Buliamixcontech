@@ -82,14 +82,14 @@ async function remit(e){
 }
 export function initStaffCash(){
  if(started)return;started=true;
- const panel=$("staffCashPanel");if(!panel){started=false;console.error("ÀtẹMart staff cash panel is missing from admin.html.");return;}
+ const panel=$("staffCashPanel");if(!panel){started=false;console.error("Buliamix Contech staff cash panel is missing from admin.html.");return;}
  panel.addEventListener("click",async e=>{
   const v=e.target.closest("[data-verify]"),r=e.target.closest("[data-reject]");
   try{if(v){v.disabled=true;await verify(v.dataset.verify);alertDialog("Collection verified. Order payment and staff cash custody updated.");}
    if(r){r.disabled=true;await reject(r.dataset.reject);alertDialog("Collection claim rejected.");}}
   catch(err){alertDialog(err.message||"Could not process collection.");}
  });
- const remitForm=$("staffRemitForm");if(remitForm)remitForm.onsubmit=remit;else console.error("ÀtẹMart staff remittance form is missing from admin.html.");
+ const remitForm=$("staffRemitForm");if(remitForm)remitForm.onsubmit=remit;else console.error("Buliamix Contech staff remittance form is missing from admin.html.");
  stops.push(onSnapshot(query(collection(db,"staffCollections"),orderBy("createdAt","desc")),s=>{claims=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>{$("staffCashPending").textContent="Could not load claims: "+e.message;}));
  stops.push(onSnapshot(collection(db,"staffCashBalances"),s=>{balances=s.docs.map(d=>({id:d.id,...d.data(),staffUid:d.id}));render();},e=>{$("staffCashBalances").textContent="Could not load staff balances: "+e.message;}));
  stops.push(onSnapshot(collection(db,"staff"),s=>{salespeople=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>{$("staffCashBalances").textContent="Could not load approved staff directory: "+e.message;}));
