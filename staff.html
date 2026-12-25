@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ÀtẹMart – Staff</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#064B29">
+<link rel="icon" href="atemat-brand-kit/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="atemat-brand-kit/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="atemat-brand-kit/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b6b21">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--g:#087A32;--o:#F15A24;--bg:#f6f7f4;--card:#fff;--ink:#16221a;--mut:#5b6a5f;--line:#dfe5dc;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--g:#9AD83C;--o:#FF7900;--bg:#0e1710;--card:#16231a;--ink:#eef4ec;--mut:#9db0a1;--line:#27382b;--on:#064B29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.w{max-width:760px;margin:auto;padding:16px}
+h1{color:var(--g);font-size:22px;margin:0}
+h2{font-size:18px;margin:20px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
+input:disabled{opacity:.6}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:2px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--g);background:var(--g);color:var(--on);padding:10px 14px;font-weight:600;min-height:44px}
+button.sec{background:none;color:var(--g)}
+button:disabled{opacity:.6}
+.mut{color:var(--mut);font-size:14px}
+.err{color:var(--o);font-size:14px;min-height:1.2em}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+a.lnk,a.shoplink{display:inline-block;color:var(--g);font-weight:600;text-decoration:none;padding:9px 6px}
+a.lnk{border:1px solid var(--g);border-radius:999px;padding:8px 14px;font-size:14px}
+.bdg{display:inline-block;padding:1px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.bdg.ok{color:var(--g);border-color:var(--g)}.bdg.warn{color:#b45309;border-color:#b45309}.bdg.bad{color:#b91c1c;border-color:#b91c1c}
+@media (prefers-color-scheme:dark){.bdg.warn{color:#fbbf24;border-color:#fbbf24}.bdg.bad{color:#f87171;border-color:#f87171}}
+code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:10000;max-width:90vw;font-size:14px;text-align:center}
+:focus-visible{outline:3px solid #f9a61a;outline-offset:2px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;flex:none}
+.cnt{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#c2410c;color:#fff;font-size:12px;line-height:20px}
+a.cta{display:block;text-align:center;background:var(--g);color:var(--on);border-radius:10px;padding:14px;font-weight:700;text-decoration:none;font-size:17px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><h1>ÀtẹMart Staff</h1>
+<div class="acts" style="margin:0"><a class="shoplink" href="./">← Shop</a><a class="shoplink" id="adminLink" href="admin.html" hidden>Admin</a><button class="sec" id="out" hidden>Sign out</button></div></div>
+
+<div id="bootErr" class="card err" role="alert" hidden style="margin-top:12px"></div>
+
+<section id="login" class="card" style="margin-top:20px;max-width:420px">
+<p>Salespeople and delivery staff sign in here. If you are new, sign in or create an account, then ask for access. An admin will approve you.</p>
+<button id="in">Sign in or create account</button>
+</section>
+
+<section id="gate" class="card" style="margin-top:20px;max-width:520px" hidden>
+<p id="gt"></p><div class="acts" id="gb"></div>
+</section>
+
+<section id="reqSec" class="card" style="margin-top:20px;max-width:520px" hidden>
+<h2 style="margin-top:0">Ask for staff access</h2>
+<p class="mut">Tell us who you are. An admin approves your request, then this page opens up for you.</p>
+<form id="reqF" novalidate>
+<label for="rn">Your full name</label><input id="rn" maxlength="120" autocomplete="name">
+<label for="rp">Your phone number</label><input id="rp" inputmode="tel" maxlength="30" autocomplete="tel">
+<label for="rr">What will you do?</label>
+<select id="rr"><option value="salesman">Sales: take orders for customers</option><option value="delivery">Delivery</option></select>
+<div class="err" id="rerr" role="status"></div>
+<button type="submit" id="rgo">Send request</button>
+</form>
+</section>
+
+<section id="app" hidden>
+<nav class="tabs" id="stabs" aria-label="Staff sections">
+<button data-tab="orders">Orders</button><button class="sec" data-tab="customers">Customers</button><button class="sec" data-tab="deliveries">Deliveries<span class="cnt" id="tcDel" hidden></span></button><button class="sec" data-tab="performance">My performance</button><button class="sec" data-tab="stock">My Inventory</button><button class="sec" data-tab="catalog">Business catalogue</button>
+</nav>
+
+<div id="pOrders">
+<div class="card" style="margin-top:12px"><a class="cta" href="./?sell=1">+ Take an order</a><p class="mut" style="margin:8px 0 0">The cart is for customer sales only. Choose a customer and submit the order here. Stock requests, receipts and returns are managed separately under My Inventory.</p></div>
+<label for="oq">Search my orders</label>
+<input id="oq" type="search" placeholder="Customer, shop, phone or tracking code" autocomplete="off">
+<div id="ocount" class="mut" aria-live="polite"></div>
+<div id="myOrders"></div>
+</div>
+
+<div id="pCustomers" hidden>
+<div class="item" style="margin-top:16px"><h2 style="margin:0">My customers</h2><button id="addNew" type="button">+ Add customer</button></div>
+
+<form id="cf" class="card" style="margin-top:12px" hidden novalidate>
+<h2 id="cft" style="margin-top:0">Add a customer</h2>
+<p class="mut">Every field is required. The phone number is the customer's unique ID, so it cannot be changed later and cannot be registered twice.</p>
+<label for="cn">Customer name</label><input id="cn" maxlength="120" autocomplete="off">
+<label for="cs">Shop or business name</label><input id="cs" maxlength="120" autocomplete="off">
+<label for="cp">Phone number</label><input id="cp" inputmode="tel" maxlength="20" autocomplete="off" placeholder="0803 123 4567">
+<label for="ca">Address</label><textarea id="ca" rows="2" maxlength="500" autocomplete="off"></textarea>
+<div class="err" id="cerr" role="status"></div>
+<div class="acts"><button type="submit" id="cgo">Save customer</button><button type="button" class="sec" id="ccancel">Cancel</button></div>
+</form>
+
+<label for="cq" style="margin-top:12px">Search my customers</label>
+<input id="cq" type="search" placeholder="Name, shop or phone" autocomplete="off">
+<div id="ccount" class="mut" aria-live="polite"></div>
+<div id="cl"></div>
+</div>
+
+<div id="deliveryWork" hidden>
+<div id="deliveryDash" class="card" style="margin-top:16px"><h2 style="margin-top:0">My delivery performance</h2><p class="mut">Your delivery activity will appear here.</p></div>
+<h2>My deliveries</h2>
+<p class="mut">Orders assigned to you appear here. Contact the customer, deliver the order, then update its delivery status.</p>
+<div id="deliveryList"></div>
+</div>
+
+<div id="pStock" hidden><div class="card" style="margin-top:16px"><h2 style="margin-top:0">My Inventory</h2><p class="mut">This page is your stock-control workspace. It shows stock in your custody, requests replenishment, confirms physical receipts and tracks stock movements. Customer orders are handled under Orders, not here. When an order is approved, the sold quantity is recorded as a sale against your stock automatically.</p><div id="myStockSummary" class="two"></div><div id="myStockRows"></div></div><div class="card"><h2 style="margin-top:0">Request replenishment</h2><p class="mut">Ask the admin to issue products from the main warehouse. A request does not change either stock balance. Stock enters your inventory only after dispatch and admin verification of your actual receipt.</p><form id="stockRequestForm"><div id="stockRequestLines"></div><div class="acts"><button type="button" class="sec" id="addStockLine">+ Add another product</button></div><label>Reason / market deployment note (optional)</label><input id="stockRequestNote" maxlength="240" placeholder="Weekly replenishment, market deployment…"><button type="submit">Send stock request to admin</button></form></div><div class="card"><h2 style="margin-top:0">My stock requests and transfers</h2><div id="myStockTransfers"></div></div><div class="card"><h2 style="margin-top:0">My inventory movement history</h2><p class="mut">Includes stock received, customer sales, sale reversals and stock returned to the warehouse.</p><div id="myStockMovementHistory"></div></div></div>\n<div id="pCatalog" hidden>
+<div class="card" style="margin-top:16px">
+<h2 style="margin-top:0">Business catalogue</h2>
+<p class="mut">Share ÀtẹMart's current wholesale prices with shops, restaurants and prospective bulk buyers. PDF includes product photos or emoji; Excel contains clean text and prices only.</p>
+<div class="acts"><button type="button" id="staffCataloguePdf">Export PDF catalogue</button><button type="button" class="sec" id="staffCatalogueExcel">Export Excel price list</button></div>
+<div class="mut" id="staffCatalogueStatus" role="status" aria-live="polite"></div>
+</div></div>
+
+<div id="pPerf" hidden>
+<div id="salesDash" class="card" style="margin-top:16px"><h2 style="margin-top:0">My performance</h2><p class="mut">Your sales and customer activity will appear here.</p></div>
+<div class="card" id="staffCollectionCard" style="margin-top:14px">
+ <h3 style="margin-top:0">Submit customer collection</h3>
+ <p class="mut">Use this only after you have actually received money from a customer. This is a claim for admin verification; it does not mark the order paid immediately.</p>
+ <form id="staffCollectionForm">
+  <label for="staffCollectionOrder">Customer order</label><select id="staffCollectionOrder" required><option value="">Choose an approved order</option></select>
+  <label for="staffCollectionAmount">Amount received (₦)</label><input id="staffCollectionAmount" type="number" min="0.01" step="0.01" required>
+  <label for="staffCollectionMethod">How did the customer pay you?</label><select id="staffCollectionMethod"><option value="cash">Cash</option><option value="bank_transfer">Bank transfer to business</option><option value="pos">POS to business terminal</option><option value="other">Other</option></select>
+  <label for="staffCollectionReference">Reference / note</label><input id="staffCollectionReference" maxlength="160" placeholder="Receipt, transfer reference or brief note">
+  <button type="submit" id="staffCollectionSubmit">Submit for admin verification</button>
+ </form>
+ <h3>My collection submissions</h3><div id="staffCollectionHistory" class="mut">Loading collection history…</div>
+</div>
+</div>
+</section>
+</div>
+
+<div id="toast" role="status" hidden></div>
+
+<script>
+window.addEventListener("error", function(e){ var b=document.getElementById("bootErr"); if(b){ b.hidden=false; b.textContent="Page error: "+(e.message||"a script failed to load")+". Reload and try again."; } }, true);
+window.addEventListener("unhandledrejection", function(e){ var b=document.getElementById("bootErr"); if(b){ b.hidden=false; b.textContent="Startup error: "+((e.reason&&e.reason.message)||String(e.reason||"unknown")); } });
+</script>
+<script type="module">
+import { auth, db, openAuth, onAuthStateChanged, signOut, sendEmailVerification } from "./auth.js?v=20261220c";
+import { collection, doc, getDoc, setDoc, addDoc, updateDoc, onSnapshot, query, where, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { fold } from "./search.js?v=20261220s";
+import { whatsappText, smsText, whatsappUrl, smsUrl } from "./notify.js?v=20261221c";
+import { confirmDialog, alertDialog, formDialog } from "./ui.js?v=20261221a";
+import { setupCatalogueExports } from "./catalogue-export.mjs?v=20261221c";
+import { getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let current = null, me = null, clients = [], unsub = null, unsubDelivery = null, unsubSales = null, unsubStock = [], deliveryOrders = [], salesOrders = [], stockProducts = [], stockBalances = [], stockTransfers = [], stockTransfersOut = [], stockReceipts = [], stockMovements = [], editId = null, busy = false;
+let staffCatalogueProducts = [],staffCollections=[],unsubCollections=null;
+
+const show = id => ["login", "gate", "reqSec", "app"].forEach(x => { $(x).hidden = x !== id; });
+function gate(text, buttons) { $("gt").innerHTML = text; $("gb").innerHTML = buttons || ""; show("gate"); }
+function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3500); }
+const stop = () => { if (unsubCollections) { unsubCollections(); unsubCollections = null; } staffCollections=[]; if (unsub) { unsub(); unsub = null; } if (unsubDelivery) { unsubDelivery(); unsubDelivery = null; } if (unsubSales) { unsubSales(); unsubSales = null; } unsubStock.forEach(fn=>fn());unsubStock=[];deliveryOrders = []; salesOrders = []; stockProducts=[];stockBalances=[];stockTransfers=[];stockTransfersOut=[];stockReceipts=[];stockMovements=[]; };
+
+// Phone numbers are stored as 234 + 10 digits, e.g. 2348031234567. Returns null when it cannot be a Nigerian number.
+function normPhone(raw) {
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.startsWith("234") && d.length === 13) return d;
+  if (d.startsWith("0") && d.length === 11) return "234" + d.slice(1);
+  if (d.length === 10 && !d.startsWith("0")) return "234" + d;
+  return null;
+}
+const phoneShow = id => { const l = "0" + String(id).slice(3); return l.slice(0, 4) + " " + l.slice(4, 7) + " " + l.slice(7); };
+const sdate = ts => ts && ts.toDate ? ts.toDate().toLocaleDateString("en-NG") : "just now";
+
+onAuthStateChanged(auth, u => {
+  current = u; me = null; $("out").hidden = !u; $("adminLink").hidden = true; stop();
+  if (u) check(u); else show("login");
+});
+document.addEventListener("auth-profile", () => { if (current) check(current); });
+$("in").onclick = () => openAuth("in");
+$("out").onclick = () => signOut(auth);
+$("gb").onclick = async e => {
+  const d = e.target.dataset;
+  if (d.so) signOut(auth);
+  if (d.rv) { try { await sendEmailVerification(current); e.target.textContent = "Link sent"; } catch (x) { e.target.textContent = "Try again later"; } }
+  if (d.rf) { try { await current.reload(); await current.getIdToken(true); } catch (_) {} check(current); }
+};
+
+async function check(u) {
+  stop();
+  if (!u.emailVerified) {
+    gate(`Verify your email to continue. We sent a link to <strong>${esc(u.email)}</strong>.`,
+      '<button data-rv="1">Resend link</button><button class="sec" data-rf="1">I’ve verified</button>');
+    return;
+  }
+  try {                                          // show the Admin link to approved admins
+    const a = await getDoc(doc(db, "adminAccess", u.uid));
+    $("adminLink").hidden = !(a.exists() && a.data().role === "admin" && a.data().status === "approved");
+  } catch (_) {}
+  let snap;
+  try { snap = await getDoc(doc(db, "staff", u.uid)); }
+  catch (e) { gate("Could not reach the database. Check your connection.", '<button data-rf="1">Try again</button><button class="sec" data-so="1">Sign out</button>'); return; }
+  if (!snap.exists()) { $("rn").value = $("rn").value || u.displayName || ""; show("reqSec"); return; }
+  me = snap.data();
+  if (me.status === "pending") {
+    gate(`Thanks, ${esc(me.name)}. Your request to join as <strong>${me.role === "delivery" ? "delivery staff" : "a salesman"}</strong> is waiting for admin approval.<br><br>Tell the admin to approve <strong>${esc(me.email)}</strong>.`,
+      '<button data-rf="1">Check again</button><button class="sec" data-so="1">Sign out</button>');
+    return;
+  }
+  if (me.status !== "approved") { gate("This staff account is not active. Please contact the admin.", '<button class="sec" data-so="1">Sign out</button>'); return; }
+  if (me.role === "salesman" || me.role === "delivery") { startApp(me.role); return; }
+  gate("This staff role does not have a page yet. Contact the admin.", '<button class="sec" data-so="1">Sign out</button>');
+}
+
+/* ---- delivery work queue: available to approved delivery staff and salesmen ---- */
+function renderMyStock(){
+ const summary=$("myStockSummary");if(!summary)return;
+ const total=stockBalances.reduce((n,x)=>n+(Number(x.quantityOnHand)||0),0),value=stockBalances.reduce((n,x)=>n+(Number(x.quantityOnHand)||0)*(Number(x.costPrice)||0),0);
+ summary.innerHTML='<div class="card"><div class="mut">Units in my custody</div><h2>'+total.toLocaleString("en-NG")+'</h2></div><div class="card"><div class="mut">Stock value at cost</div><h2>'+money(value)+'</h2></div>';
+ $("myStockRows").innerHTML=stockBalances.filter(x=>Number(x.quantityOnHand)>0).map(x=>'<div class="mq"><strong>'+esc(x.productName||"Product")+'</strong><span>'+Number(x.quantityOnHand)+' '+esc(x.unit||"unit")+'</span><span class="mut">'+money(Number(x.quantityOnHand)*Number(x.costPrice))+'</span></div>').join("")||'<p class="mut">No stock has been assigned to your account yet.</p>';
+ const options=stockProducts.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name||"Product")+' ('+esc(p.unit||"unit")+')</option>').join("");
+ if(!$("stockRequestLines").dataset.ready){$("stockRequestLines").innerHTML=stockLineHtml(options);$("stockRequestLines").dataset.ready="1";}
+ $("myStockTransfers").innerHTML=Array.from(new Map([...stockTransfers,...stockTransfersOut].map(t=>[t.id,t])).values()).sort((a,b)=>(b.requestedAt?.seconds||0)-(a.requestedAt?.seconds||0)).map(t=>{
+  const hasReceipt=stockReceipts.some(r=>r.transferId===t.id&&["pending","accepted"].includes(r.status));
+  const receiptButton=t.type==="issue"&&t.toUid===current.uid&&t.status==="in_transit"&&!hasReceipt?'<button class="sec" data-stock-receive="'+esc(t.id)+'">Confirm I received this stock</button>':"";
+  return '<div class="card"><div class="item"><strong>'+esc(t.type==="recall"?"Stock return":"Warehouse replenishment")+'</strong><span class="bdg '+(t.status==="in_transit"?"warn":t.status==="rejected"?"bad":"ok")+'">'+esc(String(t.status||"").replace("_"," "))+'</span></div><div class="mut">'+esc(t.requestNote||"")+'</div>'+(t.items||[]).map(x=>'<div class="mq"><span>'+esc(x.productName||"Product")+'</span><strong>'+Number(x.qty)+' '+esc(x.unit||"unit")+'</strong></div>').join("")+receiptButton+'</div>';
+ }).join("")||'<p class="mut">No stock requests or transfers yet.</p>';
+ $("myStockTransfers").querySelectorAll("[data-stock-receive]").forEach(b=>b.onclick=()=>confirmMyStockReceipt(b.dataset.stockReceive));
+  const labels={warehouse_dispatch:"Dispatched from warehouse · in transit",salesman_receipt:"Stock received into your inventory",salesman_receipt_shortage:"Receipt shortage recorded",sale:"Customer sale approved",order_reversal:"Sale reversed · stock restored",salesman_dispatch_return:"Stock sent back to warehouse",warehouse_recall_receipt:"Warehouse confirmed returned stock",warehouse_recall_shortage:"Return shortage recorded"};
+  $("myStockMovementHistory").innerHTML=stockMovements.slice(0,80).map(m=>{
+   const type=String(m.type||"movement"),qty=Number(m.quantity||0),name=esc(m.productName||"Product"),ref=esc(m.reference||m.orderId||m.transferId||"");
+   const qtyText=type==="warehouse_dispatch"?"+"+Math.abs(qty):type==="warehouse_recall_receipt"?"Returned "+Math.abs(qty):qty>0?"+"+qty:String(qty);
+   const discrepancy=m.expectedQty!=null?"Expected "+Number(m.expectedQty)+", received "+Number(m.receivedQty)+", shortage "+Number(m.shortQty):"";
+   const balance=m.previousQty!=null&&m.newQty!=null?"Balance: "+Number(m.previousQty)+" → "+Number(m.newQty):"";
+   return '<div class="mq"><div style="flex:1;min-width:180px"><strong>'+esc(labels[type]||type.replaceAll("_"," "))+'</strong><div>'+name+' · '+qtyText+' '+esc(m.unit||"unit")+'</div><div class="mut">'+esc(discrepancy||balance||m.reason||"")+(ref?" · Ref: "+ref:"")+'</div></div><span class="mut">'+esc(sdate(m.createdAt))+'</span></div>';
+  }).join("")||'<p class="mut">No inventory movements recorded yet. Approved customer sales and verified stock transfers will appear here.</p>';
+}
+function stockLineHtml(options){return '<div class="stock-line two" style="margin-bottom:8px"><div><label>Product</label><select data-stock-product required><option value="">Choose product</option>'+options+'</select></div><div><label>Quantity requested</label><input data-stock-qty type="number" min="1" step="1" required></div></div>';}
+function addStockRequestLine(){const options=stockProducts.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name||"Product")+' ('+esc(p.unit||"unit")+')</option>').join("");$("stockRequestLines").insertAdjacentHTML("beforeend",stockLineHtml(options));}
+async function confirmMyStockReceipt(id){
+ const t=stockTransfers.find(x=>x.id===id);if(!t||t.status!=="in_transit")return;
+ if(!await confirmDialog({title:"Confirm stock received?",text:"Only confirm after physically counting the items received. Admin will review the receipt before this stock is added to your available balance.",ok:"I have received it"}))return;
+ try{
+  const existing=stockReceipts.find(r=>r.transferId===id&&r.status==="pending");if(existing){toast("Receipt confirmation is already awaiting review.");return;}
+  const counted=[];
+  for(const line of t.items||[]){const result=await formDialog({title:"Count received · "+(line.productName||"Product"),fields:[{name:"qty",label:"Actual quantity received (sent "+Number(line.qty)+")",type:"number",min:0,max:Number(line.qty),step:1,required:true}],ok:"Save count"});if(!result)return;const qty=Number(result.qty);if(!Number.isInteger(qty)||qty<0||qty>Number(line.qty)){alertDialog("Enter a whole-number quantity between zero and the dispatched quantity.");return;}counted.push({...line,qty});}
+  const ref=doc(collection(db,"stockReceipts"));
+  await setDoc(ref,{transferId:id,ownerUid:current.uid,status:"pending",confirmedAt:serverTimestamp(),confirmedByUid:current.uid,items:counted});
+  toast("Receipt submitted for admin review.");
+ }catch(e){alertDialog("Could not confirm receipt: "+e.message);}
+}
+function watchMyStock(){
+ unsubStock.forEach(fn=>fn());unsubStock=[];
+ getDocs(collection(db,"products")).then(snap=>{
+  stockProducts=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const options=stockProducts.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name||"Product")+' ('+esc(p.unit||"unit")+')</option>').join("");
+  $("stockRequestLines").innerHTML=stockLineHtml(options);
+  renderMyStock();
+  unsubStock.push(onSnapshot(query(collection(db,"locationInventory"),where("ownerUid","==",current.uid)),s=>{stockBalances=s.docs.map(d=>({id:d.id,...d.data()}));renderMyStock();},e=>{$("myStockRows").textContent="Could not load your stock. Ask admin to publish the latest stock-account rules. "+e.message;}));
+  unsubStock.push(onSnapshot(query(collection(db,"stockTransfers"),where("toUid","==",current.uid)),s=>{stockTransfers=s.docs.map(d=>({id:d.id,...d.data()}));renderMyStock();},e=>{$("myStockTransfers").textContent="Could not load stock requests: "+e.message;}));
+  unsubStock.push(onSnapshot(query(collection(db,"stockTransfers"),where("fromUid","==",current.uid)),s=>{stockTransfersOut=s.docs.map(d=>({id:d.id,...d.data()}));renderMyStock();},e=>{$("myStockTransfers").textContent="Could not load stock returns: "+e.message;}));
+  unsubStock.push(onSnapshot(query(collection(db,"stockReceipts"),where("ownerUid","==",current.uid)),s=>{stockReceipts=s.docs.map(d=>({id:d.id,...d.data()}));renderMyStock();},e=>{$("myStockTransfers").textContent="Could not load receipt confirmations: "+e.message;}));
+   const movementSources=new Map();
+   const refreshMovementFeed=()=>{const merged=new Map();movementSources.forEach(rows=>rows.forEach(m=>merged.set(m.id,m)));stockMovements=[...merged.values()].sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderMyStock();};
+   ["ownerUid","salesmanId","locationId","toLocationId","fromLocationId"].forEach(field=>{
+    unsubStock.push(onSnapshot(query(collection(db,"inventoryMovements"),where(field,"==",current.uid)),snap=>{movementSources.set(field,snap.docs.map(d=>({id:d.id,...d.data()})));refreshMovementFeed();},err=>{console.warn("Could not load salesperson movement source "+field,err);}));
+   });
+ }).catch(e=>{$("myStockRows").textContent="Could not load product list: "+e.message;});
+ $("addStockLine").onclick=addStockRequestLine;
+ $("stockRequestForm").onsubmit=async e=>{
+  e.preventDefault();const items=[],seen=new Set();let invalid=false;
+  $("stockRequestLines").querySelectorAll(".stock-line").forEach(row=>{const pid=row.querySelector("[data-stock-product]").value,qty=Number(row.querySelector("[data-stock-qty]").value),p=stockProducts.find(x=>x.id===pid);if(!p||!Number.isInteger(qty)||qty<=0||seen.has(pid)){invalid=true;return;}seen.add(pid);items.push({productId:pid,productName:p.name||"Product",unit:p.unit||"unit",qty});});
+  if(invalid||!items.length){alertDialog("Choose a product and valid whole-number quantity for each line. Each product should appear only once.");return;}
+  try{const ref=doc(collection(db,"stockTransfers"));await setDoc(ref,{type:"issue",fromLocationId:"warehouse",toLocationId:current.uid,toUid:current.uid,toName:me.name||"Salesperson",items,status:"requested",requestNote:$("stockRequestNote").value.trim(),requestedByUid:current.uid,requestedByName:me.name||"Salesperson",requestedAt:serverTimestamp()});$("stockRequestNote").value="";$("stockRequestLines").innerHTML=stockLineHtml(stockProducts.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name||"Product")+' ('+esc(p.unit||"unit")+')</option>').join(""));toast("Stock movement request sent to admin.");}
+  catch(err){alertDialog("Could not submit stock request: "+err.message);}
+ };
+}
+function watchStaffCollections(){
+ if(unsubCollections){unsubCollections();unsubCollections=null;}
+ if(!current||me?.role!=="salesman")return;
+ unsubCollections=onSnapshot(query(collection(db,"staffCollections"),where("staffUid","==",current.uid)),snap=>{
+  staffCollections=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderStaffCollections();
+ },e=>{$("staffCollectionHistory").textContent="Could not load collection history: "+e.message;});
+}
+function renderStaffCollections(){
+ const select=$("staffCollectionOrder");if(!select)return;
+ const keep=select.value,pendingByOrder=new Map();staffCollections.filter(x=>x.status==="pending").forEach(x=>pendingByOrder.set(x.orderId,(pendingByOrder.get(x.orderId)||0)+Number(x.amount||0)));
+ const dueFor=o=>Math.max(0,(o.paymentBalance!=null?Number(o.paymentBalance):Number(o.total||0)-Number(o.paymentTotal||0))-(pendingByOrder.get(o.id)||0));
+ const eligible=salesOrders.filter(o=>["confirmed","dispatched","delivered"].includes(String(o.status||"").toLowerCase())&&dueFor(o)>.001);
+ select.innerHTML='<option value="">Choose an approved order</option>'+eligible.map(o=>'<option value="'+esc(o.id)+'">'+esc(o.trackingCode||o.id)+' · '+esc(o.name||"Customer")+' · available ₦'+dueFor(o).toLocaleString("en-NG")+'</option>').join("");
+ if(eligible.some(o=>o.id===keep))select.value=keep;
+ const labels={pending:"Awaiting admin verification",verified:"Verified · accepted",rejected:"Rejected",remitted:"Remitted"};
+ $("staffCollectionHistory").innerHTML=staffCollections.length?staffCollections.map(x=>'<div class="item" style="border-top:1px solid var(--line);padding:8px 0"><div><strong>₦'+Number(x.amount||0).toLocaleString("en-NG")+'</strong><div class="mut">'+esc(x.orderCode||x.orderId)+' · '+esc(x.method||"")+' · '+esc(x.reference||"")+'</div></div><span class="bdg '+(x.status==="verified"||x.status==="remitted"?"ok":x.status==="rejected"?"bad":"warn")+'">'+esc(labels[x.status]||x.status)+'</span></div>').join(""):'No collection submissions yet.';
+}
+$("staffCollectionForm").onsubmit=async e=>{
+ e.preventDefault();const btn=$("staffCollectionSubmit"),orderId=$("staffCollectionOrder").value,amount=Math.round(Number($("staffCollectionAmount").value)*100)/100;
+ const order=salesOrders.find(o=>o.id===orderId),method=$("staffCollectionMethod").value,reference=$("staffCollectionReference").value.trim();
+ if(!order||!["confirmed","dispatched","delivered"].includes(String(order.status||"").toLowerCase())){alertDialog("Choose one of your approved orders.");return;}
+ const pendingForOrder=staffCollections.filter(x=>x.orderId===orderId&&x.status==="pending").reduce((sum,x)=>sum+Number(x.amount||0),0),baseDue=order.paymentBalance!=null?Number(order.paymentBalance):Number(order.total||0)-Number(order.paymentTotal||0),due=Math.max(0,baseDue-pendingForOrder);
+ if(!Number.isFinite(amount)||amount<=0||amount>due+.001){alertDialog("Amount must be positive and no greater than the order's unclaimed outstanding balance of ₦"+due.toLocaleString("en-NG")+".");return;}
+ if(!await confirmDialog({title:"Submit customer collection?",text:"You are confirming that you physically received ₦"+amount.toLocaleString("en-NG")+" for "+(order.trackingCode||order.id)+". Admin must verify it before the order is marked paid.",ok:"Submit collection"}))return;
+ btn.disabled=true;
+ try{
+  const claimRef=doc(collection(db,"staffCollections")),lockRef=doc(db,"staffCollectionLocks",orderId);
+  await runTransaction(db,async tx=>{
+   const [freshOrder,existingLock]=await Promise.all([tx.get(doc(db,"orders",orderId)),tx.get(lockRef)]);
+   if(!freshOrder.exists())throw new Error("The order no longer exists.");
+   const live=freshOrder.data();
+   if(live.salesmanId!==current.uid||!["confirmed","dispatched","delivered"].includes(String(live.status||"").toLowerCase()))throw new Error("This order is no longer eligible for your collection claim.");
+   if(existingLock.exists())throw new Error("A collection claim for this order is already awaiting admin review. Please wait for the decision.");
+   const liveDue=Math.max(0,(live.paymentBalance!=null?Number(live.paymentBalance):Number(live.total||0)-Number(live.paymentTotal||0)));
+   if(amount>liveDue+.001)throw new Error("The order balance changed. Refresh and enter an amount within the current outstanding balance.");
+   tx.set(claimRef,{staffUid:current.uid,staffName:me.name||"Salesperson",orderId,orderCode:live.trackingCode||orderId,customerName:live.name||"",amount,method,reference,status:"pending",createdAt:serverTimestamp()});
+   tx.set(lockRef,{claimId:claimRef.id,staffUid:current.uid,amount,createdAt:serverTimestamp()});
+  });
+  $("staffCollectionForm").reset();toast("Collection submitted for admin verification. Your history will update automatically.");
+ }catch(err){alertDialog("Could not submit collection: "+err.message);}
+ finally{btn.disabled=false;}
+};
+
+
+function watchSalesPerformance() {
+  if (unsubSales) { unsubSales(); unsubSales = null; }
+  unsubSales = onSnapshot(query(collection(db, "orders"), where("salesmanId", "==", current.uid)), snap => {
+    salesOrders = snap.docs.map(d => ({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderSalesPerformance(); renderMyOrders(); renderStaffCollections();
+  }, err => { $("salesDash").innerHTML = '<h2>My performance</h2><p class="err">Could not load your sales report. Ask the admin to publish the latest Firestore rules. '+esc(err.message)+'</p>'; });
+}
+function dateOf(v) { if(!v)return null; const d=typeof v.toDate==="function"?v.toDate():new Date(v); return Number.isNaN(d.getTime())?null:d; }
+function renderSalesPerformance() {
+  const el=$("salesDash"); if(!el)return;
+  const approved=salesOrders.filter(o=>["confirmed","dispatched","delivered"].includes(String(o.status||"").toLowerCase()));
+  const now=new Date(), dayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()), weekStart=new Date(dayStart); weekStart.setDate(weekStart.getDate()-6);
+  const today=approved.filter(o=>{const d=dateOf(o.createdAt);return d&&d>=dayStart;});
+  const week=approved.filter(o=>{const d=dateOf(o.createdAt);return d&&d>=weekStart;});
+  const month=approved.filter(o=>{const d=dateOf(o.createdAt);return d&&d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();});
+  const sum=a=>a.reduce((n,o)=>n+(Number(o.total)||0),0);
+  const pending=salesOrders.filter(o=>o.status==="new").length;
+  const outstanding=approved.reduce((n,o)=>n+(o.paymentBalance!=null?Math.max(0,Number(o.paymentBalance)||0):Math.max(0,(Number(o.total)||0)-(Number(o.paymentTotal)||0))),0);
+  const paid=approved.reduce((n,o)=>n+Math.max(0,(Number(o.total)||0)-(o.paymentBalance!=null?Math.max(0,Number(o.paymentBalance)||0):Math.max(0,(Number(o.total)||0)-(Number(o.paymentTotal)||0)))),0);
+  const customers=new Set(salesOrders.map(o=>o.clientId).filter(Boolean)).size;
+  const top=new Map(); approved.forEach(o=>(o.items||[]).forEach(i=>{const k=i.id||i.name||"product",r=top.get(k)||{name:i.name||"Product",qty:0,sales:0};r.qty+=Number(i.qty)||0;r.sales+=Number(i.lineTotal)||((Number(i.qty)||0)*(Number(i.price)||0));top.set(k,r);}));
+  const best=[...top.values()].sort((a,b)=>b.qty-a.qty).slice(0,5);
+  const money=n=>"₦"+Number(n||0).toLocaleString("en-NG");
+  el.innerHTML='<div class="item"><h2 style="margin:0">My performance</h2><span class="bdg ok">Private to you</span></div><div class="mut">Counts confirmed, out-for-delivery and delivered orders · Live</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px">'+[
+    ["Sales today",money(sum(today))],["Sales this week",money(sum(week))],["Sales this month",money(sum(month))],["Confirmed orders",approved.length],["Waiting for confirmation",pending],["Payments recorded",money(paid)],["Outstanding",money(outstanding)],["Customers served",customers]
+  ].map(x=>'<div class="card" style="margin:0"><div class="mut">'+x[0]+'</div><strong style="font-size:20px">'+x[1]+'</strong></div>').join("")+'</div><h3 style="margin:18px 0 6px">Best-selling products</h3>'+
+  (best.length?best.map((x,i)=>'<div class="item" style="padding:6px 0;border-top:1px solid var(--line)"><strong>'+(i+1)+'. '+esc(x.name)+'</strong><span>'+x.qty+' sold · '+money(x.sales)+'</span></div>').join(""):'<p class="mut">Your product performance will appear after approved sales.</p>');
+}
+function watchMyDeliveries() {
+  if (unsubDelivery) { unsubDelivery(); unsubDelivery = null; }
+  unsubDelivery = onSnapshot(query(collection(db, "orders"), where("deliveryUid", "==", current.uid)), snap => {
+    deliveryOrders = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderDeliveries();
+  }, err => { $("deliveryList").innerHTML = '<p class="err">Could not load assigned deliveries. Ask the admin to confirm the latest Firestore rules are published. '+esc(err.message)+'</p>'; });
+}
+function renderDeliveries() {
+  const active = deliveryOrders.filter(o => o.status !== "cancelled");
+  setCount("tcDel", deliveryOrders.filter(o => !["delivered", "returned", "cancelled"].includes(o.status)).length);
+  const completed=deliveryOrders.filter(o=>o.status==="delivered"||o.status==="returned").length;
+  const failed=deliveryOrders.filter(o=>o.deliveryStatus==="failed").length;
+  const dispatched=deliveryOrders.filter(o=>o.status==="dispatched").length;
+  const success=deliveryOrders.length?Math.round(completed/deliveryOrders.length*100):0;
+  $("deliveryDash").innerHTML='<h2 style="margin-top:0">My delivery performance</h2><div class="mut">Only deliveries assigned to your account</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px">'+[
+    ["Assigned deliveries",deliveryOrders.length],["Awaiting completion",dispatched],["Completed",completed],["Reported issues",failed],["Delivery completion",success+"%"]
+  ].map(x=>'<div class="card" style="margin:0"><div class="mut">'+x[0]+'</div><strong style="font-size:20px">'+x[1]+'</strong></div>').join("")+'</div>';
+  $("deliveryList").innerHTML = !active.length ? '<div class="card"><p class="mut">No deliveries have been assigned to you yet.</p></div>' : active.map(o => {
+    const code=o.trackingCode||o.id, done=o.status==="delivered"||o.status==="returned", waiting=o.status!=="dispatched"&&!done;
+    const items=(o.items||[]).map(i=>Number(i.qty||0)+" × "+esc(i.name||"Product")).join("<br>");
+    const tel=String(o.phone||"").replace(/\D/g,"");
+    const wa="https://wa.me/"+(tel.startsWith("0")?"234"+tel.slice(1):tel)+"?text="+encodeURIComponent("Hello "+(o.name||"")+", I am contacting you about your ÀtẹMart delivery "+code+".");
+    return '<div class="card"><div class="item"><strong>'+esc(code)+' · '+esc(o.name||"Customer")+'</strong><span class="bdg '+(done?'ok':o.deliveryStatus==="failed"?'warn':'')+'">'+(o.status==="returned"?"Returned":done?"Delivered":o.deliveryStatus==="failed"?"Delivery issue":waiting?"Awaiting dispatch":"Out for delivery")+'</span></div>'+
+      '<div class="mut">'+esc(o.phone||"")+' · '+esc(o.address||"")+'</div><div style="margin:10px 0">'+items+'</div><div class="mut">Order total: ₦'+Number(o.total||0).toLocaleString("en-NG")+'</div>'+
+      (o.deliveryNote?'<p class="mut">Last delivery note: '+esc(o.deliveryNote)+'</p>':'')+
+      '<div class="acts"><a class="lnk" href="tel:'+esc(tel)+'">Call customer</a><a class="lnk" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
+      (waiting?'<p class="mut">The admin must mark this order as out for delivery before you can complete it.</p>':done?'<p class="mut">Delivery completed.</p>':'<div class="acts"><button type="button" data-delivered="'+esc(o.id)+'">Mark delivered</button><button type="button" class="sec" data-delivery-issue="'+esc(o.id)+'">Report an issue</button></div>')+
+      '</div>';
+  }).join("");
+}
+$("deliveryList").onclick = async e => {
+  const done = e.target.closest("[data-delivered]"), issue = e.target.closest("[data-delivery-issue]");
+  if (!done && !issue) return;
+  const btn = done || issue, id = done ? done.dataset.delivered : issue.dataset.deliveryIssue;
+  const order = deliveryOrders.find(o => o.id === id) || {};
+  let note = "";
+  if (done) {
+    if (!(await confirmDialog({ title: "Mark as delivered?", text: `Order ${order.trackingCode || id} for ${order.name || "the customer"}. Only do this once the goods have been handed over.`, ok: "Yes, delivered" }))) return;
+  } else {
+    const r = await formDialog({ title: "Report a delivery issue", fields: [{ name: "note", label: "What happened?", type: "textarea", required: true, placeholder: "e.g. Customer unavailable, shop closed", maxlength: 500 }], ok: "Send report" });
+    if (!r) return;
+    note = r.note;
+  }
+  btn.disabled = true;
+  try {
+    if (done) {
+      await runTransaction(db, async tx => {
+        const orderRef = doc(db, "orders", id), trackingRef = doc(db, "orderTracking", id);
+        const orderSnap = await tx.get(orderRef), trackingSnap = await tx.get(trackingRef);
+        if (!orderSnap.exists() || !trackingSnap.exists()) throw new Error("Order or tracking record no longer exists.");
+        const o = orderSnap.data();
+        if (o.deliveryUid !== current.uid) throw new Error("This order is no longer assigned to you.");
+        if (o.status !== "dispatched") throw new Error("Only an order marked Out for delivery can be completed.");
+        tx.update(orderRef, { status: "delivered", deliveryStatus: "delivered", deliveredAt: serverTimestamp(), deliveryUpdatedAt: serverTimestamp() });
+        tx.update(trackingRef, { status: "delivered" });
+      });
+      toast("Delivery marked complete");
+    } else {
+      await runTransaction(db, async tx => {
+        const ref = doc(db, "orders", id), snap = await tx.get(ref);
+        if (!snap.exists()) throw new Error("Order no longer exists.");
+        const o = snap.data();
+        if (o.deliveryUid !== current.uid || o.status !== "dispatched") throw new Error("This order is no longer assigned to you or is not out for delivery.");
+        tx.update(ref, { deliveryStatus: "failed", deliveryNote: note.trim().slice(0, 500), deliveryUpdatedAt: serverTimestamp() });
+      });
+      toast("Delivery issue reported");
+    }
+  } catch (err) { await alertDialog(err.message || "Could not update delivery."); }
+  finally { btn.disabled = false; }
+};
+
+/* ---- request access ---- */
+$("reqF").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("rn").value.trim(), phone = $("rp").value.trim(), role = $("rr").value;
+  if (!name || !phone) { $("rerr").textContent = "Enter your name and phone number."; return; }
+  if (!normPhone(phone)) { $("rerr").textContent = "Enter a valid phone number, e.g. 0803 123 4567."; return; }
+  $("rgo").disabled = true; $("rerr").textContent = "";
+  try {
+    await setDoc(doc(db, "staff", current.uid), { name, phone, email: current.email, role, status: "pending", createdAt: serverTimestamp() });
+    check(current);
+  } catch (_) { $("rerr").textContent = "Could not send your request. Check your connection and try again."; }
+  $("rgo").disabled = false;
+};
+
+/* ---- my customers (live, so an admin's verification shows up straight away) ---- */
+function watchClients() {
+  stop();
+  unsub = onSnapshot(query(collection(db, "clients"), where("salesmanId", "==", current.uid)), snap => {
+    clients = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds ?? 9e12) - (a.createdAt?.seconds ?? 9e12));
+    render();
+  }, () => { $("cl").innerHTML = '<p class="mut">Could not load your customers. Ask the admin to confirm the latest rules are published.</p>'; });
+}
+const BADGE = { pending: ["warn", "Awaiting verification"], verified: ["ok", "Verified"], blocked: ["bad", "Blocked"] };
+function render() {
+  const q = fold($("cq").value), pend = clients.filter(c => c.status === "pending").length;
+  const list = q ? clients.filter(c => fold([c.name, c.shopName, c.phone].join(" ")).includes(q)) : clients;
+  $("ccount").textContent = !clients.length ? "" : `${list.length} of ${clients.length} customer(s)${pend ? " · " + pend + " awaiting verification" : ""}`;
+  $("cl").innerHTML = !clients.length ? '<p class="mut">No customers yet. Tap “Add customer” to register your first one.</p>'
+    : !list.length ? '<p class="mut">No customer matches that search.</p>'
+    : list.map(c => {
+      const [cls, lab] = BADGE[c.status] || ["", c.status];
+      return `<div class="card"><div class="item"><strong>${esc(c.name)} · ${esc(c.shopName)}</strong><span class="bdg ${cls}">${esc(lab)}</span></div>
+<div class="mut">${esc(phoneShow(c.phone))} · ${esc(c.address)}</div>
+<div class="mut">Added ${esc(sdate(c.createdAt))}</div>
+<div class="acts">${c.status !== "blocked" ? `<a class="lnk" style="background:var(--g);color:var(--on)" href="./?sell=${esc(c.id)}">Order for this customer</a>` : ""}<a class="lnk" href="tel:+${esc(c.phone)}">Call</a>${c.status === "blocked" ? '<span class="mut">Blocked. Contact the admin.</span>' : `<button class="sec" data-e="${esc(c.id)}">Edit</button>`}</div></div>`;
+    }).join("");
+}
+$("cq").addEventListener("input", render);
+
+/* ---- add / edit ---- */
+function openForm() { $("cf").hidden = false; $("addNew").hidden = true; $("cf").scrollIntoView({ behavior: "smooth", block: "start" }); }
+function closeForm() { $("cf").hidden = true; $("addNew").hidden = false; }
+function resetForm() { editId = null; $("cf").reset(); $("cp").disabled = false; $("cft").textContent = "Add a customer"; $("cerr").textContent = ""; }
+$("addNew").onclick = () => { resetForm(); openForm(); $("cn").focus(); };
+$("ccancel").onclick = () => { resetForm(); closeForm(); };
+$("cl").onclick = e => {
+  const c = clients.find(x => x.id === (e.target.dataset || {}).e); if (!c) return;
+  resetForm(); editId = c.id;
+  $("cn").value = c.name; $("cs").value = c.shopName; $("cp").value = phoneShow(c.phone); $("cp").disabled = true; $("ca").value = c.address;
+  $("cft").textContent = "Edit customer"; openForm();
+};
+$("cf").onsubmit = async e => {
+  e.preventDefault();
+  if (busy) return;
+  const name = $("cn").value.trim(), shopName = $("cs").value.trim(), address = $("ca").value.trim(), err = t => { $("cerr").textContent = t; };
+  if (!name || !shopName || !address || (!editId && !$("cp").value.trim())) return err("Fill in every field. All customer details are required.");
+  busy = true; $("cgo").disabled = true; $("cgo").textContent = "Saving…"; err("");
+  try {
+    if (editId) {
+      await updateDoc(doc(db, "clients", editId), { name, shopName, address, updatedAt: serverTimestamp() });
+      toast("Customer updated");
+    } else {
+      const id = normPhone($("cp").value);
+      if (!id) return err("Enter a valid Nigerian phone number, e.g. 0803 123 4567.");
+      try {                                       // exact duplicate? (another salesman's customer answers with permission-denied)
+        const ex = await getDoc(doc(db, "clients", id));
+        if (ex.exists()) return err(`You already have this customer: ${ex.data().name} (${ex.data().shopName}).`);
+      } catch (x) {
+        if (x.code === "permission-denied") return err("This phone number is already registered to another salesman or is being reviewed. Ask the admin.");
+        throw x;
+      }
+      const key = fold(name) + "|" + fold(shopName), sim = clients.find(c => fold(c.name) + "|" + fold(c.shopName) === key);
+      if (sim && !(await confirmDialog({ title: "Possible duplicate", text: `You already have “${sim.name}” at “${sim.shopName}” with another phone number. Add this one anyway?`, ok: "Add anyway" }))) return;
+      await setDoc(doc(db, "clients", id), { name, shopName, phone: id, address, salesmanId: current.uid, salesmanName: me.name, status: "pending", createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      toast("Customer added");
+    }
+    resetForm(); closeForm();
+  } catch (_) { err("Could not save. Check your connection and try again."); }
+  finally { busy = false; $("cgo").disabled = false; $("cgo").textContent = "Save customer"; }
+};
+
+/* ---- navigation (remembered in the address, e.g. staff.html#customers) ---- */
+const SLABEL = { new: "New", confirmed: "Confirmed", dispatched: "Out for delivery", delivered: "Delivered", returned: "Returned", cancelled: "Cancelled" };
+const SCLS = { new: "warn", delivered: "ok", cancelled: "bad", returned: "bad" };
+const PAYB = { paid: ["ok", "Paid"], partial: ["warn", "Part paid"], unpaid: ["bad", "Unpaid"], overpaid: ["warn", "Overpaid"] };
+const PANES = { orders: "pOrders", customers: "pCustomers", deliveries: "deliveryWork", performance: "pPerf", stock: "pStock", catalog: "pCatalog" };
+let allowedTabs = [], ordersShown = 30;
+function setCount(id, n) { const el = $(id); if (!el) return; el.textContent = n || ""; el.hidden = !n; }
+function staffTab(name) {
+  if (!allowedTabs.includes(name)) name = allowedTabs[0];
+  Object.entries(PANES).forEach(([k, id]) => {
+    $(id).hidden = k !== name;
+    const b = document.querySelector(`[data-tab="${k}"]`);
+    b.className = k === name ? "" : "sec"; b.setAttribute("aria-current", k === name ? "page" : "false");
+  });
+  try { history.replaceState(null, "", "#" + name); } catch (_) {}
+}
+async function loadStaffCatalogue() {
+  const status=$("staffCatalogueStatus");
+  if(status)status.textContent="Loading current product catalogue…";
+  try {
+    const snap=await getDocs(collection(db,"products"));
+    staffCatalogueProducts=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(status)status.textContent=staffCatalogueProducts.length+" products ready to export.";
+  } catch(e) { if(status)status.textContent="Could not load catalogue. Check your connection or ask the admin to verify product access."; }
+}
+function startApp(role) {
+  show("app");
+  allowedTabs = role === "salesman" ? ["orders", "customers", "deliveries", "performance", "stock", "catalog"] : ["deliveries"];
+  document.querySelectorAll("[data-tab]").forEach(b => { b.hidden = !allowedTabs.includes(b.dataset.tab); });
+  $("stabs").hidden = allowedTabs.length < 2;
+  staffTab(location.hash.slice(1));
+  if (role === "salesman") { watchClients(); watchSalesPerformance(); watchMyStock(); watchStaffCollections(); }     // watchClients() clears old listeners first
+  watchMyDeliveries();
+  if (role === "salesman") setupCatalogueExports({getProducts:()=>staffCatalogueProducts,idsPrefix:"staff"});
+  loadStaffCatalogue();
+}
+$("stabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) staffTab(b.dataset.tab); };
+
+/* ---- my orders ---- */
+const money = n => "₦" + Number(n || 0).toLocaleString("en-NG");
+function renderMyOrders() {
+  const q = fold($("oq").value);
+  const list = q ? salesOrders.filter(o => fold([o.name, o.clientShopName, o.trackingCode, o.phone].join(" ")).includes(q)) : salesOrders;
+  $("ocount").textContent = salesOrders.length ? `${Math.min(list.length, ordersShown)} of ${list.length} order(s)` : "";
+  $("myOrders").innerHTML = !salesOrders.length ? '<div class="card"><p class="mut">No orders yet. Tap “Take an order” to make your first sale.</p></div>'
+    : !list.length ? '<p class="mut">No order matches that search.</p>'
+    : list.slice(0, ordersShown).map(o => {
+      const code = o.trackingCode || o.id, tel = String(o.phone || "").replace(/\D/g, "");
+      const pm = ["cancelled", "returned"].includes(o.status) ? null : (PAYB[o.paymentStatus || "unpaid"] || ["", "Unpaid"]);
+      const full = { ...o, trackingCode: code };
+      return `<div class="card"><div class="item"><strong>${esc(o.name || "Customer")}${o.clientShopName ? " · " + esc(o.clientShopName) : ""}</strong><strong>${money(o.total)}</strong></div>
+<div class="acts" style="margin-top:4px"><span class="bdg ${SCLS[o.status] || ""}">${esc(SLABEL[o.status] || o.status)}</span>${pm ? `<span class="bdg ${pm[0]}">${pm[1]}</span>` : ""}<span class="mut">${esc(code)} · ${esc(sdate(o.createdAt))}</span></div>
+<div style="margin:8px 0">${(o.items || []).map(i => `${Number(i.qty || 0)} × ${esc(i.name || "Product")}`).join("<br>")}</div>
+<div class="acts"><a class="lnk" href="tel:${esc(tel)}">Call</a><a class="lnk" href="${esc(whatsappUrl(o.phone, whatsappText(full)))}" target="_blank" rel="noopener">Send by WhatsApp</a><a class="lnk" href="${esc(smsUrl(o.phone, smsText(full)))}">Send by SMS</a></div></div>`;
+    }).join("") + (list.length > ordersShown ? `<button type="button" class="sec" data-more="1" style="width:100%">Show more (${list.length - ordersShown} left)</button>` : "");
+}
+$("oq").addEventListener("input", () => { ordersShown = 30; renderMyOrders(); });
+$("myOrders").onclick = e => { if (e.target.closest("[data-more]")) { ordersShown += 30; renderMyOrders(); } };
+</script>
+<script type="module" src="./theme-runtime.mjs?v=20261221e"></script>
+</body>
+</html>

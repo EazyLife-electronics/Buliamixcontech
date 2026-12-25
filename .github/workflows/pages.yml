@@ -1,0 +1,55 @@
+name: Deploy site
+
+# main is the live site; staging is the review site under /staging/.
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get main (live)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+
+      - name: Get staging (preview), if the branch exists
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: staging
+          path: staging-src
+
+      - name: Assemble the site
+        run: |
+          rm -rf site/.git site/.github
+          if [ -d staging-src ]; then
+            rm -rf staging-src/.git staging-src/.github
+            mkdir -p site/staging
+            cp -r staging-src/. site/staging/
+          fi
+          touch site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
