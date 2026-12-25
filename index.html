@@ -243,7 +243,7 @@ footer{padding-bottom:96px}
 
 <section class="track" id="track">
 <h2>Track an order</h2>
-<div class="trow"><input id="tc" placeholder="Tracking code, e.g. AT-7K2M9QXA" aria-label="Tracking code" autocomplete="off"><button id="tb">Track</button></div>
+<div class="trow"><input id="tc" placeholder="Tracking code, e.g. BM-7K2M9QXA" aria-label="Tracking code" autocomplete="off"><button id="tb">Track</button></div>
 <div id="tr" role="status"></div>
 <div id="recentCodes" class="hint" style="margin-top:12px;max-width:480px"></div>
 </section>
@@ -376,11 +376,11 @@ const pl = u => {
   return u + "s";
 };
 
-// Tracking code: AT- plus 10 characters from a 32-letter set, using the browser's secure random generator
+// Tracking code: BM- plus 10 characters from a 32-letter set, using the browser's secure random generator
 function newCode() {
   const set = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", a = new Uint8Array(10);
   crypto.getRandomValues(a);
-  return "AT-" + Array.from(a, x => set[x % 32]).join("");
+  return "BM-" + Array.from(a, x => set[x % 32]).join("");
 }
 
 try { cart = JSON.parse(localStorage.getItem("buliamix-cart")) || {}; } catch (e) {}
@@ -1031,7 +1031,7 @@ function renderCodes() {
 /* ---------- Track an order ---------- */
 async function track() {
   const code = $("tc").value.trim().toUpperCase(), out = $("tr");
-  if (!/^AT-[A-Z0-9]{8,10}$/.test(code)) { out.textContent = "Enter a code like AT-7K2M9QXA."; return; }
+  if (!/^BM-[A-Z0-9]{8,10}$/.test(code)) { out.textContent = "Enter a code like BM-7K2M9QXA."; return; }
   out.textContent = "Looking up your order…";
   try {
     const s = await getDoc(doc(db, "orderTracking", code));
