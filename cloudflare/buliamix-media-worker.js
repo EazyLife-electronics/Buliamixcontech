@@ -9,9 +9,10 @@
  * Only verified Firebase users with adminAccess/{uid} role=admin,status=approved
  * can obtain short-lived ImageKit upload credentials.
  */
-const PROJECT_ID = "YOUR_BULIAMIX_FIREBASE_PROJECT_ID";
+const PROJECT_ID = "smart-homes-buliamix";
 const ALLOWED_ORIGINS = new Set([
   "https://raw.githack.com",
+  "https://eazylife-electronics.github.io",
   // Add the final Buliamix production domain here when it is registered.
 ]);
 const encoder = new TextEncoder();

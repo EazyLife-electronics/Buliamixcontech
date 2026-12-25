@@ -530,7 +530,7 @@ $("skIdeas").onclick = e => {
   $("sk").value = [...$("sk").value.split(",").map(x => x.trim()).filter(Boolean), k].join(", "); e.target.remove();
 };
 // ImageKit direct uploads. The Worker signs requests only for verified, approved admins.
-const IMAGEKIT_AUTH_URL = "https://YOUR-BULIAMIX-MEDIA-WORKER.workers.dev/auth";
+const IMAGEKIT_AUTH_URL = "https://buliamix-media.damzyeazy.workers.dev/auth";
 const IMAGEKIT_FOLDER = "/buliamix-contech/products/";
 let selectedPhotoFiles = [];
 let previewUrls = [];
@@ -734,7 +734,6 @@ $("im").addEventListener("input", renderAttachedImagePreviews);
 renderAttachedImagePreviews();
 
 /* Reusable source-video library for 360° product views */
-const SPIN_VIDEO_FOLDER = "/buliamix-contech/spin-videos/";
 const SPIN_OUTPUT_FOLDER = "/buliamix-contech/spins/";
 let spinLibraryAssets = [], selectedSpinOutput = null, spinPickerModal = null;
 function renderSpinVideoSelection() {
@@ -855,7 +854,7 @@ function toast(t) {
 
 /* ---------- ImageKit media manager ---------- */
 const MEDIA_ROOT = "/buliamix-contech/";
-const MEDIA_FOLDERS = ["/buliamix-contech/products/","/buliamix-contech/general/","/buliamix-contech/spins/","/buliamix-contech/spin-videos/"];
+const MEDIA_FOLDERS = ["/buliamix-contech/products/","/buliamix-contech/general/","/buliamix-contech/spins/"];
 let mediaManagerAssets = [], mediaManagerLoading = false, mediaManagerDeleting = false;
 const mediaManagerSelected = new Set();
 function mediaUrlKey(value) {

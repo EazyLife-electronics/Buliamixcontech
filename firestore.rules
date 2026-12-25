@@ -135,7 +135,7 @@ service cloud.firestore {
 
       allow create: if request.resource.data.keys().hasOnly(['name','phone','address','items','total','status','createdAt','trackingCode','uid','email','createdByUid','salesmanId','salesmanName','clientId','clientShopName','deliveryUid','deliveryName','deliveryStatus','deliveryAssignedAt','paymentMethod','paymentAccountId','paymentAccountSnapshot'])
         && request.resource.data.keys().hasAll(['name','phone','address','items','total','status','createdAt','trackingCode'])
-        && orderId.matches('AT-[A-Z0-9]{8,10}')
+        && orderId.matches('BM-[A-Z0-9]{8,10}')
         && request.resource.data.trackingCode == orderId
         && request.resource.data.status == 'new'
         && (!('paymentMethod' in request.resource.data) || request.resource.data.paymentMethod in ['bank_transfer','arrange'])
@@ -212,7 +212,7 @@ service cloud.firestore {
 
       allow create: if request.resource.data.keys().hasOnly(['trackingCode','status','total','createdAt','items'])
         && request.resource.data.keys().hasAll(['trackingCode','status','total','createdAt','items'])
-        && trackingCode.matches('AT-[A-Z0-9]{8,10}')
+        && trackingCode.matches('BM-[A-Z0-9]{8,10}')
         && request.resource.data.trackingCode == trackingCode
         && request.resource.data.status == 'new'
         && request.resource.data.createdAt == request.time
@@ -255,7 +255,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Customers managed by salesmen. The document ID is the phone number (234 + 10 digits),
+    // Buliamix staff-managed customer records. The document ID is the phone number (234 + 10 digits),
     // so the same phone can never be registered twice.
     // Inventory quantities and the movement ledger are private business records.
     // Public product availability remains controlled only by products.inStock.
@@ -403,6 +403,12 @@ service cloud.firestore {
       allow create: if isAdmin() && settingId == "openingBalances"
         && !exists(/databases/$(database)/documents/financeSettings/$(settingId));
       allow update, delete: if false;
+    }
+
+    // Repair job records are private. Public repair enquiries currently use WhatsApp;
+    // enable customer/staff writes only when the dedicated repair workflow is implemented.
+    match /repairJobs/{jobId} {
+      allow read, write: if isAdmin();
     }
 
     match /clients/{clientId} {
