@@ -1020,6 +1020,13 @@ ${isAdmin ? '<p><a class="cta" href="admin.html">Open admin</a></p>' : ""}
   } catch (e) { $("myo").textContent = "Could not load your orders."; }
 }
 
+// Explicit bridge for the mobile bottom navigation (keeps cart/auth logic in this app).
+document.addEventListener("buliamix:open-cart", () => drawer(true));
+document.addEventListener("buliamix:open-account", () => {
+  if (user) showAccount();
+  else openAuth("in");
+});
+
 /* ---------- Recent order codes on this device ---------- */
 const getCodes = () => store.get("buliamix-orders", []);
 function addCode(code, total) { store.set("buliamix-orders", [{ code, total, at: Date.now() }, ...getCodes().filter(o => o.code !== code)].slice(0, 5)); renderCodes(); }
