@@ -1,0 +1,162 @@
+{
+ "christmas": {
+  "bg": [
+   "#14533A",
+   "#062B1D"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/christmas.svg"
+ },
+ "newyear": {
+  "bg": [
+   "#1B1F4B",
+   "#080A1F"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/newyear.svg"
+ },
+ "valentine": {
+  "bg": [
+   "#FF8FA8",
+   "#C9184A"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/valentine.svg"
+ },
+ "womens_day": {
+  "bg": [
+   "#A66CE0",
+   "#5A189A"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/womens_day.svg"
+ },
+ "mothers_day": {
+  "bg": [
+   "#FFC2D1",
+   "#FF8FAB"
+  ],
+  "logo": "#07100E",
+  "icon": "seasonal/mothers_day.svg"
+ },
+ "fathers_day": {
+  "bg": [
+   "#4A7BD0",
+   "#14305C"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/fathers_day.svg"
+ },
+ "children": {
+  "bg": [
+   "#FFE066",
+   "#FF9F1C"
+  ],
+  "logo": "#07100E",
+  "icon": "seasonal/children.svg"
+ },
+ "workers": {
+  "bg": [
+   "#FFB703",
+   "#E85D04"
+  ],
+  "logo": "#07100E",
+  "icon": "seasonal/workers.svg"
+ },
+ "democracy": {
+  "bg": [
+   "#0AA06E",
+   "#00523A"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/democracy.svg"
+ },
+ "independence": {
+  "bg": [
+   "#0AA06E",
+   "#00523A"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/independence.svg"
+ },
+ "ramadan": {
+  "bg": [
+   "#24346B",
+   "#0B1238"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/ramadan.svg"
+ },
+ "eid_fitr": {
+  "bg": [
+   "#127A63",
+   "#05382D"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/eid_fitr.svg"
+ },
+ "eid_adha": {
+  "bg": [
+   "#8A6A2F",
+   "#3D2C0E"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/eid_adha.svg"
+ },
+ "islamic_new_year": {
+  "bg": [
+   "#14505C",
+   "#06252C"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/islamic_new_year.svg"
+ },
+ "mawlid": {
+  "bg": [
+   "#1F7A4C",
+   "#0A3B24"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/mawlid.svg"
+ },
+ "easter": {
+  "bg": [
+   "#FFF1B8",
+   "#B8E8C8"
+  ],
+  "logo": "#07100E",
+  "icon": "seasonal/easter.svg"
+ },
+ "football_ng": {
+  "bg": [
+   "#19A35B",
+   "#04522A"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/football_ng.svg"
+ },
+ "halloween": {
+  "bg": [
+   "#FF8C1A",
+   "#3B1052"
+  ],
+  "logo": "#07100E",
+  "icon": "seasonal/halloween.svg"
+ },
+ "blackfriday": {
+  "bg": [
+   "#222222",
+   "#000000"
+  ],
+  "logo": "#19DCC8",
+  "icon": "seasonal/blackfriday.svg"
+ },
+ "flash_sale": {
+  "bg": [
+   "#FF4D4D",
+   "#9B0000"
+  ],
+  "logo": "#fff",
+  "icon": "seasonal/flash_sale.svg"
+ }
+}
