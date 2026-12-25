@@ -12,4 +12,4 @@ const stagingConfig = null;
 const onStaging = location.pathname.includes("/staging/");
 export const firebaseConfig = onStaging && stagingConfig ? stagingConfig : liveConfig;
 export const RECAPTCHA_SITE_KEY = "YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY";
-export const WHATSAPP = "YOUR_BUSINESS_WHATSAPP_NUMBER";
+export const WHATSAPP = "2349152755918";
