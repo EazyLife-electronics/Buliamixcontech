@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "ng.atemart.hub"
+    namespace = "com.buliamixcontech.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "ng.atemart.hub"
+        applicationId = "com.buliamixcontech.app"
         minSdk = 23
         targetSdk = 35
         versionCode = 1

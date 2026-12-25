@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ÀtẹMart – Staff</title>
+<title>Buliamix Contech – Staff</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#064B29">
-<link rel="icon" href="atemat-brand-kit/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="atemat-brand-kit/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="atemat-brand-kit/apple-touch-icon.png">
+<meta name="theme-color" content="#03241F">
+<link rel="icon" href="buliamix-brand-kit/brand/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="buliamix-brand-kit/brand/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="buliamix-brand-kit/brand/icons/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b6b21">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--g:#087A32;--o:#F15A24;--bg:#f6f7f4;--card:#fff;--ink:#16221a;--mut:#5b6a5f;--line:#dfe5dc;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--g:#9AD83C;--o:#FF7900;--bg:#0e1710;--card:#16231a;--ink:#eef4ec;--mut:#9db0a1;--line:#27382b;--on:#064B29}}
+:root{--g:#087E76;--o:#087E76;--bg:#F4FBF9;--card:#fff;--ink:#07100E;--mut:#526A65;--line:#D9EAE5;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--g:#5FEFAE;--o:#19DCC8;--bg:#07100E;--card:#0D1D19;--ink:#F2FFFB;--mut:#A2BDB5;--line:#1C3A33;--on:#03241F}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif}
 .w{max-width:760px;margin:auto;padding:16px}
 h1{color:var(--g);font-size:22px;margin:0}
 h2{font-size:18px;margin:20px 0 10px}
@@ -38,18 +38,18 @@ a.lnk{border:1px solid var(--g);border-radius:999px;padding:8px 14px;font-size:1
 @media (prefers-color-scheme:dark){.bdg.warn{color:#fbbf24;border-color:#fbbf24}.bdg.bad{color:#f87171;border-color:#f87171}}
 code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:10000;max-width:90vw;font-size:14px;text-align:center}
-:focus-visible{outline:3px solid #f9a61a;outline-offset:2px}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-top:8px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{white-space:nowrap;flex:none}
-.cnt{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#c2410c;color:#fff;font-size:12px;line-height:20px}
+.cnt{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--g);color:var(--on);font-size:12px;line-height:20px}
 a.cta{display:block;text-align:center;background:var(--g);color:var(--on);border-radius:10px;padding:14px;font-weight:700;text-decoration:none;font-size:17px}
 </style>
 </head>
 <body>
 <div class="w">
-<div class="top"><h1>ÀtẹMart Staff</h1>
+<div class="top"><h1>Buliamix Contech Staff</h1>
 <div class="acts" style="margin:0"><a class="shoplink" href="./">← Shop</a><a class="shoplink" id="adminLink" href="admin.html" hidden>Admin</a><button class="sec" id="out" hidden>Sign out</button></div></div>
 
 <div id="bootErr" class="card err" role="alert" hidden style="margin-top:12px"></div>
@@ -119,7 +119,7 @@ a.cta{display:block;text-align:center;background:var(--g);color:var(--on);border
 <div id="pStock" hidden><div class="card" style="margin-top:16px"><h2 style="margin-top:0">My Inventory</h2><p class="mut">This page is your stock-control workspace. It shows stock in your custody, requests replenishment, confirms physical receipts and tracks stock movements. Customer orders are handled under Orders, not here. When an order is approved, the sold quantity is recorded as a sale against your stock automatically.</p><div id="myStockSummary" class="two"></div><div id="myStockRows"></div></div><div class="card"><h2 style="margin-top:0">Request replenishment</h2><p class="mut">Ask the admin to issue products from the main warehouse. A request does not change either stock balance. Stock enters your inventory only after dispatch and admin verification of your actual receipt.</p><form id="stockRequestForm"><div id="stockRequestLines"></div><div class="acts"><button type="button" class="sec" id="addStockLine">+ Add another product</button></div><label>Reason / market deployment note (optional)</label><input id="stockRequestNote" maxlength="240" placeholder="Weekly replenishment, market deployment…"><button type="submit">Send stock request to admin</button></form></div><div class="card"><h2 style="margin-top:0">My stock requests and transfers</h2><div id="myStockTransfers"></div></div><div class="card"><h2 style="margin-top:0">My inventory movement history</h2><p class="mut">Includes stock received, customer sales, sale reversals and stock returned to the warehouse.</p><div id="myStockMovementHistory"></div></div></div>\n<div id="pCatalog" hidden>
 <div class="card" style="margin-top:16px">
 <h2 style="margin-top:0">Business catalogue</h2>
-<p class="mut">Share ÀtẹMart's current wholesale prices with shops, restaurants and prospective bulk buyers. PDF includes product photos or emoji; Excel contains clean text and prices only.</p>
+<p class="mut">Share the current technology product catalogue with customers. PDF includes product photos; Excel contains product details and prices.</p>
 <div class="acts"><button type="button" id="staffCataloguePdf">Export PDF catalogue</button><button type="button" class="sec" id="staffCatalogueExcel">Export Excel price list</button></div>
 <div class="mut" id="staffCatalogueStatus" role="status" aria-live="polite"></div>
 </div></div>
@@ -375,7 +375,7 @@ function renderDeliveries() {
     const code=o.trackingCode||o.id, done=o.status==="delivered"||o.status==="returned", waiting=o.status!=="dispatched"&&!done;
     const items=(o.items||[]).map(i=>Number(i.qty||0)+" × "+esc(i.name||"Product")).join("<br>");
     const tel=String(o.phone||"").replace(/\D/g,"");
-    const wa="https://wa.me/"+(tel.startsWith("0")?"234"+tel.slice(1):tel)+"?text="+encodeURIComponent("Hello "+(o.name||"")+", I am contacting you about your ÀtẹMart delivery "+code+".");
+    const wa="https://wa.me/"+(tel.startsWith("0")?"234"+tel.slice(1):tel)+"?text="+encodeURIComponent("Hello "+(o.name||"")+", I am contacting you about your Buliamix Contech delivery "+code+".");
     return '<div class="card"><div class="item"><strong>'+esc(code)+' · '+esc(o.name||"Customer")+'</strong><span class="bdg '+(done?'ok':o.deliveryStatus==="failed"?'warn':'')+'">'+(o.status==="returned"?"Returned":done?"Delivered":o.deliveryStatus==="failed"?"Delivery issue":waiting?"Awaiting dispatch":"Out for delivery")+'</span></div>'+
       '<div class="mut">'+esc(o.phone||"")+' · '+esc(o.address||"")+'</div><div style="margin:10px 0">'+items+'</div><div class="mut">Order total: ₦'+Number(o.total||0).toLocaleString("en-NG")+'</div>'+
       (o.deliveryNote?'<p class="mut">Last delivery note: '+esc(o.deliveryNote)+'</p>':'')+

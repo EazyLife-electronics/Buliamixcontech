@@ -9,7 +9,7 @@ const ctl=initTheme({
   surface,
   getSettings:readTheme,
   onActiveChange:eventId=>{
-    try { window.AtemartLauncher?.setSeasonalIcon?.(eventId || ""); } catch (_) {}
+    try { window.BuliamixLauncher?.setSeasonalIcon?.(eventId || ""); } catch (_) {}
   }
 });
 
@@ -18,11 +18,11 @@ const ctl=initTheme({
 // native responsive sizing and wrapping behaviour.
 const style=document.createElement("style");
 style.textContent=`
-#atemartThemeSwitch{order:999!important;flex:0 0 auto!important;margin-left:4px!important}
+#buliamixThemeSwitch{order:999!important;flex:0 0 auto!important;margin-left:4px!important}
 `;
 document.head.appendChild(style);
 
-const host=document.createElement("div");host.id="atemartThemeSwitch";
+const host=document.createElement("div");host.id="buliamixThemeSwitch";
 host.style.cssText="position:relative;z-index:40;flex:0 0 auto;display:flex;align-items:center;margin-left:4px;order:999";
 const target=surface==="shop"?(document.querySelector("header .bar")||document.querySelector("header")):surface==="staff"?(document.querySelector(".top .acts")||document.querySelector(".top")):(document.querySelector(".top > div")||document.querySelector(".top"));
 if(target){target.appendChild(host);mountSwitch(host);}else{document.body.prepend(host);mountSwitch(host);}

@@ -8,11 +8,11 @@ let started = false, currentUid = null, loading = false;
 function slotHtml(n, a = {}, isDefault = false) {
   return `<div class="card" style="margin:10px 0">
     <div class="item"><strong>Bank account ${n}</strong><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" data-bank-active="${n}" ${a.active ? "checked" : ""} style="width:auto;margin:0"> Show at checkout</label></div>
-    <label>Display label (optional)</label><input data-bank-label="${n}" maxlength="80" value="${esc(a.label || "")}" placeholder="e.g. ÀtẹMart main account">
+    <label>Display label (optional)</label><input data-bank-label="${n}" maxlength="80" value="${esc(a.label || "")}" placeholder="e.g. Buliamix Contech business account">
     <label>Bank name</label><input data-bank-name="${n}" maxlength="100" value="${esc(a.bankName || "")}" placeholder="e.g. Access Bank">
     <label>Account name</label><input data-bank-owner="${n}" maxlength="120" value="${esc(a.accountName || "")}" placeholder="Registered business account name">
     <label>Account number</label><input data-bank-number="${n}" maxlength="30" inputmode="numeric" value="${esc(a.accountNumber || "")}" placeholder="10-digit account number">
-    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="atemart-default-bank" data-bank-default="${n}" ${isDefault ? "checked" : ""} style="width:auto;margin:0"> Make this the default account</label>
+    <label style="display:flex;align-items:center;gap:6px"><input type="radio" name="buliamix-default-bank" data-bank-default="${n}" ${isDefault ? "checked" : ""} style="width:auto;margin:0"> Make this the default account</label>
   </div>`;
 }
 
@@ -36,7 +36,7 @@ async function render() {
     root.querySelector("#saveBankAccounts").onclick = save;
   } catch (e) {
     root.innerHTML = '<p class="err">Could not load payment accounts. Check the Firestore rules and try again.</p>';
-    console.error("ÀtẹMart bank accounts:", e);
+    console.error("Buliamix Contech bank accounts:", e);
   } finally { loading = false; }
 }
 
@@ -92,7 +92,7 @@ export function initBankAccounts() {
       try {
         const access = await getDoc(doc(db, "adminAccess", currentUid));
         if (access.exists() && access.data().role === "admin" && access.data().status === "approved") await render();
-      } catch (e) { console.warn("ÀtẹMart bank account admin access:", e); }
+      } catch (e) { console.warn("Buliamix Contech bank account admin access:", e); }
     }
   });
 }

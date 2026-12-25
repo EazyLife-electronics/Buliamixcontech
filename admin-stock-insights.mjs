@@ -32,7 +32,7 @@ function exportCsv(){
  const data=[["Product","Unit","Stock on hand","Reorder level","Sold 7 days","Sold 14 days","Sold 30 days","Average daily demand","Estimated days cover","Suggested reorder quantity","Urgency","Estimated purchase cost"]];
  rows.forEach(x=>data.push([x.name,x.unit,x.onHand,x.reorder,x.sold7,x.sold14,x.sold30,x.daily.toFixed(2),x.cover===null?"":x.cover.toFixed(1),x.suggest,x.urgency,x.suggest*x.cost]));
  const blob=new Blob(["\uFEFF"+data.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="atemart-stock-plan-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(url);
+ a.href=url;a.download="buliamix-stock-plan-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(url);
 }
 function render(){
  const el=$("dashStockInsights");if(!el)return;

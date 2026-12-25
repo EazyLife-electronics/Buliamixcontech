@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Atemart"
+rootProject.name = "Buliamix Contech"
 include(":app")

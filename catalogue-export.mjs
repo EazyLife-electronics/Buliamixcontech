@@ -1,4 +1,4 @@
-/* ÀtẹMart business catalogue exports.
+/* Buliamix Contech business catalogue exports.
  * Browser-side exports use public selling prices only. Never export inventory/cost/payment data.
  */
 const money = n => Number(n || 0).toLocaleString("en-NG", {maximumFractionDigits:2});
@@ -28,7 +28,7 @@ export async function exportCatalogueExcel(products) {
   ws["!cols"]=[{wch:34},{wch:22},{wch:16},{wch:18},{wch:23},{wch:18},{wch:24}];
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,"Price List");
-  XLSX.writeFile(wb,"atemart-business-price-list.xlsx");
+  XLSX.writeFile(wb,"buliamix-business-price-list.xlsx");
 }
 function loadImage(url) {
   return new Promise(resolve=>{
@@ -61,18 +61,18 @@ export async function exportCataloguePdf(products) {
   const W=210,left=12,right=198,content=186;
   const now=new Date().toLocaleDateString("en-NG",{year:"numeric",month:"long",day:"numeric"});
   const brandCanvas=document.createElement("canvas");brandCanvas.width=520;brandCanvas.height=100;
-  const brandCtx=brandCanvas.getContext("2d");brandCtx.fillStyle="#ffffff";brandCtx.font="bold 72px sans-serif";brandCtx.textBaseline="middle";brandCtx.fillText("ÀtẹMart",4,52);
+  const brandCtx=brandCanvas.getContext("2d");brandCtx.fillStyle="#ffffff";brandCtx.font="bold 72px sans-serif";brandCtx.textBaseline="middle";brandCtx.fillText("Buliamix Contech",4,52);
   let y=0;
   const pageHeader=()=>{
     pdf.setFillColor(6,75,41);pdf.rect(0,0,W,33,"F");
     pdf.addImage(brandCanvas.toDataURL("image/png"),"PNG",left,5,43,9);
-    pdf.setTextColor(255,255,255);pdf.setFont("helvetica","bold");pdf.setFontSize(10);pdf.text("WHOLESALE BUSINESS PRICE LIST",left,23);
+    pdf.setTextColor(255,255,255);pdf.setFont("helvetica","bold");pdf.setFontSize(10);pdf.text("TECHNOLOGY PRODUCT CATALOGUE",left,23);
     pdf.setFont("helvetica","normal");pdf.setFontSize(8);pdf.text("Prepared "+now,right,23,{align:"right"});
-    pdf.setTextColor(65,78,68);pdf.setFontSize(8);pdf.text("Wholesale supply for retailers, restaurants, institutions and bulk buyers.",left,41);
+    pdf.setTextColor(65,78,68);pdf.setFontSize(8);pdf.text("Laptops, computers, phones and technology accessories.",left,41);
     y=48;
     pdf.setFillColor(235,242,233);pdf.roundedRect(left,y,content,9,1,1,"F");
     pdf.setTextColor(6,75,41);pdf.setFont("helvetica","bold");pdf.setFontSize(7.5);
-    pdf.text("PRODUCT",left+29,y+6);pdf.text("WHOLESALE PRICING",110,y+6);pdf.text("STATUS",right-1,y+6,{align:"right"});
+    pdf.text("PRODUCT",left+29,y+6);pdf.text("PRICE",110,y+6);pdf.text("STATUS",right-1,y+6,{align:"right"});
     y+=12;
   };
   const sorted=(products||[]).slice().sort((a,b)=>String(a.category||"").localeCompare(String(b.category||""))||String(a.name||"").localeCompare(String(b.name||"")));
@@ -104,8 +104,8 @@ export async function exportCataloguePdf(products) {
     y+=h;
   }
   const pages=pdf.getNumberOfPages();
-  for(let i=1;i<=pages;i++){pdf.setPage(i);pdf.setFont("helvetica","normal");pdf.setFontSize(7);pdf.setTextColor(110,120,110);pdf.text("ÀtẹMart · Shop Smart. Live Better.",left,290);pdf.text("Page "+i+" of "+pages,right,290,{align:"right"});}
-  pdf.save("atemart-business-catalogue.pdf");
+  for(let i=1;i<=pages;i++){pdf.setPage(i);pdf.setFont("helvetica","normal");pdf.setFontSize(7);pdf.setTextColor(110,120,110);pdf.text("Buliamix Contech · We Sell. We Repair. We Swap.",left,290);pdf.text("Page "+i+" of "+pages,right,290,{align:"right"});}
+  pdf.save("buliamix-business-catalogue.pdf");
 }
 export function setupCatalogueExports({products,getProducts,idsPrefix=""}) {
   const pdf=document.getElementById(idsPrefix+"CataloguePdf");

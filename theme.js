@@ -1,4 +1,4 @@
-/* ÀtẹMart theme engine
+/* Buliamix Contech theme engine
  *
  * One module shared by the shop, the admin page and the staff page.
  * No server, no paid service: it runs in the browser.
@@ -15,7 +15,7 @@
  *  device to reduce motion or to save data. Shoppers can also switch them off.
  */
 
-const NS = "atemart", WAT = "Africa/Lagos";
+const NS = "buliamix", WAT = "Africa/Lagos";
 const KEY = { mode: NS + "-mode", fest: NS + "-fest-on", fx: NS + "-fx-on", cache: NS + "-theme-settings", css: NS + "-fest-css", banner: NS + "-fest-x" };
 const HAS_DOM = typeof document !== "undefined";
 const ls = {
@@ -60,8 +60,8 @@ export function derive(c, mode) {
     const g = fitLum(P, 0.12), g2 = fitLum(D, 0.02), o = fitLum(A, 0.17), y = lum(G) > 0.25 ? fitLum(G, 0.25) : G;
     return {
       g, g2, o, y, on: "#ffffff", card: "#ffffff",
-      bg: mix("#fbfaf6", P, 0.04), ink: mix("#16221a", D, 0.2), mut: mix("#5b6a5f", P, 0.08),
-      line: mix("#dfe5dc", P, 0.16), tint: mix("#ffffff", P, 0.11),
+      bg: mix("#F4FBF9", P, 0.04), ink: mix("#07100E", D, 0.2), mut: mix("#526A65", P, 0.08),
+      line: mix("#D9EAE5", P, 0.16), tint: mix("#ffffff", P, 0.11),
       pat: mix(g2, "#ffffff", 0.2), sub: mix("#ffffff", g, 0.12)
     };
   }
@@ -69,7 +69,7 @@ export function derive(c, mode) {
   const g2 = fitLum(D, 0.02), o = fitLum(A, 0.17), y = lum(G) < 0.45 ? fitLum(G, 0.45) : G;
   return {
     g, g2, o, y, on: bg, card, bg,
-    ink: mix("#eef4ec", P, 0.06), mut: mix("#a9b6ac", P, 0.08),
+    ink: mix("#F2FFFB", P, 0.06), mut: mix("#a9b6ac", P, 0.08),
     line: mix("#0a0a0a", D, 0.45), tint: mix(card, P, 0.22),
     pat: mix(g2, "#ffffff", 0.14), sub: mix("#ffffff", P, 0.12)
   };
@@ -127,16 +127,16 @@ export const EVENTS = [
   { id: "christmas", name: "Christmas", group: "christian", priority: 60, when: { type: "range", from: "12-01", to: "12-26" },
     colors: { primary: "#b3202a", accent: "#1f7a3a", gold: "#f2c94c", deep: "#6f0f17" }, trim: "lights", fx: "snow", emblem: "tree", confetti: ["#ffffff", "#f2c94c", "#e63946"],
     lights: ["#e63946", "#f2c94c", "#2a9d4a", "#3b82f6"],
-    greeting: "Merry Christmas from ÀTẸMART HUB! 🎄", sub: "Stock up early for the festive rush. We deliver across Ibadan." },
+    greeting: "Merry Christmas from BULIAMIX CONTECH! 🎄", sub: "Celebrate with Buliamix Contech. Shop laptops, accessories and repair services." },
   { id: "newyear", name: "New Year", group: "christian", priority: 70, when: { type: "range", from: "12-27", to: "01-03" },
     colors: { primary: "#243b8a", accent: "#a16207", gold: "#ffd166", deep: "#0b1230" }, trim: "bunting", flags: ["#ffd166", "#ffffff", "#7c9cff", "#ffd166"], fx: "fireworks", emblem: "burst", confetti: ["#ffd166", "#ffffff", "#7c9cff"],
     greeting: "Happy New Year! 🎆", sub: "Thank you for trading with us. Here's to a bigger, better year." },
   { id: "easter", name: "Easter", group: "christian", priority: 70, when: { type: "anchor", anchor: "easter", from: -2, to: 1 },
     colors: { primary: "#6b3fa0", accent: "#b45309", gold: "#f4d35e", deep: "#3b1f66" }, trim: "bunting", flags: ["#cdb4f6", "#ffffff", "#f4d35e", "#a7e3c1"], fx: "petals", emblem: "cross", confetti: ["#cdb4f6", "#f4d35e", "#ffffff"],
-    greeting: "Blessed Easter from ÀTẸMART HUB ✝️", sub: "Wishing you and your family a joyful celebration." },
+    greeting: "Blessed Easter from BULIAMIX CONTECH ✝️", sub: "Wishing you and your family a joyful celebration." },
   { id: "ramadan", name: "Ramadan", group: "muslim", priority: 60, when: { type: "hijri", month: 9, from: 1, to: 30 },
     colors: { primary: "#2a2f7a", accent: "#0f766e", gold: "#f5c242", deep: "#101544" }, trim: "lanterns", fx: "stars", emblem: "crescent",
-    greeting: "Ramadan Kareem! 🌙", sub: "Wishing you a blessed month. Stock up for iftar and suhoor." },
+    greeting: "Ramadan Kareem! 🌙", sub: "Wishing you a blessed month. Explore useful technology and repair support this season." },
   { id: "eid-fitr", name: "Eid-el-Fitr", group: "muslim", priority: 85, when: { type: "hijri", month: 10, from: 1, to: 3 },
     colors: { primary: "#0f6b4a", accent: "#b7791f", gold: "#f5c242", deep: "#06382a" }, trim: "lanterns", fx: "stars", emblem: "crescent", confetti: ["#f5c242", "#ffffff", "#2fbf8f"],
     greeting: "Eid Mubarak! Barka da Sallah 🌙", sub: "Ẹ kú ọdún. Wishing you and your family joy and peace." },
@@ -151,22 +151,22 @@ export const EVENTS = [
     greeting: "Maulud Nabiyy Mubarak 🌙", sub: "Wishing you peace and blessings." },
   { id: "independence", name: "Independence Day", group: "national", priority: 75, when: { type: "range", from: "09-28", to: "10-02" },
     colors: { primary: "#008751", accent: "#1a7f3c", gold: "#9be3b8", deep: "#03361f" }, trim: "bunting", flags: NG, fx: "confetti", emblem: "flag", confetti: ["#008751", "#ffffff", "#2fbf71"],
-    greeting: "Happy Independence Day, Nigeria! 🇳🇬", sub: "Proudly serving Ibadan." },
+    greeting: "Happy Independence Day, Nigeria! 🇳🇬", sub: "Proudly serving our customers with technology products and repair support." },
   { id: "democracy", name: "Democracy Day", group: "national", priority: 70, when: { type: "range", from: "06-11", to: "06-12" },
     colors: { primary: "#008751", accent: "#1a7f3c", gold: "#9be3b8", deep: "#03361f" }, trim: "bunting", flags: NG, fx: "confetti", emblem: "flag", confetti: ["#008751", "#ffffff", "#2fbf71"],
     greeting: "Happy Democracy Day, Nigeria! 🇳🇬", sub: "Thank you for being part of our community." },
   { id: "workers", name: "Workers' Day", group: "national", priority: 55, when: { type: "range", from: "04-30", to: "05-01" },
     colors: { primary: "#b42318", accent: "#1d4ed8", gold: "#fbbf24", deep: "#5a0f0a" }, trim: "bunting", flags: ["#b42318", "#ffffff", "#1d4ed8", "#fbbf24"], fx: "confetti", emblem: "star", confetti: ["#b42318", "#fbbf24", "#ffffff"],
-    greeting: "Happy Workers' Day! 💪", sub: "Thank you to everyone who works hard to keep Ibadan moving." },
+    greeting: "Happy Workers' Day! 💪", sub: "Thank you to everyone who works hard to keep our communities moving." },
   { id: "children", name: "Children's Day", group: "national", priority: 50, when: { type: "range", from: "05-27", to: "05-27" },
     colors: { primary: "#7c3aed", accent: "#db2777", gold: "#facc15", deep: "#3b0f6b" }, trim: "bunting", flags: MULTI, fx: "confetti", emblem: "star", confetti: MULTI,
-    greeting: "Happy Children's Day! 🎈", sub: "Treats and snacks for the little ones." },
+    greeting: "Happy Children's Day! 🎈", sub: "Celebrating young minds and bright futures." },
   { id: "valentine", name: "Valentine's Day", group: "global", priority: 50, when: { type: "range", from: "02-10", to: "02-14" },
     colors: { primary: "#be123c", accent: "#9d174d", gold: "#fda4af", deep: "#5f0a24" }, trim: "hearts", fx: "hearts", emblem: "heart", hearts: ["#e11d48", "#fb7185", "#ffffff", "#be123c"],
-    greeting: "Happy Valentine's Day ❤️", sub: "Treat someone special." },
+    greeting: "Happy Valentine's Day ❤️", sub: "Share something thoughtful with someone special." },
   { id: "womens-day", name: "International Women's Day", group: "global", priority: 45, when: { type: "range", from: "03-07", to: "03-08" },
     colors: { primary: "#7e22ce", accent: "#be185d", gold: "#e9d5ff", deep: "#3b0764" }, trim: "bunting", flags: ["#7e22ce", "#ffffff", "#be185d", "#e9d5ff"], fx: "petals", emblem: "star", confetti: ["#c084fc", "#f472b6", "#ffffff"],
-    greeting: "Happy International Women's Day 💜", sub: "Celebrating the women who keep trade and homes running." },
+    greeting: "Happy International Women's Day 💜", sub: "Celebrating women shaping our communities and industries." },
   { id: "mothers-day", name: "Mother's Day", group: "global", priority: 50, when: { type: "anchor", anchor: "mothers", from: -3, to: 0 },
     colors: { primary: "#be185d", accent: "#c2410c", gold: "#fbcfe8", deep: "#5f0f3a" }, trim: "hearts", fx: "petals", emblem: "heart", hearts: ["#ec4899", "#f9a8d4", "#ffffff", "#be185d"], confetti: ["#f9a8d4", "#ffffff", "#ec4899"],
     greeting: "Happy Mother's Day 💐", sub: "Check the date for your family and adjust it in the admin if needed." },
@@ -175,19 +175,19 @@ export const EVENTS = [
     greeting: "Happy Father's Day! 👔", sub: "Thank you to all the dads." },
   { id: "blackfriday", name: "Black Friday", group: "global", priority: 65, when: { type: "anchor", anchor: "blackfriday", from: -7, to: 3 },
     colors: { primary: "#111827", accent: "#dc2626", gold: "#fbbf24", deep: "#000000" }, trim: "bunting", flags: ["#111827", "#fbbf24", "#dc2626", "#ffffff"], fx: "stars", emblem: "tag", confetti: ["#fbbf24", "#ffffff"],
-    greeting: "Black Friday at ÀTẸMART HUB 🏷️", sub: "Ask us about our best bulk prices." },
+    greeting: "Black Friday at BULIAMIX CONTECH 🏷️", sub: "Explore technology deals and service offers from Buliamix Contech." },
   { id: "halloween", name: "Halloween", group: "global", priority: 40, defaultOn: false, when: { type: "range", from: "10-30", to: "10-31" },
     colors: { primary: "#5b21b6", accent: "#c2410c", gold: "#fb923c", deep: "#1e0b3a" }, trim: "bunting", flags: ["#fb923c", "#5b21b6", "#111827"], fx: "stars", emblem: "star",
     greeting: "Happy Halloween 🎃", sub: "" },
   { id: "football-ng", name: "Super Eagles / Nigeria football", group: "sports", priority: 80, when: null,
     colors: { primary: "#008751", accent: "#15803d", gold: "#a7f3d0", deep: "#03361f" }, trim: "bunting", flags: NG, fx: "balls", emblem: "ball", confetti: ["#008751", "#ffffff"],
-    greeting: "Up Super Eagles! 🦅⚽", sub: "Match day supplies: drinks, snacks and more." },
+    greeting: "Up Super Eagles! 🦅⚽", sub: "Get ready for the game with useful tech and accessories." },
   { id: "football-world", name: "Football fever (any tournament)", group: "sports", priority: 80, when: null,
     colors: { primary: "#15803d", accent: "#b45309", gold: "#fde047", deep: "#052e16" }, trim: "bunting", flags: ["#15803d", "#ffffff", "#fde047", "#15803d"], fx: "balls", emblem: "ball", confetti: ["#fde047", "#ffffff", "#22c55e"],
-    greeting: "Football fever! ⚽", sub: "Stock up for match day." },
+    greeting: "Football fever! ⚽", sub: "Explore tech essentials for match day." },
   { id: "matchday", name: "Match day (your colours)", group: "sports", priority: 82, when: null, custom: "matchday",
     colors: { primary: "#dc2626", accent: "#1d4ed8", gold: "#ffffff", deep: "#450a0a" }, trim: "bunting", flags: null, fx: "balls", emblem: "ball",
-    greeting: "Match day! ⚽", sub: "Drinks and snacks for the game." },
+    greeting: "Match day! ⚽", sub: "Useful tech and accessories for the game." },
   { id: "flash-sale", name: "Flash sale", group: "custom", priority: 78, when: null,
     colors: { primary: "#b91c1c", accent: "#b45309", gold: "#fde047", deep: "#450a0a" }, trim: "bunting", flags: ["#b91c1c", "#fde047", "#ffffff", "#b91c1c"], fx: "confetti", emblem: "tag", confetti: ["#fde047", "#ffffff", "#ef4444"],
     greeting: "Flash sale! 🔥", sub: "Limited time. Order now." },
@@ -494,9 +494,9 @@ function paintMode() {
 
 const UI_CSS = `
 /* Explicit mode variables override the operating-system media query on every page. */
-:root[data-mode="light"]{color-scheme:light;--g:#1b6b21;--g2:#0f4a15;--o:#c2410c;--y:#f9a61a;--bg:#fbfaf6;--card:#ffffff;--ink:#16221a;--mut:#5b6a5f;--line:#dfe5dc;--tint:#eaf3e6;--on:#ffffff}
-:root[data-mode="dark"]{color-scheme:dark;--g:#5fbf68;--g2:#0f2a14;--o:#ff9b6b;--y:#f9a61a;--bg:#0e1710;--card:#16231a;--ink:#eef4ec;--mut:#9db0a1;--line:#27382b;--tint:#1a2c1e;--on:#0e1710}
-#fest-banner{position:relative;z-index:6;background:var(--fest-bg,var(--g2,#0f4a15));color:#fff;border-bottom:3px solid var(--fest-gold,var(--y,#f9a61a));padding:7px 40px 7px 14px;text-align:center;font:600 14px/1.35 Figtree,system-ui,sans-serif}
+:root[data-mode="light"]{color-scheme:light;--g:#1b6b21;--g2:#0f4a15;--o:#c2410c;--y:#f9a61a;--bg:#F4FBF9;--card:#ffffff;--ink:#07100E;--mut:#526A65;--line:#D9EAE5;--tint:#eaf3e6;--on:#ffffff}
+:root[data-mode="dark"]{color-scheme:dark;--g:#5fbf68;--g2:#0f2a14;--o:#ff9b6b;--y:#f9a61a;--bg:#07100E;--card:#0D1D19;--ink:#F2FFFB;--mut:#A2BDB5;--line:#1C3A33;--tint:#12342C;--on:#07100E}
+#fest-banner{position:relative;z-index:6;background:var(--fest-bg,var(--g2,#03241F));color:#fff;border-bottom:3px solid var(--fest-gold,var(--y,#5FEFAE));padding:7px 40px 7px 14px;text-align:center;font:600 14px/1.35 Poppins,system-ui,sans-serif}
 #fest-banner span{opacity:.88;font-weight:500;margin-left:8px}
 #fest-banner button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;border-radius:8px}
 #fest-banner button:focus-visible{outline:2px solid var(--y,#f9a61a)}
@@ -515,18 +515,18 @@ const UI_CSS = `
 :root[data-fest] .sweep{background:linear-gradient(90deg,var(--fest-gold),var(--fest-main),var(--fest-accent))}
 @media print{#fest-banner,.fx-trim,#fx-canvas,.fx-emb{display:none!important}}
 .mx-wrap{position:relative;display:inline-block}
-.mx-btn{width:40px;height:40px;padding:0;border:1px solid var(--line,#dfe5dc);background:var(--card,#fff);color:var(--ink,#16221a);border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.mx-btn{width:40px;height:40px;padding:0;border:1px solid var(--line,#D9EAE5);background:var(--card,#fff);color:var(--ink,#07100E);border-radius:10px;display:grid;place-items:center;cursor:pointer}
 .mx-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mx-btn:focus-visible,.mx-pop button:focus-visible{outline:3px solid var(--y,#f9a61a);outline-offset:2px}
-.mx-pop{position:absolute;right:0;top:calc(100% + 8px);width:260px;max-width:calc(100vw - 24px);background:var(--card,#fff);color:var(--ink,#16221a);border:1px solid var(--line,#dfe5dc);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.22);padding:12px;z-index:30;text-align:left;font:500 14px/1.4 Figtree,system-ui,sans-serif}
+.mx-pop{position:absolute;right:0;top:calc(100% + 8px);width:260px;max-width:calc(100vw - 24px);background:var(--card,#fff);color:var(--ink,#07100E);border:1px solid var(--line,#D9EAE5);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.22);padding:12px;z-index:30;text-align:left;font:500 14px/1.4 Poppins,system-ui,sans-serif}
 .mx-pop[hidden]{display:none}
-.mx-pop h4{margin:0 0 6px;font:700 13px/1.2 Figtree,system-ui,sans-serif;color:var(--mut,#5b6a5f);text-transform:uppercase;letter-spacing:.04em}
+.mx-pop h4{margin:0 0 6px;font:700 13px/1.2 Poppins,system-ui,sans-serif;color:var(--mut,#526A65);text-transform:uppercase;letter-spacing:.04em}
 .mx-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
-.mx-seg button{min-height:40px;border:1px solid var(--line,#dfe5dc);background:var(--bg,#fbfaf6);color:var(--ink,#16221a);border-radius:8px;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer;padding:0 4px}
+.mx-seg button{min-height:40px;border:1px solid var(--line,#D9EAE5);background:var(--bg,#F4FBF9);color:var(--ink,#07100E);border-radius:8px;font:600 14px Poppins,system-ui,sans-serif;cursor:pointer;padding:0 4px}
 .mx-seg button[aria-pressed="true"]{background:var(--g,#1b6b21);border-color:var(--g,#1b6b21);color:var(--on,#fff)}
 .mx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;margin:0}
 .mx-row input{width:20px;height:20px;margin:0;accent-color:var(--g,#1b6b21)}
-.mx-note{margin:6px 0 0;font-size:13px;color:var(--mut,#5b6a5f)}
+.mx-note{margin:6px 0 0;font-size:13px;color:var(--mut,#526A65)}
 @media (prefers-reduced-motion:reduce){.fx-trim,.fx-trim i.b{animation:none}.fx-trim i.b{opacity:0}}
 `;
 function ensureUiCss() {
@@ -534,7 +534,7 @@ function ensureUiCss() {
   const s = document.createElement("style"); s.id = "fest-ui"; s.textContent = UI_CSS; document.head.appendChild(s);
 }
 
-// The ÀtẹMart brand (green, orange, logo, backgrounds, text) is never replaced by a festival.
+// The Buliamix Contech brand (teal, mint, logo, backgrounds, text) is never replaced by a festival.
 // A festival only supplies colours for its own decorations: greeting banner, header trim, hero stripe and emblem.
 function eventCss(e) {
   const L = derive(e.colors, "light"), D = derive(e.colors, "dark");

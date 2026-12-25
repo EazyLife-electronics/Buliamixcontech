@@ -1,12 +1,12 @@
 {
-  "name": "ÀtẹMart",
-  "short_name": "ÀtẹMart",
-  "description": "Wholesale groceries and household goods in Ibadan",
+  "name": "Buliamix Contech",
+  "short_name": "Buliamix",
+  "description": "Laptops, repairs, phones and technology accessories",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fbfaf6",
-  "theme_color": "#064B29",
+  "background_color": "#F4FBF9",
+  "theme_color": "#03241F",
   "icons": [
-    { "src": "atemat-brand-kit/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+    { "src": "buliamix-brand-kit/brand/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
   ]
 }

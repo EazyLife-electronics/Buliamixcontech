@@ -1,8 +1,8 @@
 # BULIAMIX CONTECH
 
-A dedicated application workspace cloned from the ÀtẹMart HUB application foundation.
+A dedicated application workspace for Buliamix Contech's technology retail and repair business.
 
-This repository is an independent copy. It must be configured with Buliamix Contech's own branding, Firebase project, ImageKit folders and Cloudflare media worker before production use.
+This repository is configured with Buliamix Contech's own brand assets. Its Firebase project, ImageKit folders and Cloudflare media worker must be configured before production use.
 
 ## Foundation included
 
@@ -19,13 +19,13 @@ This repository is an independent copy. It must be configured with Buliamix Cont
 2. Configure its own Firebase web app and authentication providers.
 3. Update `firebase-config.js` with the new project's public web configuration.
 4. Publish the adapted `firestore.rules` to the new Firestore database.
-5. Configure a separate ImageKit folder and Cloudflare media worker. Do not reuse ÀtẹMart's worker secrets or media folders.
-6. Replace the inherited ÀtẹMart brand assets, business details, app identity and deployment URLs.
+5. Configure a separate ImageKit folder and Cloudflare media worker. Do not reuse any other business's worker secrets or media folders.
+6. Verify the business details, app identity and deployment URLs before launch.
 7. Enable GitHub Pages using GitHub Actions after the deployment workflow and base paths have been reviewed.
 
 ## Important isolation rule
 
-Do not connect this application to ÀtẹMart's production Firebase project, Firestore database, ImageKit media folder, Cloudflare worker secrets, or Android package identity. The source application is a code foundation only.
+Do not connect this application to another business's Firebase project, Firestore database, ImageKit media folder, Cloudflare worker secrets, or Android package identity. This application has its own package identity.
 
 ## Development workflow
 
