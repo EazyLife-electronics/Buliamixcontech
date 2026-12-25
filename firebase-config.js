@@ -1,12 +1,17 @@
 // Buliamix Contech Firebase configuration.
-// Create a dedicated Firebase project and replace these placeholders before use.
-// Never reuse another business's Firebase project configuration in this file.
+// Dedicated Firebase project: smart-homes-buliamix.
+// Keep this project's app data, Authentication users, Firestore rules and collections
+// separate from ÀtẹMart and EazyLife. Firebase web config values identify the project;
+// enforce access through Firebase Authentication and Firestore Security Rules.
 const liveConfig = {
-  apiKey: "YOUR_BULIAMIX_FIREBASE_API_KEY",
-  authDomain: "YOUR_BULIAMIX_PROJECT.firebaseapp.com",
-  projectId: "YOUR_BULIAMIX_PROJECT_ID",
-  messagingSenderId: "YOUR_BULIAMIX_MESSAGING_SENDER_ID",
-  appId: "YOUR_BULIAMIX_WEB_APP_ID"
+  apiKey: "AIzaSyDg3BtX-5K7MH4yv10oDbsmZIZZUXxKab4",
+  authDomain: "smart-homes-buliamix.firebaseapp.com",
+  databaseURL: "https://smart-homes-buliamix-default-rtdb.firebaseio.com",
+  projectId: "smart-homes-buliamix",
+  storageBucket: "smart-homes-buliamix.firebasestorage.app",
+  messagingSenderId: "397418885314",
+  appId: "1:397418885314:web:f28c9d44023432d3b94b5b",
+  measurementId: "G-7PM9F03PKC"
 };
 const stagingConfig = null;
 const onStaging = location.pathname.includes("/staging/");
