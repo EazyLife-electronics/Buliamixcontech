@@ -215,6 +215,7 @@ footer{padding-bottom:96px}
 .df{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .retry{margin-left:6px}
 </style>
+<link rel="stylesheet" href="./app-ui.css?v=6">
 </head>
 <body>
 <header><div class="bar">
@@ -1091,6 +1092,7 @@ renderCodes();
 { const t = new URLSearchParams(location.search).get("track"); if (t) { $("tc").value = t.toUpperCase(); track(); setTimeout(() => $("track").scrollIntoView(), 400); } }
 load();
 </script>
+<script src="./app-ui.js?v=4" defer></script>
 <script type="module" src="./theme-runtime.mjs?v=20261221f"></script>
 </body>
 </html>
