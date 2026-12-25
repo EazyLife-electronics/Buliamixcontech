@@ -336,13 +336,13 @@ let P = [], cart = {}, cat = "All", term = "", user = null, paymentAccounts = []
 let isAdmin = false, isSalesman = false, staffSale = false, sellerName = "", staffClients = [], selectedClient = null;
 let unsel = new Set();                                  // cart lines ticked off: kept for later, not ordered now
 let saved = { name: "", phone: "", address: "" };       // remembered name, phone and delivery address
+const $ = id => document.getElementById(id);
 document.documentElement.dataset.whatsapp = WHATSAPP;
 const waNumber = String(WHATSAPP || "").replace(/\D/g, "");
 $("wab").href = waNumber ? "https://wa.me/" + waNumber : "#";
 $("wab").hidden = !/^\d{10,15}$/.test(waNumber);
 const nf = x => "₦" + Number(x).toLocaleString("en-NG");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $ = id => document.getElementById(id);
 const find = id => P.find(p => p.id === id);
 const unit = (p, q) => { let u = p.tiers[0].price; p.tiers.forEach(t => { if (q >= t.min) u = t.price; }); return u; };
 // Pricing. Default ("tier"): the price break reached by the whole quantity applies to every unit.
@@ -1103,7 +1103,7 @@ renderCodes();
 { const t = new URLSearchParams(location.search).get("track"); if (t) { $("tc").value = t.toUpperCase(); track(); setTimeout(() => $("track").scrollIntoView(), 400); } }
 load();
 </script>
-<script src="./app-ui.js?v=4" defer></script>
+<script src="./app-ui.js?v=5" defer></script>
 <script type="module" src="./theme-runtime.mjs?v=20261221f"></script>
 </body>
 </html>
