@@ -56,7 +56,7 @@
   $("repairForm").addEventListener("submit",e=>{
     e.preventDefault(); const f=new FormData(e.currentTarget), number=(document.documentElement.dataset.whatsapp||"").replace(/\D/g,"");
     if(!number || number.length<10){$("repairMsg").textContent="Repair enquiries are not connected yet. Please contact Buliamix Contech through the business contact details once they are published.";return;}
-    const message=["Hello Buliamix Contech, I would like to request a repair assessment.","Device: "+f.get("device"),"Brand/model: "+f.get("model"),"Issue: "+f.get("issue"),"Name: "+(f.get("name")||"Not provided"),"Phone: "+(f.get("phone")||"Not provided")].join("\\n");
+    const message=["Hello Buliamix Contech, I would like to request a repair assessment.","Device: "+f.get("device"),"Brand/model: "+f.get("model"),"Issue: "+f.get("issue"),"Name: "+(f.get("name")||"Not provided"),"Phone: "+(f.get("phone")||"Not provided")].join("\n");
     window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank","noopener"); closeRepair();
   });
 
