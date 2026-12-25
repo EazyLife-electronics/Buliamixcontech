@@ -31,7 +31,7 @@
 <div id="banner"><div><h2>Shop Buliamix</h2><p>We Sell. We Repair. We Swap.</p><button type="button" data-go="cats">Shop now</button></div>${icon("laptop")}</div>
 <div id="perks"><div><b>Sales</b>Laptops &amp; phones</div><div><b>Repairs</b>Device support</div><div><b>Swap</b>Ask us</div></div>
 <div id="repairCard"><h3>Need a laptop or phone repaired?</h3><p>Tell us what is wrong with your device and request a repair assessment.</p><button type="button" id="repairOpen">Request a repair</button></div>
-<div class="sec"><span>Recommended for you</span><button type="button" data-go="shop">View all</button></div>
+<div class="sec"><span>Browse products</span><button type="button" data-go="shop">View all</button></div><div id="recommended" class="grid"></div>
 </section>
 <section id="catview"><h3 class="title">Categories</h3><div class="cats"></div></section>`);
 
@@ -59,6 +59,11 @@
     const message=["Hello Buliamix Contech, I would like to request a repair assessment.","Device: "+f.get("device"),"Brand/model: "+f.get("model"),"Issue: "+f.get("issue"),"Name: "+(f.get("name")||"Not provided"),"Phone: "+(f.get("phone")||"Not provided")].join("\\n");
     window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank","noopener"); closeRepair();
   });
+
+  const recommended = $("recommended");
+  const syncRecommended = () => { if (!recommended) return; recommended.replaceChildren(...[...$("grid").querySelectorAll("article.p")].slice(0,4).map(card=>card.cloneNode(true))); };
+  new MutationObserver(syncRecommended).observe($("grid"),{childList:true,subtree:true});
+  syncRecommended();
 
   const show = view => {
     if (document.body.dataset.view === view) return;
