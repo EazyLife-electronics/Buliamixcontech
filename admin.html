@@ -1120,7 +1120,7 @@ async function loadMediaManager() {
       if (!key || seen.has(key)) return false;
       seen.add(key); return true;
     });
-    $("mediaManagerStatus").textContent = mediaManagerAssets.length + " file(s) loaded across " + folders.length + " folder(s). Usage checks compare product photo and 360° links.";
+    $("mediaManagerStatus").textContent = mediaManagerAssets.length + " file(s) loaded across " + folders.length + " folder(s). Usage checks include product photos, 360° views and 3D model links.";
     renderMediaManager();
   } catch (error) {
     $("mediaManagerStatus").textContent = error.message || "Could not load ImageKit media.";
