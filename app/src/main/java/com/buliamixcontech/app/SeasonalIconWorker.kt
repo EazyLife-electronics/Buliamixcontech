@@ -93,8 +93,8 @@ class SeasonalIconWorker(context: Context, params: WorkerParameters) :
 
     private fun downloadSettings(): JSONObject {
         val url = URL(
-            "https://firestore.googleapis.com/v1/projects/YOUR_BULIAMIX_PROJECT_ID/databases/(default)/documents/siteSettings/theme" +
-                "?key=YOUR_BULIAMIX_FIREBASE_API_KEY"
+            "https://firestore.googleapis.com/v1/projects/smart-homes-buliamix/databases/(default)/documents/siteSettings/theme" +
+                "?key=AIzaSyDg3BtX-5K7MH4yv10oDbsmZIZZUXxKab4"
         )
         val connection = (url.openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
