@@ -9,9 +9,10 @@
  * Only verified Firebase users with adminAccess/{uid} role=admin,status=approved
  * can obtain short-lived ImageKit upload credentials.
  */
-const PROJECT_ID = "YOUR_BULIAMIX_FIREBASE_PROJECT_ID";
+const PROJECT_ID = "smart-homes-buliamix";
 const ALLOWED_ORIGINS = new Set([
   "https://raw.githack.com",
+  "https://eazylife-electronics.github.io",
   // Add the final Buliamix production domain here when it is registered.
 ]);
 const encoder = new TextEncoder();
@@ -64,7 +65,7 @@ async function isApprovedAdmin(idToken) {
   // Firestore validates the Firebase ID token cryptographically and applies
   // the existing rule allowing a signed-in user to read only their own record.
   const uid = encodeURIComponent(claims.sub);
-  const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/adminAccess/${uid}`;
+  const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/default/documents/adminAccess/${uid}`;
   const response = await fetch(url, {
     headers: { Authorization: "Bearer " + idToken }
   });

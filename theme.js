@@ -494,8 +494,8 @@ function paintMode() {
 
 const UI_CSS = `
 /* Explicit mode variables override the operating-system media query on every page. */
-:root[data-mode="light"]{color-scheme:light;--g:#1b6b21;--g2:#0f4a15;--o:#c2410c;--y:#f9a61a;--bg:#F4FBF9;--card:#ffffff;--ink:#07100E;--mut:#526A65;--line:#D9EAE5;--tint:#eaf3e6;--on:#ffffff}
-:root[data-mode="dark"]{color-scheme:dark;--g:#5fbf68;--g2:#0f2a14;--o:#ff9b6b;--y:#f9a61a;--bg:#07100E;--card:#0D1D19;--ink:#F2FFFB;--mut:#A2BDB5;--line:#1C3A33;--tint:#12342C;--on:#07100E}
+:root[data-mode="light"]{color-scheme:light;--g:#087E76;--g2:#03241F;--o:#087E76;--y:#5FEFAE;--bg:#F4FBF9;--card:#ffffff;--ink:#07100E;--mut:#526A65;--line:#D9EAE5;--tint:#E4F8F3;--on:#ffffff}
+:root[data-mode="dark"]{color-scheme:dark;--g:#5FEFAE;--g2:#03241F;--o:#19DCC8;--y:#5FEFAE;--bg:#07100E;--card:#0D1D19;--ink:#F2FFFB;--mut:#A2BDB5;--line:#1C3A33;--tint:#12342C;--on:#03241F}
 #fest-banner{position:relative;z-index:6;background:var(--fest-bg,var(--g2,#03241F));color:#fff;border-bottom:3px solid var(--fest-gold,var(--y,#5FEFAE));padding:7px 40px 7px 14px;text-align:center;font:600 14px/1.35 Poppins,system-ui,sans-serif}
 #fest-banner span{opacity:.88;font-weight:500;margin-left:8px}
 #fest-banner button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;border-radius:8px}

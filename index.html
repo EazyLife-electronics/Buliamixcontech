@@ -215,6 +215,7 @@ footer{padding-bottom:96px}
 .df{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .retry{margin-left:6px}
 </style>
+<link rel="stylesheet" href="./app-ui.css?v=6">
 </head>
 <body>
 <header><div class="bar">
@@ -242,7 +243,7 @@ footer{padding-bottom:96px}
 
 <section class="track" id="track">
 <h2>Track an order</h2>
-<div class="trow"><input id="tc" placeholder="Tracking code, e.g. AT-7K2M9QXA" aria-label="Tracking code" autocomplete="off"><button id="tb">Track</button></div>
+<div class="trow"><input id="tc" placeholder="Tracking code, e.g. BM-7K2M9QXA" aria-label="Tracking code" autocomplete="off"><button id="tb">Track</button></div>
 <div id="tr" role="status"></div>
 <div id="recentCodes" class="hint" style="margin-top:12px;max-width:480px"></div>
 </section>
@@ -329,15 +330,20 @@ import { collection, getDocs, getDoc, setDoc, deleteDoc, doc, serverTimestamp, o
 import { fold, buildProductIndex, searchProducts, suggestProducts } from "./search.js?v=20261220s";
 import { WHATSAPP } from "./firebase-config.js";
 import { mountSpin } from "./spin.mjs?v=1";
+import { mountModel } from "./model3d.mjs?v=1";
 import { whatsappText, smsText, whatsappUrl, smsUrl } from "./notify.js?v=20261221c";
 
 let P = [], cart = {}, cat = "All", term = "", user = null, paymentAccounts = [];
 let isAdmin = false, isSalesman = false, staffSale = false, sellerName = "", staffClients = [], selectedClient = null;
 let unsel = new Set();                                  // cart lines ticked off: kept for later, not ordered now
 let saved = { name: "", phone: "", address: "" };       // remembered name, phone and delivery address
+const $ = id => document.getElementById(id);
+document.documentElement.dataset.whatsapp = WHATSAPP;
+const waNumber = String(WHATSAPP || "").replace(/\D/g, "");
+$("wab").href = waNumber ? "https://wa.me/" + waNumber : "#";
+$("wab").hidden = !/^\d{10,15}$/.test(waNumber);
 const nf = x => "₦" + Number(x).toLocaleString("en-NG");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $ = id => document.getElementById(id);
 const find = id => P.find(p => p.id === id);
 const unit = (p, q) => { let u = p.tiers[0].price; p.tiers.forEach(t => { if (q >= t.min) u = t.price; }); return u; };
 // Pricing. Default ("tier"): the price break reached by the whole quantity applies to every unit.
@@ -371,11 +377,11 @@ const pl = u => {
   return u + "s";
 };
 
-// Tracking code: AT- plus 10 characters from a 32-letter set, using the browser's secure random generator
+// Tracking code: BM- plus 10 characters from a 32-letter set, using the browser's secure random generator
 function newCode() {
   const set = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", a = new Uint8Array(10);
   crypto.getRandomValues(a);
-  return "AT-" + Array.from(a, x => set[x % 32]).join("");
+  return "BM-" + Array.from(a, x => set[x % 32]).join("");
 }
 
 try { cart = JSON.parse(localStorage.getItem("buliamix-cart")) || {}; } catch (e) {}
@@ -599,7 +605,7 @@ const pdpQty = () => Math.max(1, Math.floor(Number($("pdpQty").value)) || 1);
 
 function renderPdp() {
   const p = find(pdpId), im = imgs(p);
-  const thumbs = (im.length > 1 || p.spinUrl) ? `<div class="thumbs">${im.map((s, i) => `<button data-ti="${i}" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${esc(s)}" alt=""></button>`).join("")}${p.spinUrl ? `<button type="button" class="spin-thumb" data-spin="1" aria-label="View 360 degree product view" aria-current="false"><span class="spin-mark" aria-hidden="true">↻</span><small>360°</small></button>` : ""}</div>` : "";
+  const thumbs = (im.length > 1 || p.spinUrl || p.modelUrl) ? `<div class="thumbs">${im.map((s, i) => `<button data-ti="${i}" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${esc(s)}" alt=""></button>`).join("")}${p.spinUrl ? `<button type="button" class="spin-thumb" data-spin="1" aria-label="View 360 degree product view" aria-current="false"><span class="spin-mark" aria-hidden="true">↻</span><small>360°</small></button>` : ""}${p.modelUrl ? `<button type="button" class="spin-thumb" data-model="1" aria-label="View product in 3D" aria-current="false"><span class="spin-mark" aria-hidden="true">◈</span><small>3D</small></button>` : ""}</div>` : "";
   const rows = p.tiers.map((t, i) => {
     const nx = p.tiers[i + 1];
     const off = t.price < p.tiers[0].price ? Math.round((1 - t.price / p.tiers[0].price) * 100) + "% off" : "Standard price";
@@ -608,7 +614,7 @@ function renderPdp() {
   const rel = P.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
   const wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello BULIAMIX CONTECH, I’m interested in " + p.name + ": " + location.href);
   $("pdpC").textContent = p.category || "";
-  $("pdpB").innerHTML = `<div class="gal">${im[0] ? `<div class="main" id="pdpMain" tabindex="0" role="group" aria-label="Product photo. Press Enter to zoom."><img class="bk" src="${esc(im[0])}" alt="" aria-hidden="true"><img class="fg" src="${esc(im[0])}" alt="${esc(p.name)}" draggable="false"><span class="zoom-hint" aria-hidden="true">${HINT}</span></div>` : `<div class="main" id="pdpMain">${esc(p.emoji || "🛒")}</div>`}${p.spinUrl ? `<div class="main spin-stage" id="pdpSpin" hidden aria-label="Interactive 360 degree product view"></div>` : ""}${thumbs}</div>
+  $("pdpB").innerHTML = `<div class="gal">${im[0] ? `<div class="main" id="pdpMain" tabindex="0" role="group" aria-label="Product photo. Press Enter to zoom."><img class="bk" src="${esc(im[0])}" alt="" aria-hidden="true"><img class="fg" src="${esc(im[0])}" alt="${esc(p.name)}" draggable="false"><span class="zoom-hint" aria-hidden="true">${HINT}</span></div>` : `<div class="main" id="pdpMain">${esc(p.emoji || "🛒")}</div>`}${p.spinUrl ? `<div class="main spin-stage" id="pdpSpin" hidden aria-label="Interactive 360 degree product view"></div>` : ""}${p.modelUrl ? `<div class="main spin-stage" id="pdpModel" hidden aria-label="Interactive 3D product view"></div>` : ""}${thumbs}</div>
 <div><h2 id="pdpT">${esc(p.name)}</h2>
 ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
 <table class="pt${isPack(p) ? " packs" : ""}"><thead><tr><th>Quantity</th><th>Price per ${esc(p.unit)}</th><th>Saving</th></tr></thead><tbody>${rows}</tbody></table>
@@ -764,7 +770,7 @@ $("pdpDlg").addEventListener("close", () => {
   pdpPushes = 0;
 });
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-o],[data-ti],[data-spin],[data-pa],[data-pq],[data-qo],[data-sh],[data-vc],[data-pc],[data-cm],[data-cp],[data-cr]");
+  const b = e.target.closest("[data-o],[data-ti],[data-spin],[data-model],[data-pa],[data-pq],[data-qo],[data-sh],[data-vc],[data-pc],[data-cm],[data-cp],[data-cr]");
   if (!b) return;
   const d = b.dataset, p = pdpId && find(pdpId);
   if (d.o) { if (term.trim()) { learn(term, d.o); addRecent(term); } openPdp(d.o); }
@@ -777,17 +783,29 @@ document.addEventListener("click", e => {
   if (d.ti && p) {
     const spinStage = $("pdpSpin");
     if (spinStage) spinStage.hidden = true;
+    if ($("pdpModel")) $("pdpModel").hidden = true;
     $("pdpMain").hidden = false;
     viewer?.setImage(imgs(p)[+d.ti], p.name);
     $("pdpB").querySelectorAll(".thumbs button").forEach(t => t.setAttribute("aria-current", t === b));
   }
   if (d.spin && p && p.spinUrl) {
     const spinStage = $("pdpSpin"), main = $("pdpMain");
+    if ($("pdpModel")) $("pdpModel").hidden = true;
     if (spinStage) {
       main.hidden = true;
       spinStage.hidden = false;
       $("pdpB").querySelectorAll(".thumbs button").forEach(t => t.setAttribute("aria-current", t === b));
       if (!spinStage.dataset.loaded) { spinStage.dataset.loaded = "1"; mountSpin(spinStage, p.spinUrl); }
+    }
+  }
+  if (d.model && p && p.modelUrl) {
+    const stage = $("pdpModel");
+    if (stage) {
+      $("pdpMain").hidden = true;
+      if ($("pdpSpin")) $("pdpSpin").hidden = true;
+      stage.hidden = false;
+      $("pdpB").querySelectorAll(".thumbs button").forEach(t => t.setAttribute("aria-current", t === b));
+      if (!stage.dataset.loaded) { stage.dataset.loaded = "1"; mountModel(stage, p.modelUrl); }
     }
   }
   if (d.pa && p) {
@@ -1015,6 +1033,13 @@ ${isAdmin ? '<p><a class="cta" href="admin.html">Open admin</a></p>' : ""}
   } catch (e) { $("myo").textContent = "Could not load your orders."; }
 }
 
+// Explicit bridge for the mobile bottom navigation (keeps cart/auth logic in this app).
+document.addEventListener("buliamix:open-cart", () => drawer(true));
+document.addEventListener("buliamix:open-account", () => {
+  if (user) showAccount();
+  else openAuth("in");
+});
+
 /* ---------- Recent order codes on this device ---------- */
 const getCodes = () => store.get("buliamix-orders", []);
 function addCode(code, total) { store.set("buliamix-orders", [{ code, total, at: Date.now() }, ...getCodes().filter(o => o.code !== code)].slice(0, 5)); renderCodes(); }
@@ -1026,7 +1051,7 @@ function renderCodes() {
 /* ---------- Track an order ---------- */
 async function track() {
   const code = $("tc").value.trim().toUpperCase(), out = $("tr");
-  if (!/^AT-[A-Z0-9]{8,10}$/.test(code)) { out.textContent = "Enter a code like AT-7K2M9QXA."; return; }
+  if (!/^BM-[A-Z0-9]{8,10}$/.test(code)) { out.textContent = "Enter a code like BM-7K2M9QXA."; return; }
   out.textContent = "Looking up your order…";
   try {
     const s = await getDoc(doc(db, "orderTracking", code));
@@ -1091,6 +1116,7 @@ renderCodes();
 { const t = new URLSearchParams(location.search).get("track"); if (t) { $("tc").value = t.toUpperCase(); track(); setTimeout(() => $("track").scrollIntoView(), 400); } }
 load();
 </script>
+<script src="./app-ui.js?v=5" defer></script>
 <script type="module" src="./theme-runtime.mjs?v=20261221f"></script>
 </body>
 </html>

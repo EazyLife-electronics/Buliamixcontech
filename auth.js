@@ -18,7 +18,7 @@ if (RECAPTCHA_SITE_KEY && !RECAPTCHA_SITE_KEY.startsWith("YOUR_")) {
 }
 
 export const auth = getAuth(app);
-export const db = getFirestore(app);
+export const db = getFirestore(app, "default"); // this project's database ID is "default", not "(default)"
 export { onAuthStateChanged, signOut, sendEmailVerification };
 
 const ERR = {

@@ -100,7 +100,7 @@ button{min-height:44px}
 <div class="tabs"><button id="t0">Overview</button><button class="sec" id="t1">Products</button><button class="sec" id="t2">Orders</button><button class="sec" id="t3">Customers</button><button class="sec" id="t4">Staff</button><button class="sec" id="t5">Inventory</button><button class="sec" id="t11">Stock network</button><button class="sec" id="t6">Purchases</button><button class="sec" id="t12">Supplier transit</button><button class="sec" id="t7">Reports</button><button class="sec" id="t10">Accounts &amp; Finance</button><button class="sec" id="t13">Staff cash</button><button class="sec" id="t8">Payment accounts</button><button class="sec" id="t9">Theme manager</button><button class="sec" id="t14">Media manager</button></div>
 
 <div id="th" hidden><h2>Theme &amp; Experience Manager</h2><div id="themeManager" class="mut">Loading theme controls…</div></div>
-<div id="mm" hidden><h2>Media manager</h2><p class="mut">Browse Buliamix Contech ImageKit files, check product references and safely remove unused or retired media. Usage checks cover product photos and 360° links.</p><div class="card"><div class="two"><div><label for="mediaManagerFolder">Folder</label><select id="mediaManagerFolder"><option value="all">All Buliamix Contech folders</option><option value="/buliamix-contech/products/">Products</option><option value="/buliamix-contech/general/">General</option><option value="/buliamix-contech/spins/">Processed 360° views</option><option value="/buliamix-contech/spin-videos/">Source 360° videos</option></select></div><div><label for="mediaManagerSearch">Search files</label><input id="mediaManagerSearch" type="search" placeholder="Filename or folder"></div></div><div class="item"><span id="mediaManagerStatus" class="mut" role="status">Open this tab to load your ImageKit library.</span><button type="button" class="sec" id="mediaManagerRefresh">Refresh library</button></div></div><div class="item" style="gap:10px;flex-wrap:wrap;margin:12px 0"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mediaManagerSelectVisible"> Select visible</label><span id="mediaManagerSelectionCount" class="mut">0 selected</span><button type="button" class="del" id="mediaManagerBulkDelete" disabled>Delete selected</button></div><div id="mediaManagerGrid" class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"></div></div>
+<div id="mm" hidden><h2>Media manager</h2><p class="mut">Browse Buliamix Contech ImageKit files, check product references and safely remove unused or retired media. Usage checks cover product photos, 360° views and 3D model links.</p><div class="card"><div class="two"><div><label for="mediaManagerFolder">Folder</label><select id="mediaManagerFolder"><option value="all">All Buliamix Contech folders</option><option value="/buliamix-contech/products/">Products</option><option value="/buliamix-contech/general/">General</option><option value="/buliamix-contech/spins/">Processed 360° views</option><option value="/buliamix-contech/models/">3D models</option><option value="/buliamix-contech/spin-videos/">Source 360° videos</option></select></div><div><label for="mediaManagerSearch">Search files</label><input id="mediaManagerSearch" type="search" placeholder="Filename or folder"></div></div><div class="item"><span id="mediaManagerStatus" class="mut" role="status">Open this tab to load your ImageKit library.</span><button type="button" class="sec" id="mediaManagerRefresh">Refresh library</button></div></div><div class="item" style="gap:10px;flex-wrap:wrap;margin:12px 0"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mediaManagerSelectVisible"> Select visible</label><span id="mediaManagerSelectionCount" class="mut">0 selected</span><button type="button" class="del" id="mediaManagerBulkDelete" disabled>Delete selected</button></div><div id="mediaManagerGrid" class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"></div></div>
 <div id="dv"><h2>Business overview</h2><p class="mut">Live sales and operations snapshot. Sales totals count confirmed, out-for-delivery and delivered orders.</p><div id="dashMetrics" class="two"></div><div class="card"><h2 style="margin-top:0">Best-selling products</h2><div id="dashProducts" class="mut">Waiting for order data…</div></div><div class="card"><h2 style="margin-top:0">Sales by staff</h2><div id="dashStaff" class="mut">Waiting for order data…</div></div><div class="card"><h2 style="margin-top:0">Stock intelligence</h2><p class="mut">Reorder suggestions use the last 30 days of confirmed sales and current recorded stock. Suggestions are estimates, not purchase orders.</p><div id="dashStockInsights" class="mut">Loading stock insights…</div></div></div>
 
 <div id="pv">
@@ -138,6 +138,13 @@ button{min-height:44px}
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px"><button type="button" class="sec" id="uploadSpinVideos">Upload 360° videos</button><button type="button" class="sec" id="browseSpinMedia">Choose processed 360° view from library</button><span class="mut" id="spinVideoStatus" role="status">Source videos are processed in your browser and are not stored in ImageKit. Only the finished 360° file is uploaded.</span></div>
 <div id="spinVideoSelection" class="mut" style="margin:4px 0 10px"></div>
 <label for="spinUrl">360° file link (clear this to remove the view)</label><input id="spinUrl" type="url">
+<label for="modelFile">3D model (optional): upload a .glb file of the product (max 25 MB)</label>
+<input id="modelFile" type="file" accept=".glb,model/gltf-binary">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><button type="button" class="sec" id="browseModels">Choose 3D model from library</button><button type="button" class="sec" id="previewModel">Preview 3D model</button></div>
+<select id="modelLibrary" hidden></select>
+<div class="mut" id="modelStatus" role="status"></div>
+<div id="modelPreview" hidden style="height:340px;margin-bottom:8px"></div>
+<label for="modelUrl">3D model link (clear this to remove the view)</label><input id="modelUrl" type="url">
 <label for="em2">Emoji (shown when there is no photo)</label><input id="em2" placeholder="🌾">
 <label><input id="pk" type="checkbox" style="width:auto;margin-right:6px">Price by packs (each full pack gets its own price)</label>
 <div class="mut" id="packPreview" style="margin:-2px 0 10px"></div>
@@ -208,7 +215,12 @@ button{min-height:44px}
   var started = false;
   window.addEventListener("error", function(e){
     var box = document.getElementById("adminBootError");
-    if (box) { box.hidden = false; box.textContent = "Admin page error: " + (e.message || "A script failed to load.") + " Reload this page and share this message."; }
+    if (!box) return;
+    var target = e.target;
+    var failedUrl = target && (target.src || target.href);
+    var detail = e.message || (failedUrl ? "A page resource failed to load: " + failedUrl : "A script failed to load.");
+    box.hidden = false;
+    box.textContent = "Admin page error: " + detail + " Reload this page and share this message.";
   }, true);
   window.addEventListener("unhandledrejection", function(e){
     var box = document.getElementById("adminBootError");
@@ -223,8 +235,8 @@ button{min-height:44px}
 })();
 </script>
 <script type="module">
-import { auth, db, openAuth, onAuthStateChanged, signOut, sendEmailVerification } from "./auth.js";
-import { collection, getDocs, addDoc, setDoc, doc, deleteDoc, updateDoc, orderBy, query, limit, serverTimestamp, writeBatch, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { auth, db, openAuth, onAuthStateChanged, signOut, sendEmailVerification } from "./auth.js?v=db96e157";
+import { collection, getDocs, getDoc, addDoc, setDoc, doc, deleteDoc, updateDoc, orderBy, query, limit, serverTimestamp, writeBatch, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { buildProductIndex, searchProducts, buildOrderIndex, searchOrders, productKeywordIdeas } from "./search.js?v=20261220s";
 import { initInventory, updateOrderStatusWithInventory } from "./admin-inventory.mjs?v=20261222h";
 import { initStockNetwork } from "./admin-stock-network.mjs?v=20261222k";
@@ -239,6 +251,7 @@ import { whatsappText, smsText, whatsappUrl, smsUrl } from "./notify.js?v=202612
 import { setupCatalogueExports } from "./catalogue-export.mjs?v=20261221c";
 import { initThemeManager } from "./admin-theme-manager.mjs?v=20261221a";
 import { makeSpin } from "./spin.mjs?v=1";
+import { mountModel } from "./model3d.mjs?v=1";
 import { initFinance } from "./admin-finance.mjs?v=20261222j";
 import { initStaffCash, stopStaffCash } from "./admin-staff-cash.mjs?v=20261222c";
 
@@ -253,7 +266,16 @@ function gate(text, buttons) { $("gt").innerHTML = text; $("gb").innerHTML = but
 
 onAuthStateChanged(auth, u => {
   current = u; $("out").hidden = !u;
-  if (u) check(u); else { if (unsubOrders) { unsubOrders(); unsubOrders = null; } if (unsubStaff) { unsubStaff(); unsubStaff = null; } if (unsubClients) { unsubClients(); unsubClients = null; } stopStaffCash(); show("login"); }
+  if (u) {
+    // Hide the signed-out panel immediately while Firebase checks this account's admin record.
+    gate("Checking your Buliamix Contech admin access…", "");
+    check(u);
+  } else {
+    if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+    if (unsubStaff) { unsubStaff(); unsubStaff = null; }
+    if (unsubClients) { unsubClients(); unsubClients = null; }
+    stopStaffCash(); show("login");
+  }
 });
 document.addEventListener("auth-profile", () => { if (current) check(current); });
 
@@ -263,16 +285,33 @@ async function check(u) {
       '<button data-rv="1">Resend link</button> <button class="sec" data-rf="1">I’ve verified</button>');
     return;
   }
-  try { await watchOrders(); }
-  catch (e) {
-    if (e.code === "permission-denied") gate(
-      `<strong>${esc(u.email)}</strong> is signed in but is not an approved admin yet.<br><br>
-To approve it, create the document <code>adminAccess/${esc(u.uid)}</code> in Firestore with <code>role</code> = admin and <code>status</code> = approved (both text), then press Check again.`,
-      '<button data-rf="1">Check again</button> <button class="sec" data-so="1">Sign out</button>');
-    else gate("Could not reach the database. Check your connection and refresh.", "");
+  try {
+    // Check the actual per-user admin approval record first. Do not infer admin status
+    // from the orders listener, whose permission errors can arrive asynchronously.
+    const accessSnap = await getDoc(doc(db, "adminAccess", u.uid));
+    if (!accessSnap.exists() || accessSnap.data().role !== "admin" || accessSnap.data().status !== "approved") {
+      gate(
+        `<strong>${esc(u.email)}</strong> is signed in, but this account is not approved as an admin yet.<br><br>
+Create or correct <code>adminAccess/${esc(u.uid)}</code> in Firestore with string fields <code>role</code> = <code>admin</code> and <code>status</code> = <code>approved</code>, then press Check again.`,
+        '<button data-rf="1">Check again</button> <button class="sec" data-so="1">Sign out</button>');
+      return;
+    }
+    // Admin approval is independent of the orders query. Never hold the whole dashboard
+    // behind the first orders snapshot; slow/offline Firestore must not look like an auth hang.
+  } catch (e) {
+    gate(
+      `Could not verify admin access for <strong>${esc(u.email)}</strong>. Check Firestore rules and connection, then try again.<br><small>${esc(e.code || e.message || "Database error")}</small>`,
+      '<button data-rf="1">Try again</button> <button class="sec" data-so="1">Sign out</button>');
     return;
   }
-  show("app"); tab(tabFromHash()); renderDashboard(); initStockInsights(); initBankAccounts(); loadProducts(); watchStaff(); watchClients(); initThemeManager(current).catch(e => { const el=$("themeManager"); if(el)el.textContent="Theme manager could not load: "+e.message; });
+  if (current?.uid !== u.uid) return;
+  show("app"); tab(tabFromHash()); renderDashboard();
+  watchOrders().catch(e => {
+    const list = $("ol");
+    if (list) list.innerHTML = `<p class="mut">Admin access is confirmed, but orders could not be loaded: ${esc(e.code || e.message || "Firestore error")}. Check your connection and Firestore rules.</p>`;
+    toast("Admin access confirmed; orders are temporarily unavailable.");
+  });
+  initStockInsights(); initBankAccounts(); loadProducts(); watchStaff(); watchClients(); initThemeManager(current).catch(e => { const el=$("themeManager"); if(el)el.textContent="Theme manager could not load: "+e.message; });
   setupCatalogueExports({getProducts:()=>products,idsPrefix:"admin"});
 }
 
@@ -530,7 +569,7 @@ $("skIdeas").onclick = e => {
   $("sk").value = [...$("sk").value.split(",").map(x => x.trim()).filter(Boolean), k].join(", "); e.target.remove();
 };
 // ImageKit direct uploads. The Worker signs requests only for verified, approved admins.
-const IMAGEKIT_AUTH_URL = "https://YOUR-BULIAMIX-MEDIA-WORKER.workers.dev/auth";
+const IMAGEKIT_AUTH_URL = "https://buliamix-media.damzyeazy.workers.dev/auth";
 const IMAGEKIT_FOLDER = "/buliamix-contech/products/";
 let selectedPhotoFiles = [];
 let previewUrls = [];
@@ -563,33 +602,19 @@ $("photoFiles").onchange = () => {
 };
 // Uploads the chosen photos and appends their links to the photo box. Throws a readable error if anything fails.
 async function doUpload() {
-  if (!current || !current.emailVerified) throw new Error("Sign in with a verified admin account first.");
+  const user = auth.currentUser;
+  if (!user || !user.emailVerified) throw new Error("Sign in with a verified admin account first.");
   if (!selectedPhotoFiles.length) return 0;
   const existing = $("im").value.split("\n").map(s => s.trim()).filter(Boolean);
   if (existing.length + selectedPhotoFiles.length > 6) throw new Error("A product can have up to 6 photos.");
-  $("uploadStatus").textContent = "Checking admin access…";
-  const idToken = await current.getIdToken();
   const uploaded = [];
   for (let i = 0; i < selectedPhotoFiles.length; i++) {
     const file = selectedPhotoFiles[i];
-    $("uploadStatus").textContent = `Authorising photo ${i + 1} of ${selectedPhotoFiles.length}…`;
-    // ImageKit upload tokens are one-time-use, so request a fresh signature for every file.
-    const authResponse = await fetch(IMAGEKIT_AUTH_URL, { method: "POST", headers: { Authorization: "Bearer " + idToken } });
-    const authData = await authResponse.json();
-    if (!authResponse.ok) throw new Error(authData.error || "Could not authorise uploads.");
-    $("uploadStatus").textContent = `Uploading ${i + 1} of ${selectedPhotoFiles.length}…`;
-    const body = new FormData();
-    body.append("file", file);
-    body.append("fileName", file.name.replace(/[^a-zA-Z0-9._-]/g, "_"));
-    body.append("publicKey", authData.publicKey);
-    body.append("token", authData.token);
-    body.append("expire", String(authData.expire));
-    body.append("signature", authData.signature);
-    body.append("folder", IMAGEKIT_FOLDER);
-    body.append("useUniqueFileName", "true");
-    const response = await fetch("https://upload.imagekit.io/api/v1/files/upload", { method: "POST", body });
-    const result = await response.json();
-    if (!response.ok || !result.url) throw new Error(result.message || "ImageKit upload failed.");
+    $("uploadStatus").textContent = `Uploading photo ${i + 1} of ${selectedPhotoFiles.length}…`;
+    // Use the same tested upload path as 3D models and processed 360° files.
+    // This keeps token retrieval, multipart fields and upload error handling consistent.
+    const result = await imageKitUpload(file, IMAGEKIT_FOLDER, file.name || "product-photo");
+    if (!result?.url) throw new Error("ImageKit did not return a photo URL for " + file.name + ".");
     uploaded.push(result.url);
   }
   $("im").value = [...existing, ...uploaded].join("\n");
@@ -734,7 +759,6 @@ $("im").addEventListener("input", renderAttachedImagePreviews);
 renderAttachedImagePreviews();
 
 /* Reusable source-video library for 360° product views */
-const SPIN_VIDEO_FOLDER = "/buliamix-contech/spin-videos/";
 const SPIN_OUTPUT_FOLDER = "/buliamix-contech/spins/";
 let spinLibraryAssets = [], selectedSpinOutput = null, spinPickerModal = null;
 function renderSpinVideoSelection() {
@@ -777,6 +801,72 @@ async function loadSpinPreview(asset, image, fallback) {
   } catch {
     spinPreviewCache.set(asset.url, null);
     fallback.textContent = "Preview unavailable";
+  }
+}
+const MODEL_VIEWER_THUMBNAIL_LIB = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js";
+let modelViewerThumbnailReady = null;
+const modelThumbnailCache = new Map();
+function is3DModelAsset(asset) {
+  const name = [asset.name, asset.filePath, asset.url].filter(Boolean).join(" ").toLowerCase().split(/[?#]/)[0];
+  const mime = String(asset.mime || asset.mimeType || "").toLowerCase();
+  return name.endsWith(".glb") || name.endsWith(".gltf") || mime.includes("model/gltf-binary") || mime.includes("model/gltf+json");
+}
+async function load3DModelThumbnail(asset, host, fallback) {
+  if (!asset?.url || host.dataset.loaded === "1") return;
+  const cached = modelThumbnailCache.get(asset.url);
+  if (cached) {
+    const image = document.createElement("img");
+    image.src = cached; image.alt = "3D thumbnail of " + (asset.name || "product model");
+    image.style.cssText = "width:100%;height:100%;object-fit:contain;display:block";
+    host.replaceChildren(image); fallback.hidden = true; host.dataset.loaded = "1";
+    return;
+  }
+  host.dataset.loaded = "1";
+  try {
+    modelViewerThumbnailReady ||= import(MODEL_VIEWER_THUMBNAIL_LIB).then(() => customElements.whenDefined("model-viewer"));
+    await modelViewerThumbnailReady;
+    const viewer = document.createElement("model-viewer");
+    viewer.setAttribute("src", asset.url);
+    viewer.setAttribute("alt", "3D thumbnail of " + (asset.name || "product model"));
+    viewer.setAttribute("camera-orbit", "25deg 70deg 105%");
+    viewer.setAttribute("field-of-view", "30deg");
+    viewer.setAttribute("environment-image", "neutral");
+    viewer.setAttribute("shadow-intensity", "0.55");
+    viewer.setAttribute("interaction-prompt", "none");
+    viewer.setAttribute("disable-zoom", "");
+    viewer.setAttribute("disable-pan", "");
+    viewer.setAttribute("loading", "eager");
+    viewer.style.cssText = "width:100%;height:100%;background:transparent;pointer-events:none";
+    viewer.addEventListener("load", async () => {
+      try {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const blob = await viewer.toBlob({ mimeType: "image/webp", qualityArgument: 0.82, idealAspect: true });
+        if (!blob) throw new Error("thumbnail");
+        const src = URL.createObjectURL(blob);
+        modelThumbnailCache.set(asset.url, src);
+        const image = document.createElement("img");
+        image.src = src; image.alt = "3D thumbnail of " + (asset.name || "product model");
+        image.style.cssText = "width:100%;height:100%;object-fit:contain;display:block";
+        host.replaceChildren(image);
+        fallback.hidden = true;
+      } catch (_) {
+        host.replaceChildren();
+        host.dataset.loaded = "0";
+        fallback.textContent = "3D thumbnail unavailable";
+        fallback.hidden = false;
+      }
+    }, { once: true });
+    viewer.addEventListener("error", () => {
+      host.replaceChildren();
+      host.dataset.loaded = "0";
+      fallback.textContent = "3D thumbnail unavailable";
+      fallback.hidden = false;
+    }, { once: true });
+    host.replaceChildren(viewer);
+  } catch (_) {
+    host.dataset.loaded = "0";
+    fallback.textContent = "3D thumbnail unavailable";
+    fallback.hidden = false;
   }
 }
 function renderSpinPickerGrid() {
@@ -855,7 +945,7 @@ function toast(t) {
 
 /* ---------- ImageKit media manager ---------- */
 const MEDIA_ROOT = "/buliamix-contech/";
-const MEDIA_FOLDERS = ["/buliamix-contech/products/","/buliamix-contech/general/","/buliamix-contech/spins/","/buliamix-contech/spin-videos/"];
+const MEDIA_FOLDERS = ["/buliamix-contech/products/","/buliamix-contech/general/","/buliamix-contech/spins/","/buliamix-contech/models/"];
 let mediaManagerAssets = [], mediaManagerLoading = false, mediaManagerDeleting = false;
 const mediaManagerSelected = new Set();
 function mediaUrlKey(value) {
@@ -866,7 +956,7 @@ function mediaUsage(asset) {
   const key = mediaUrlKey(asset.url);
   if (!key) return [];
   return products.filter(p => {
-    const refs = [...(Array.isArray(p.images) ? p.images : []), p.imageUrl || "", p.spinUrl || ""];
+    const refs = [...(Array.isArray(p.images) ? p.images : []), p.imageUrl || "", p.spinUrl || "", p.modelUrl || ""];
     return refs.some(ref => ref && mediaUrlKey(ref) === key);
   }).map(p => ({ id: p.id, name: p.name || "Unnamed product" }));
 }
@@ -925,11 +1015,12 @@ function renderMediaManager() {
     empty.textContent = "No files found. Try another folder or search.";
     grid.appendChild(empty); return;
   }
-  const spinObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  const mediaPreviewObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const target = entry.target; spinObserver.unobserve(target);
-      loadSpinPreview(target._spinAsset, target._spinImage, target._spinFallback);
+      const target = entry.target; mediaPreviewObserver.unobserve(target);
+      if (target._mediaKind === "spin") loadSpinPreview(target._spinAsset, target._spinImage, target._spinFallback);
+      else if (target._mediaKind === "model") load3DModelThumbnail(target._modelAsset, target._modelHost, target._modelFallback);
     });
   }, { root: grid, rootMargin: "180px" }) : null;
   list.forEach(asset => {
@@ -937,6 +1028,7 @@ function renderMediaManager() {
     card.className = "card";
     card.style.cssText = "min-width:0;margin:0;padding:9px;display:flex;flex-direction:column;gap:6px";
     const isSpin = isSpinOutput(asset);
+    const isModel = is3DModelAsset(asset);
     const isImage = asset.fileType === "image" || String(asset.mime || asset.mimeType || "").startsWith("image/");
     const preview = document.createElement("div");
     preview.style.cssText = "aspect-ratio:1;background:var(--bg);border-radius:8px;overflow:hidden;display:grid;place-items:center;position:relative";
@@ -946,11 +1038,23 @@ function renderMediaManager() {
       const fallback = document.createElement("span"); fallback.textContent = "Loading 360° preview…";
       fallback.style.cssText = "font-size:12px;color:var(--mut);padding:8px;text-align:center";
       preview.append(img, fallback);
-      card._spinAsset = asset; card._spinImage = img; card._spinFallback = fallback;
-      if (spinObserver) spinObserver.observe(card); else loadSpinPreview(asset, img, fallback);
+      card._mediaKind = "spin"; card._spinAsset = asset; card._spinImage = img; card._spinFallback = fallback;
+      if (mediaPreviewObserver) mediaPreviewObserver.observe(card); else loadSpinPreview(asset, img, fallback);
       const watermark = document.createElement("span"); watermark.textContent = "↻ 360°";
       watermark.style.cssText = "position:absolute;right:7px;bottom:7px;background:rgba(6,75,41,.88);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;letter-spacing:.2px;pointer-events:none";
       preview.appendChild(watermark);
+    } else if (isModel) {
+      const host = document.createElement("div");
+      host.style.cssText = "width:100%;height:100%;min-height:0;overflow:hidden;pointer-events:none";
+      const fallback = document.createElement("span");
+      fallback.textContent = "Loading 3D thumbnail…";
+      fallback.style.cssText = "font-size:12px;color:var(--mut);padding:8px;text-align:center";
+      preview.append(host, fallback);
+      card._mediaKind = "model"; card._modelAsset = asset; card._modelHost = host; card._modelFallback = fallback;
+      const watermark = document.createElement("span"); watermark.textContent = "3D";
+      watermark.style.cssText = "position:absolute;right:7px;bottom:7px;background:rgba(3,36,31,.9);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;pointer-events:none";
+      preview.appendChild(watermark);
+      if (mediaPreviewObserver) mediaPreviewObserver.observe(card); else load3DModelThumbnail(asset, host, fallback);
     } else if (isImage && (asset.thumbnail || asset.thumbnailUrl || asset.url)) {
       const img = document.createElement("img"); img.src = asset.thumbnail || asset.thumbnailUrl || asset.url;
       img.alt = asset.name || "ImageKit media"; img.loading = "lazy";
@@ -1002,7 +1106,7 @@ async function loadMediaManager() {
       if (!key || seen.has(key)) return false;
       seen.add(key); return true;
     });
-    $("mediaManagerStatus").textContent = mediaManagerAssets.length + " file(s) loaded across " + folders.length + " folder(s). Usage checks compare product photo and 360° links.";
+    $("mediaManagerStatus").textContent = mediaManagerAssets.length + " file(s) loaded across " + folders.length + " folder(s). Usage checks include product photos, 360° views and 3D model links.";
     renderMediaManager();
   } catch (error) {
     $("mediaManagerStatus").textContent = error.message || "Could not load ImageKit media.";
@@ -1022,6 +1126,7 @@ async function deleteMediaAsset(asset) {
       patch.imageUrl = nextImages[0] || "";
     }
     if (product.spinUrl && mediaUrlKey(product.spinUrl) === mediaUrlKey(asset.url)) patch.spinUrl = "";
+    if (product.modelUrl && mediaUrlKey(product.modelUrl) === mediaUrlKey(asset.url)) patch.modelUrl = "";
     if (Object.keys(patch).length) {
       await updateDoc(doc(db, "products", product.id), patch);
       Object.assign(product, patch);
@@ -1038,8 +1143,8 @@ async function bulkDeleteManagedMedia(singleAsset = null) {
   const usedLines = used.slice(0, 12).map(x => "• " + (x.asset.name || x.asset.filePath) + " — " + x.usage.map(p => p.name).join(", "));
   if (used.length > 12) usedLines.push("…and " + (used.length - 12) + " more file(s) currently in use.");
   const summary = used.length
-    ? "\n\nCurrently used files (" + used.length + "):\n" + usedLines.join("\n") + "\n\nTheir matching product photo/360° links will be removed before deleting those files."
-    : "\n\nNo matching product photo or 360° references were found.";
+    ? "\n\nCurrently used files (" + used.length + "):\n" + usedLines.join("\n") + "\n\nTheir matching product photo/360°/3D model links will be removed before deleting those files."
+    : "\n\nNo matching product photo, 360° or 3D model references were found.";
   const ok = await confirmDialog({
     title: "Delete " + selected.length + " media file(s)?",
     text: "This permanently deletes the selected files from ImageKit. This cannot be undone." + summary + "\n\nFiles will be processed one at a time. If one fails, the remaining files will still be attempted.",
@@ -1126,10 +1231,20 @@ $("addTier").onclick = () => { $("tierRows").insertAdjacentHTML("beforeend", tie
 /* ---- add / edit form (collapsed until needed) ---- */
 function openForm() { $("ft").hidden = false; $("f").hidden = false; $("addNew").hidden = true; $("f").scrollIntoView({ behavior: "smooth", block: "start" }); }
 function closeForm() { $("ft").hidden = true; $("f").hidden = true; $("addNew").hidden = false; }
+function clearModelUi() {
+  $("modelFile").value = "";
+  $("modelStatus").textContent = "";
+  $("modelLibrary").hidden = true;
+  $("modelLibrary").replaceChildren();
+  $("modelPreview").hidden = true;
+  $("modelPreview").replaceChildren();
+  $("modelUrl").value = "";
+}
 function reset() {
   editId = null; $("f").reset(); renderTiers([]);
   selectedPhotoFiles = []; showPhotoPreviews(); renderAttachedImagePreviews();
   selectedSpinOutput = null; $("spinVideos").value = ""; renderSpinVideoSelection(); $("spinVideoStatus").textContent = "Select source video(s), then upload them here.";
+  clearModelUi();
   $("uploadStatus").textContent = ""; $("skIdeas").innerHTML = ""; $("st").checked = true;
   $("ft").textContent = "Add a product"; $("ferr").textContent = ""; packPreview();
 }
@@ -1149,6 +1264,49 @@ async function imageKitUpload(file, folder, fallbackName) {
   if (!up.ok || !out.url) throw new Error(out.message || "Media upload failed.");
   return out;
 }
+const MODEL_FOLDER = "/buliamix-contech/models/";
+$("modelFile").onchange = async () => {
+  const file = $("modelFile").files && $("modelFile").files[0];
+  if (!file) return;
+  try {
+    if (!file.name.toLowerCase().endsWith(".glb")) throw new Error("Choose a .glb file.");
+    if (file.size > 25 * 1024 * 1024) throw new Error("This model is over 25 MB. Reduce the model size and try again.");
+    $("modelStatus").textContent = "Uploading 3D model…";
+    const uploaded = await imageKitUpload(file, MODEL_FOLDER, "product-model.glb");
+    $("modelUrl").value = uploaded.url;
+    $("modelStatus").textContent = "3D model uploaded. Preview it, then save the product.";
+  } catch (error) {
+    $("modelStatus").textContent = error?.message || "3D model upload failed.";
+  }
+};
+$("browseModels").onclick = async () => {
+  try {
+    $("modelStatus").textContent = "Loading 3D model library…";
+    const files = (await listMediaFolder(MODEL_FOLDER)).filter(x => {
+      const name = String(x.name || x.filePath || "").toLowerCase().split(/[?#]/)[0];
+      return name.endsWith(".glb");
+    });
+    const list = $("modelLibrary");
+    list.replaceChildren(new Option(files.length ? "Select a 3D model" : "No 3D models uploaded yet", ""),
+      ...files.map(x => new Option(x.name || (x.filePath || "3D model").split("/").pop(), x.url)));
+    list.hidden = false;
+    $("modelStatus").textContent = files.length ? "Choose a model to attach it to this product." : "Upload a .glb model to start your library.";
+  } catch (error) {
+    $("modelStatus").textContent = error?.message || "Could not load 3D model library.";
+  }
+};
+$("modelLibrary").onchange = () => {
+  if ($("modelLibrary").value) {
+    $("modelUrl").value = $("modelLibrary").value;
+    $("modelStatus").textContent = "Existing 3D model selected. It will be reused without re-uploading.";
+  }
+};
+$("previewModel").onclick = () => {
+  const url = $("modelUrl").value.trim();
+  if (!url) { $("modelStatus").textContent = "Upload or choose a 3D model first."; return; }
+  $("modelPreview").hidden = false;
+  mountModel($("modelPreview"), url);
+};
 let uploadingSpin = false;
 async function uploadSpinToLibrary() {
   if (uploadingSpin) return;
@@ -1190,7 +1348,9 @@ if (productForm) productForm.onsubmit = async e => {
     const images = $("im").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 6);
     if (images.some(s => !/^https:\/\//.test(s))) { $("ferr").textContent = "Each photo link must start with https://"; return; }
     const searchTerms = $("sk").value.split(",").map(x => x.trim()).filter(Boolean).slice(0, 30);
-    const data = { name: $("nm").value.trim(), category: $("ct").value.trim(), unit: $("un").value.trim(), tiers: tr.tiers, emoji: $("em2").value.trim(), images, imageUrl: images[0] || "", description: $("de").value.trim(), spinUrl: $("spinUrl").value.trim(), searchTerms, inStock: $("st").checked, pricingMode: $("pk").checked ? "pack" : "tier" };
+    const modelUrl = $("modelUrl").value.trim();
+    if (modelUrl && !/^https:\/\//i.test(modelUrl)) { $("ferr").textContent = "The 3D model link must start with https://"; return; }
+    const data = { name: $("nm").value.trim(), category: $("ct").value.trim(), unit: $("un").value.trim(), tiers: tr.tiers, emoji: $("em2").value.trim(), images, imageUrl: images[0] || "", description: $("de").value.trim(), spinUrl: $("spinUrl").value.trim(), modelUrl, searchTerms, inStock: $("st").checked, pricingMode: $("pk").checked ? "pack" : "tier" };
     const wasEdit = !!editId;
     try {
       if (editId) await setDoc(doc(db, "products", editId), data, { merge: true });
@@ -1219,7 +1379,7 @@ $("pl").onclick = async e => {
     renderTiers(p.tiers);
     $("em2").value = p.emoji || ""; $("st").checked = p.inStock !== false; $("pk").checked = p.pricingMode === "pack"; packPreview();
     $("im").value = (p.images && p.images.length ? p.images : (p.imageUrl ? [p.imageUrl] : [])).join("\n");
-    $("spinUrl").value = p.spinUrl || ""; $("de").value = p.description || ""; $("sk").value = Array.isArray(p.searchTerms) ? p.searchTerms.join(", ") : (p.searchTerms || ""); renderAttachedImagePreviews();
+    $("spinUrl").value = p.spinUrl || ""; $("modelUrl").value = p.modelUrl || ""; $("de").value = p.description || ""; $("sk").value = Array.isArray(p.searchTerms) ? p.searchTerms.join(", ") : (p.searchTerms || ""); renderAttachedImagePreviews();
     $("ft").textContent = "Edit product"; openForm();
   }
   if (d.d) {
