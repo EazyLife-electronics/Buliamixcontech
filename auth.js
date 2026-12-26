@@ -7,7 +7,7 @@ import {
   getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword,
   GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, sendEmailVerification, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig, RECAPTCHA_SITE_KEY } from "./firebase-config.js";
 
 export const app = initializeApp(firebaseConfig);
@@ -18,9 +18,7 @@ if (RECAPTCHA_SITE_KEY && !RECAPTCHA_SITE_KEY.startsWith("YOUR_")) {
 }
 
 export const auth = getAuth(app);
-// Some mobile networks and embedded browsers interrupt Firestore WebChannel streaming.
-// Auto-detect the transport and fall back to long polling when needed.
-export const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+export const db = getFirestore(app);
 export { onAuthStateChanged, signOut, sendEmailVerification };
 
 const ERR = {
