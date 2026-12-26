@@ -13,6 +13,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 #home,#catview,body main,body .track{max-width:720px;margin:auto;padding:8px 14px}
 body:not([data-view="home"]) #home,body:not([data-view="cats"]) #catview,body:not([data-view="track"]) .track,body[data-view="cats"] main,body[data-view="track"] main,body[data-view="home"] .chips{display:none}
+/* Home shows the recommended product cards; the full shop grid appears only in Shop view. */
+body[data-view="home"] main{display:none}
 .cats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
 .cats button{flex:0 0 68px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--brand);padding:10px 4px;display:grid;justify-items:center;gap:6px}
 .cats span{font-size:11px;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
