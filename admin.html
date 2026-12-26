@@ -283,7 +283,8 @@ Create or correct <code>adminAccess/${esc(u.uid)}</code> in Firestore with strin
         '<button data-rf="1">Check again</button> <button class="sec" data-so="1">Sign out</button>');
       return;
     }
-    await watchOrders();
+    // Admin approval is independent of the orders query. Never hold the whole dashboard
+    // behind the first orders snapshot; slow/offline Firestore must not look like an auth hang.
   } catch (e) {
     gate(
       `Could not verify admin access for <strong>${esc(u.email)}</strong>. Check Firestore rules and connection, then try again.<br><small>${esc(e.code || e.message || "Database error")}</small>`,
@@ -291,7 +292,13 @@ Create or correct <code>adminAccess/${esc(u.uid)}</code> in Firestore with strin
     return;
   }
   if (current?.uid !== u.uid) return;
-  show("app"); tab(tabFromHash()); renderDashboard(); initStockInsights(); initBankAccounts(); loadProducts(); watchStaff(); watchClients(); initThemeManager(current).catch(e => { const el=$("themeManager"); if(el)el.textContent="Theme manager could not load: "+e.message; });
+  show("app"); tab(tabFromHash()); renderDashboard();
+  watchOrders().catch(e => {
+    const list = $("ol");
+    if (list) list.innerHTML = `<p class="mut">Admin access is confirmed, but orders could not be loaded: ${esc(e.code || e.message || "Firestore error")}. Check your connection and Firestore rules.</p>`;
+    toast("Admin access confirmed; orders are temporarily unavailable.");
+  });
+  initStockInsights(); initBankAccounts(); loadProducts(); watchStaff(); watchClients(); initThemeManager(current).catch(e => { const el=$("themeManager"); if(el)el.textContent="Theme manager could not load: "+e.message; });
   setupCatalogueExports({getProducts:()=>products,idsPrefix:"admin"});
 }
 
