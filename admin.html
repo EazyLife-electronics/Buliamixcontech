@@ -208,7 +208,12 @@ button{min-height:44px}
   var started = false;
   window.addEventListener("error", function(e){
     var box = document.getElementById("adminBootError");
-    if (box) { box.hidden = false; box.textContent = "Admin page error: " + (e.message || "A script failed to load.") + " Reload this page and share this message."; }
+    if (!box) return;
+    var target = e.target;
+    var failedUrl = target && (target.src || target.href);
+    var detail = e.message || (failedUrl ? "A page resource failed to load: " + failedUrl : "A script failed to load.");
+    box.hidden = false;
+    box.textContent = "Admin page error: " + detail + " Reload this page and share this message.";
   }, true);
   window.addEventListener("unhandledrejection", function(e){
     var box = document.getElementById("adminBootError");
