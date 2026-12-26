@@ -65,7 +65,7 @@ async function isApprovedAdmin(idToken) {
   // Firestore validates the Firebase ID token cryptographically and applies
   // the existing rule allowing a signed-in user to read only their own record.
   const uid = encodeURIComponent(claims.sub);
-  const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/adminAccess/${uid}`;
+  const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/default/documents/adminAccess/${uid}`;
   const response = await fetch(url, {
     headers: { Authorization: "Bearer " + idToken }
   });
