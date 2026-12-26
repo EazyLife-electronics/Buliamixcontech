@@ -224,7 +224,7 @@ button{min-height:44px}
 </script>
 <script type="module">
 import { auth, db, openAuth, onAuthStateChanged, signOut, sendEmailVerification } from "./auth.js";
-import { collection, getDocs, addDoc, setDoc, doc, deleteDoc, updateDoc, orderBy, query, limit, serverTimestamp, writeBatch, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { collection, getDocs, getDoc, addDoc, setDoc, doc, deleteDoc, updateDoc, orderBy, query, limit, serverTimestamp, writeBatch, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { buildProductIndex, searchProducts, buildOrderIndex, searchOrders, productKeywordIdeas } from "./search.js?v=20261220s";
 import { initInventory, updateOrderStatusWithInventory } from "./admin-inventory.mjs?v=20261222h";
 import { initStockNetwork } from "./admin-stock-network.mjs?v=20261222k";
@@ -253,7 +253,16 @@ function gate(text, buttons) { $("gt").innerHTML = text; $("gb").innerHTML = but
 
 onAuthStateChanged(auth, u => {
   current = u; $("out").hidden = !u;
-  if (u) check(u); else { if (unsubOrders) { unsubOrders(); unsubOrders = null; } if (unsubStaff) { unsubStaff(); unsubStaff = null; } if (unsubClients) { unsubClients(); unsubClients = null; } stopStaffCash(); show("login"); }
+  if (u) {
+    // Hide the signed-out panel immediately while Firebase checks this account's admin record.
+    gate("Checking your Buliamix Contech admin access…", "");
+    check(u);
+  } else {
+    if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+    if (unsubStaff) { unsubStaff(); unsubStaff = null; }
+    if (unsubClients) { unsubClients(); unsubClients = null; }
+    stopStaffCash(); show("login");
+  }
 });
 document.addEventListener("auth-profile", () => { if (current) check(current); });
 
@@ -263,15 +272,25 @@ async function check(u) {
       '<button data-rv="1">Resend link</button> <button class="sec" data-rf="1">I’ve verified</button>');
     return;
   }
-  try { await watchOrders(); }
-  catch (e) {
-    if (e.code === "permission-denied") gate(
-      `<strong>${esc(u.email)}</strong> is signed in but is not an approved admin yet.<br><br>
-To approve it, create the document <code>adminAccess/${esc(u.uid)}</code> in Firestore with <code>role</code> = admin and <code>status</code> = approved (both text), then press Check again.`,
-      '<button data-rf="1">Check again</button> <button class="sec" data-so="1">Sign out</button>');
-    else gate("Could not reach the database. Check your connection and refresh.", "");
+  try {
+    // Check the actual per-user admin approval record first. Do not infer admin status
+    // from the orders listener, whose permission errors can arrive asynchronously.
+    const accessSnap = await getDoc(doc(db, "adminAccess", u.uid));
+    if (!accessSnap.exists() || accessSnap.data().role !== "admin" || accessSnap.data().status !== "approved") {
+      gate(
+        `<strong>${esc(u.email)}</strong> is signed in, but this account is not approved as an admin yet.<br><br>
+Create or correct <code>adminAccess/${esc(u.uid)}</code> in Firestore with string fields <code>role</code> = <code>admin</code> and <code>status</code> = <code>approved</code>, then press Check again.`,
+        '<button data-rf="1">Check again</button> <button class="sec" data-so="1">Sign out</button>');
+      return;
+    }
+    await watchOrders();
+  } catch (e) {
+    gate(
+      `Could not verify admin access for <strong>${esc(u.email)}</strong>. Check Firestore rules and connection, then try again.<br><small>${esc(e.code || e.message || "Database error")}</small>`,
+      '<button data-rf="1">Try again</button> <button class="sec" data-so="1">Sign out</button>');
     return;
   }
+  if (current?.uid !== u.uid) return;
   show("app"); tab(tabFromHash()); renderDashboard(); initStockInsights(); initBankAccounts(); loadProducts(); watchStaff(); watchClients(); initThemeManager(current).catch(e => { const el=$("themeManager"); if(el)el.textContent="Theme manager could not load: "+e.message; });
   setupCatalogueExports({getProducts:()=>products,idsPrefix:"admin"});
 }
