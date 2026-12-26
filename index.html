@@ -330,6 +330,7 @@ import { collection, getDocs, getDoc, setDoc, deleteDoc, doc, serverTimestamp, o
 import { fold, buildProductIndex, searchProducts, suggestProducts } from "./search.js?v=20261220s";
 import { WHATSAPP } from "./firebase-config.js";
 import { mountSpin } from "./spin.mjs?v=1";
+import { mountModel } from "./model3d.mjs?v=1";
 import { whatsappText, smsText, whatsappUrl, smsUrl } from "./notify.js?v=20261221c";
 
 let P = [], cart = {}, cat = "All", term = "", user = null, paymentAccounts = [];
@@ -604,7 +605,7 @@ const pdpQty = () => Math.max(1, Math.floor(Number($("pdpQty").value)) || 1);
 
 function renderPdp() {
   const p = find(pdpId), im = imgs(p);
-  const thumbs = (im.length > 1 || p.spinUrl) ? `<div class="thumbs">${im.map((s, i) => `<button data-ti="${i}" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${esc(s)}" alt=""></button>`).join("")}${p.spinUrl ? `<button type="button" class="spin-thumb" data-spin="1" aria-label="View 360 degree product view" aria-current="false"><span class="spin-mark" aria-hidden="true">↻</span><small>360°</small></button>` : ""}</div>` : "";
+  const thumbs = (im.length > 1 || p.spinUrl || p.modelUrl) ? `<div class="thumbs">${im.map((s, i) => `<button data-ti="${i}" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${esc(s)}" alt=""></button>`).join("")}${p.spinUrl ? `<button type="button" class="spin-thumb" data-spin="1" aria-label="View 360 degree product view" aria-current="false"><span class="spin-mark" aria-hidden="true">↻</span><small>360°</small></button>` : ""}${p.modelUrl ? `<button type="button" class="spin-thumb" data-model="1" aria-label="View product in 3D" aria-current="false"><span class="spin-mark" aria-hidden="true">◈</span><small>3D</small></button>` : ""}</div>` : "";
   const rows = p.tiers.map((t, i) => {
     const nx = p.tiers[i + 1];
     const off = t.price < p.tiers[0].price ? Math.round((1 - t.price / p.tiers[0].price) * 100) + "% off" : "Standard price";
@@ -613,7 +614,7 @@ function renderPdp() {
   const rel = P.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
   const wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello BULIAMIX CONTECH, I’m interested in " + p.name + ": " + location.href);
   $("pdpC").textContent = p.category || "";
-  $("pdpB").innerHTML = `<div class="gal">${im[0] ? `<div class="main" id="pdpMain" tabindex="0" role="group" aria-label="Product photo. Press Enter to zoom."><img class="bk" src="${esc(im[0])}" alt="" aria-hidden="true"><img class="fg" src="${esc(im[0])}" alt="${esc(p.name)}" draggable="false"><span class="zoom-hint" aria-hidden="true">${HINT}</span></div>` : `<div class="main" id="pdpMain">${esc(p.emoji || "🛒")}</div>`}${p.spinUrl ? `<div class="main spin-stage" id="pdpSpin" hidden aria-label="Interactive 360 degree product view"></div>` : ""}${thumbs}</div>
+  $("pdpB").innerHTML = `<div class="gal">${im[0] ? `<div class="main" id="pdpMain" tabindex="0" role="group" aria-label="Product photo. Press Enter to zoom."><img class="bk" src="${esc(im[0])}" alt="" aria-hidden="true"><img class="fg" src="${esc(im[0])}" alt="${esc(p.name)}" draggable="false"><span class="zoom-hint" aria-hidden="true">${HINT}</span></div>` : `<div class="main" id="pdpMain">${esc(p.emoji || "🛒")}</div>`}${p.spinUrl ? `<div class="main spin-stage" id="pdpSpin" hidden aria-label="Interactive 360 degree product view"></div>` : ""}${p.modelUrl ? `<div class="main spin-stage" id="pdpModel" hidden aria-label="Interactive 3D product view"></div>` : ""}${thumbs}</div>
 <div><h2 id="pdpT">${esc(p.name)}</h2>
 ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
 <table class="pt${isPack(p) ? " packs" : ""}"><thead><tr><th>Quantity</th><th>Price per ${esc(p.unit)}</th><th>Saving</th></tr></thead><tbody>${rows}</tbody></table>
@@ -769,7 +770,7 @@ $("pdpDlg").addEventListener("close", () => {
   pdpPushes = 0;
 });
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-o],[data-ti],[data-spin],[data-pa],[data-pq],[data-qo],[data-sh],[data-vc],[data-pc],[data-cm],[data-cp],[data-cr]");
+  const b = e.target.closest("[data-o],[data-ti],[data-spin],[data-model],[data-pa],[data-pq],[data-qo],[data-sh],[data-vc],[data-pc],[data-cm],[data-cp],[data-cr]");
   if (!b) return;
   const d = b.dataset, p = pdpId && find(pdpId);
   if (d.o) { if (term.trim()) { learn(term, d.o); addRecent(term); } openPdp(d.o); }
@@ -782,17 +783,29 @@ document.addEventListener("click", e => {
   if (d.ti && p) {
     const spinStage = $("pdpSpin");
     if (spinStage) spinStage.hidden = true;
+    if ($("pdpModel")) $("pdpModel").hidden = true;
     $("pdpMain").hidden = false;
     viewer?.setImage(imgs(p)[+d.ti], p.name);
     $("pdpB").querySelectorAll(".thumbs button").forEach(t => t.setAttribute("aria-current", t === b));
   }
   if (d.spin && p && p.spinUrl) {
     const spinStage = $("pdpSpin"), main = $("pdpMain");
+    if ($("pdpModel")) $("pdpModel").hidden = true;
     if (spinStage) {
       main.hidden = true;
       spinStage.hidden = false;
       $("pdpB").querySelectorAll(".thumbs button").forEach(t => t.setAttribute("aria-current", t === b));
       if (!spinStage.dataset.loaded) { spinStage.dataset.loaded = "1"; mountSpin(spinStage, p.spinUrl); }
+    }
+  }
+  if (d.model && p && p.modelUrl) {
+    const stage = $("pdpModel");
+    if (stage) {
+      $("pdpMain").hidden = true;
+      if ($("pdpSpin")) $("pdpSpin").hidden = true;
+      stage.hidden = false;
+      $("pdpB").querySelectorAll(".thumbs button").forEach(t => t.setAttribute("aria-current", t === b));
+      if (!stage.dataset.loaded) { stage.dataset.loaded = "1"; mountModel(stage, p.modelUrl); }
     }
   }
   if (d.pa && p) {
