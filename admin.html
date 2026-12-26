@@ -228,7 +228,7 @@ button{min-height:44px}
 })();
 </script>
 <script type="module">
-import { auth, db, openAuth, onAuthStateChanged, signOut, sendEmailVerification } from "./auth.js";
+import { auth, db, openAuth, onAuthStateChanged, signOut, sendEmailVerification } from "./auth.js?v=db96e157";
 import { collection, getDocs, getDoc, addDoc, setDoc, doc, deleteDoc, updateDoc, orderBy, query, limit, serverTimestamp, writeBatch, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { buildProductIndex, searchProducts, buildOrderIndex, searchOrders, productKeywordIdeas } from "./search.js?v=20261220s";
 import { initInventory, updateOrderStatusWithInventory } from "./admin-inventory.mjs?v=20261222h";
