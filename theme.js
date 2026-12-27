@@ -407,6 +407,11 @@ function startFx(kind, e, intensity) {
   function step(dt, t) {
     const k = kind === "fireworks" ? "confetti" : kind;
     for (const p of parts) {
+      if (p.kx || p.ky) {                                    // shove from a finger or mouse, fading out
+        p.x += p.kx * dt; p.y += p.ky * dt;
+        const slow = Math.pow(0.08, dt); p.kx *= slow; p.ky *= slow;
+        if (Math.abs(p.kx) + Math.abs(p.ky) < 2) p.kx = p.ky = 0;
+      }
       if (k === "stars") continue;
       p.ph += dt * 1.6; p.rot += p.vr * dt;
       p.x += (p.vx + (k === "snow" || k === "petals" || k === "hearts" ? Math.sin(p.ph) * 12 : 0)) * dt; p.y += p.vy * dt;
@@ -419,9 +424,9 @@ function startFx(kind, e, intensity) {
         nextBurst = rnd(2.4, 4.2); const cx = rnd(W * 0.15, W * 0.85), cy = rnd(H * 0.12, H * 0.5), c = pick(e.confetti), n = Math.round(26 * Math.max(0.5, mult));
         bursts.push({ life: 0, max: rnd(1.2, 1.7), s: Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283 + rnd(-.08, .08), v = rnd(70, 150); return { x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: Math.random() < 0.25 ? "#ffffff" : c }; }) });
       }
-      for (const b of bursts) { b.life += dt; for (const s of b.s) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 70 * dt; s.vx *= 0.985; } }
-      bursts = bursts.filter(b => b.life < b.max);
     }
+    for (const b of bursts) { b.life += dt; for (const s of b.s) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 70 * dt; s.vx *= 0.985; } }
+    bursts = bursts.filter(b => b.life < b.max);
   }
   function draw(t) {
     ctx.clearRect(0, 0, W, H);
@@ -464,8 +469,27 @@ function startFx(kind, e, intensity) {
     if (ema > 5 && level < 3) { level++; ema = 0; fill(); }     // the phone is struggling: use fewer pieces
     else if (ema > 9) api.stop();                                // still struggling: switch the effect off
   }
+  // The canvas never blocks the page: we only listen, so buttons and scrolling work as before.
+  function push(x, y, radius, force) {
+    for (const p of parts) {
+      const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy);
+      if (d > radius) continue;
+      const f = (1 - d / radius) * force, a = d ? Math.atan2(dy, dx) : rnd(0, 6.283);
+      p.kx = clamp((p.kx || 0) + Math.cos(a) * f, -420, 420); p.ky = clamp((p.ky || 0) + Math.sin(a) * f, -420, 420);
+    }
+  }
+  function burst(x, y) {
+    if (bursts.length >= 6) return;
+    const c = pick(e.confetti), n = 14;
+    bursts.push({ life: 0, max: 0.8, s: Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283, v = rnd(50, 120); return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: kind === "snow" ? (dark() ? "#ffffff" : "#7d97b8") : c }; }) });
+  }
+  const onDown = ev => { push(ev.clientX, ev.clientY, 130, 380); burst(ev.clientX, ev.clientY); };
+  const onMove = ev => { if (ev.pointerType !== "touch") push(ev.clientX, ev.clientY, 80, 90); };
+  const onTouch = ev => { const t = ev.touches[0]; if (t) push(t.clientX, t.clientY, 90, 110); };
+  const inputs = [["pointerdown", onDown], ["pointermove", onMove], ["touchmove", onTouch]];
+  inputs.forEach(([n, f]) => window.addEventListener(n, f, { passive: true }));
   const api = {
-    stop() { stopped = true; cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); cv.remove(); },
+    stop() { stopped = true; cancelAnimationFrame(raf); inputs.forEach(([n, f]) => window.removeEventListener(n, f)); window.removeEventListener("resize", onResize); cv.remove(); },
     redraw() { if (stopped) return; }
   };
   let rt = 0; const onResize = () => { clearTimeout(rt); rt = setTimeout(size, 150); };
@@ -541,6 +565,26 @@ function eventCss(e) {
   const v = p => `--fest-bg:${p.g2};--fest-gold:${p.y};--fest-main:${p.g};--fest-accent:${p.o}`;
   return `:root[data-fest="${e.id}"][data-mode="light"]{${v(L)}}:root[data-fest="${e.id}"][data-mode="dark"]{${v(D)}}`;
 }
+// Hanging decorations swing when touched; the emblem spins. Both stay still if the device asks for less motion.
+let trimHit = 0;
+function swingTrim(ev) {
+  const tr = document.querySelector(".fx-trim");
+  if (!tr || reduced() || !tr.animate || Date.now() - trimHit < 700) return;
+  const r = tr.getBoundingClientRect();
+  if (ev.clientY < r.top - 8 || ev.clientY > r.bottom + 8) return;
+  trimHit = Date.now();
+  const d = ev.clientX < innerWidth / 2 ? 1 : -1;
+  tr.animate([0, 12, -9, 6, -3, 0].map((x, i) => ({ transform: `translate(${x * d}px, ${[0, 5, 1, 3, 1, 0][i]}px)` })), { duration: 900, easing: "ease-out" });
+}
+if (HAS_DOM) ["pointerdown", "pointermove"].forEach(n => window.addEventListener(n, swingTrim, { passive: true }));
+function spinOnTap(em) {
+  em.style.cursor = "pointer";
+  em.addEventListener("click", ev => {
+    ev.preventDefault(); ev.stopPropagation();               // the emblem sits inside the logo link
+    if (!reduced() && em.animate) em.animate([{ transform: "rotate(0) scale(1)" }, { transform: "rotate(180deg) scale(1.5)" }, { transform: "rotate(360deg) scale(1)" }], { duration: 700, easing: "ease-in-out" });
+  });
+}
+
 export function clearTheme() {
   if (!HAS_DOM) return;
   const el = document.documentElement;
@@ -567,7 +611,7 @@ function apply(id, { force = false } = {}) {
   paintMode();
   const gold = derive(e.colors, "dark").y;
   const brand = document.querySelector(".brand") || document.querySelector("h1");
-  if (brand && e.emblem && e.emblem !== "none") { const em = document.createElement("span"); em.className = "fx-emb"; em.innerHTML = emblemSvg(e.emblem, gold); brand.appendChild(em); }
+  if (brand && e.emblem && e.emblem !== "none") { const em = document.createElement("span"); em.className = "fx-emb"; em.innerHTML = emblemSvg(e.emblem, gold); spinOnTap(em); brand.appendChild(em); }
   if (!full) return;
   if (!fxOn() && !state.preview || reduced()) root.classList.add("fx-still");
   if (settings.decor && e.trim && e.trim !== "none") {
@@ -600,7 +644,7 @@ function apply(id, { force = false } = {}) {
 }
 
 function refresh(raw) {
-  state.settings = normalize(raw);
+  state.settings = normalize(raw); state.published = null;
   const r = resolveTheme(state.settings);
   apply(r.id, { force: true });
   renderSwitch();
@@ -652,8 +696,8 @@ export function initTheme(opts = {}) {
   }
   state.ctl = {
     refresh, getSettings: () => state.settings, getActive: () => state.activeId,
-    preview(id, settings) { state.preview = id; if (settings) state.settings = normalize(settings); apply(id, { force: true }); renderSwitch(); },
-    stopPreview() { state.preview = null; apply(resolveTheme(state.settings).id, { force: true }); renderSwitch(); },
+    preview(id, settings) { if (!state.preview) state.published = state.settings; state.preview = id; if (settings) state.settings = normalize(settings); apply(id, { force: true }); renderSwitch(); },
+    stopPreview() { state.preview = null; if (state.published) { state.settings = state.published; state.published = null; } apply(resolveTheme(state.settings).id, { force: true }); renderSwitch(); },
     setPreviewMode(m) { if (m === "auto") paintMode(); else { document.documentElement.dataset.mode = m; document.documentElement.style.colorScheme = m; } },
     previewing: () => state.preview
   };
