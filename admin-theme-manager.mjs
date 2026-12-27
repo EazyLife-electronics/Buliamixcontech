@@ -1,6 +1,6 @@
 import { auth, db } from "./auth.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { EVENTS, GROUPS, normalize, resolveTheme, describeEvent, fmtRun, controller } from "./theme.js?v=20261227b";
+import { EVENTS, GROUPS, normalize, resolveTheme, describeEvent, fmtRun, controller } from "./theme.js?v=20261227c";
 const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ref=doc(db,"siteSettings","theme"); let settings=normalize(null), user=null;
 function card(e){

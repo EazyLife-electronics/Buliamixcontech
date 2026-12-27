@@ -367,12 +367,16 @@ const emblemSvg = (name, gold) => EMB[name] ? `<svg viewBox='0 0 24 24' aria-hid
 const FX_COUNT = { snow: 1.1, confetti: 0.7, stars: 0.5, hearts: 0.35, balls: 0.16, petals: 0.5, fireworks: 0.2 };
 const HEART = HAS_DOM && typeof Path2D !== "undefined" ? new Path2D("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z") : null;
 
+// What "Subtle / Standard / Lively" means: how many pieces, how fast and how big, and how strongly decorations move.
+const LIVE = { low: { n: 0.5, speed: 0.6, size: 0.8, dur: 1.8, amp: 0.45 }, normal: { n: 1, speed: 1, size: 1, dur: 1, amp: 1 }, high: { n: 2.4, speed: 1.6, size: 1.35, dur: 0.5, amp: 1.8 } };
+
 function startFx(kind, e, intensity) {
   const cv = document.createElement("canvas");
   cv.id = "fx-canvas"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
   const ctx = cv.getContext("2d"); if (!ctx) { cv.remove(); return null; }
   const lowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
-  const mult = { low: 0.55, normal: 1, high: 1.6 }[intensity] * (lowEnd ? 0.5 : 1);
+  const live = LIVE[intensity] || LIVE.normal;
+  const mult = live.n * (lowEnd ? 0.5 : 1);
   const cols = kind === "hearts" ? e.hearts : kind === "stars" ? [e.colors.gold, "#ffffff", mix(e.colors.gold, "#ffffff", 0.5)] : kind === "petals" ? e.confetti : e.confetti;
   const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0];
   let W = 0, H = 0, dpr = 1, parts = [], bursts = [], raf = 0, last = 0, ema = 0, level = 0, stopped = false, nextBurst = 0.8;
@@ -389,7 +393,7 @@ function startFx(kind, e, intensity) {
   };
   const want = () => {
     if (kind === "fireworks") return Math.round(clamp(W * H / 60000 * mult * 0.7 * (1 - level * 0.2), 4, 40));  // confetti rain between bursts
-    return Math.round(clamp((W * H / 26000) * FX_COUNT[kind] * mult * (1 - level * 0.25), 5, 130));
+    return Math.round(clamp(clamp((W * H / 26000) * FX_COUNT[kind], 8, 90) * mult * (1 - level * 0.25), 4, 180));
   };
   function fill() {
     const n = want(); const k = kind === "fireworks" ? "confetti" : kind;
@@ -432,7 +436,7 @@ function startFx(kind, e, intensity) {
     ctx.clearRect(0, 0, W, H);
     const isDark = dark();
     for (const p of parts) {
-      ctx.save(); ctx.translate(p.x, p.y);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.scale(live.size, live.size);
       if (kind === "snow") {
         ctx.globalAlpha = 0.92; ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 6.283); ctx.fill();
         if (!isDark) { ctx.globalAlpha = 0.5; ctx.strokeStyle = "#7d97b8"; ctx.lineWidth = 0.8; ctx.stroke(); }
@@ -464,7 +468,7 @@ function startFx(kind, e, intensity) {
     raf = requestAnimationFrame(frame);
     if (document.hidden || now - last < 30) return;           // at most ~33 frames a second, nothing when the tab is hidden
     const dt = Math.min(0.06, (now - last) / 1000 || 0.03); last = now;
-    const t0 = performance.now(); step(dt, now / 1000); draw(now / 1000); const cost = performance.now() - t0;
+    const t0 = performance.now(); step(dt * live.speed, now / 1000); draw(now / 1000); const cost = performance.now() - t0;
     ema = ema ? ema * 0.9 + cost * 0.1 : cost;
     if (ema > 5 && level < 3) { level++; ema = 0; fill(); }     // the phone is struggling: use fewer pieces
     else if (ema > 9) api.stop();                                // still struggling: switch the effect off
@@ -525,16 +529,26 @@ const UI_CSS = `
 #fest-banner button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;border-radius:8px}
 #fest-banner button:focus-visible{outline:2px solid var(--y,#f9a61a)}
 @media(max-width:560px){#fest-banner span{display:block;margin:0}}
-.fx-trim{position:absolute;left:-14px;right:-14px;top:100%;height:34px;z-index:1;pointer-events:none;overflow:hidden;animation:fxsway 7s ease-in-out infinite alternate}
+.fx-trim{position:absolute;left:-14px;right:-14px;top:100%;height:34px;z-index:1;pointer-events:none;overflow:hidden;animation:fxsway calc(5s * var(--live-dur,1)) ease-in-out infinite alternate}
 .fx-trim i{position:absolute;inset:0;background-repeat:repeat-x;background-position:0 0}
-.fx-trim i.b{animation:fxtwk 2.4s ease-in-out infinite alternate}
+.fx-trim i.b{animation:fxtwk calc(1.8s * var(--live-dur,1)) ease-in-out infinite alternate}
 .fx-trim.fixed{position:fixed;top:0;left:0;right:0;z-index:7}
-@keyframes fxsway{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes fxsway{from{transform:translateX(calc(-7px * var(--live-amp,1)))}to{transform:translateX(calc(7px * var(--live-amp,1)))}}
 @keyframes fxtwk{from{opacity:0}to{opacity:1}}
 .fx-still .fx-trim,.fx-still .fx-trim i.b{animation:none}
 .fx-still .fx-trim i.b{opacity:0}
 .fx-emb{display:inline-flex;width:22px;height:22px;margin-left:4px;vertical-align:middle;flex:none}
-.fx-emb svg{width:100%;height:100%}
+.fx-emb svg{width:100%;height:100%;overflow:visible;transform-origin:50% 90%;animation:emb-sway calc(2.4s * var(--live-dur,1)) ease-in-out infinite}
+.fx-emb[data-emb="burst"] svg,.fx-emb[data-emb="heart"] svg{transform-origin:center;animation-name:emb-beat}
+.fx-emb[data-emb="star"] svg,.fx-emb[data-emb="cross"] svg,.fx-emb[data-emb="crescent"] svg{transform-origin:center;animation-name:emb-glow}
+.fx-emb[data-emb="ball"] svg{animation-name:emb-bounce}
+.fx-emb[data-emb="flag"] svg{transform-origin:left center;animation-name:emb-wave}
+@keyframes emb-sway{0%,100%{transform:rotate(calc(-12deg * var(--live-amp,1)))}50%{transform:rotate(calc(12deg * var(--live-amp,1)))}}
+@keyframes emb-beat{0%,100%{transform:scale(1)}50%{transform:scale(calc(1 + .22 * var(--live-amp,1)))}}
+@keyframes emb-glow{0%,100%{transform:rotate(0) scale(1);filter:drop-shadow(0 0 0 var(--fest-gold))}50%{transform:rotate(calc(14deg * var(--live-amp,1))) scale(calc(1 + .12 * var(--live-amp,1)));filter:drop-shadow(0 0 calc(5px * var(--live-amp,1)) var(--fest-gold))}}
+@keyframes emb-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-7px * var(--live-amp,1)))}}
+@keyframes emb-wave{0%,100%{transform:skewY(calc(-9deg * var(--live-amp,1)))}50%{transform:skewY(calc(9deg * var(--live-amp,1)))}}
+.fx-still .fx-emb svg{animation:none}
 #fx-canvas{position:fixed;left:0;top:0;z-index:6;pointer-events:none}
 :root[data-fest] .sweep{background:linear-gradient(90deg,var(--fest-gold),var(--fest-main),var(--fest-accent))}
 @media print{#fest-banner,.fx-trim,#fx-canvas,.fx-emb{display:none!important}}
@@ -551,7 +565,7 @@ const UI_CSS = `
 .mx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;margin:0}
 .mx-row input{width:20px;height:20px;margin:0;accent-color:var(--g,#1b6b21)}
 .mx-note{margin:6px 0 0;font-size:13px;color:var(--mut,#526A65)}
-@media (prefers-reduced-motion:reduce){.fx-trim,.fx-trim i.b{animation:none}.fx-trim i.b{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx-emb svg{animation:none!important}.fx-trim,.fx-trim i.b{animation:none}.fx-trim i.b{opacity:0}}
 `;
 function ensureUiCss() {
   if (document.getElementById("fest-ui")) return;
@@ -607,13 +621,15 @@ function apply(id, { force = false } = {}) {
   ensureUiCss();
   const st = document.createElement("style"); st.id = "fest-vars"; st.textContent = eventCss(e); document.head.appendChild(st);
   root.dataset.fest = id; state.activeId = id;
+  const live = LIVE[settings.intensity] || LIVE.normal;
+  root.style.setProperty("--live-dur", live.dur); root.style.setProperty("--live-amp", live.amp);
   if (!state.preview) ls.set(KEY.css, JSON.stringify({ day: new Date().toLocaleDateString("en-CA", { timeZone: WAT }), id, css: st.textContent }));
   paintMode();
   const gold = derive(e.colors, "dark").y;
   const brand = document.querySelector(".brand") || document.querySelector("h1");
-  if (brand && e.emblem && e.emblem !== "none") { const em = document.createElement("span"); em.className = "fx-emb"; em.innerHTML = emblemSvg(e.emblem, gold); spinOnTap(em); brand.appendChild(em); }
+  if (brand && e.emblem && e.emblem !== "none") { const em = document.createElement("span"); em.className = "fx-emb"; em.dataset.emb = e.emblem; em.innerHTML = emblemSvg(e.emblem, gold); spinOnTap(em); brand.appendChild(em); }
   if (!full) return;
-  if (!fxOn() && !state.preview || reduced()) root.classList.add("fx-still");
+  if (!settings.effects || !fxOn() && !state.preview || reduced()) root.classList.add("fx-still");
   if (settings.decor && e.trim && e.trim !== "none") {
     const L = trimLayers(e, gold);
     if (L) {

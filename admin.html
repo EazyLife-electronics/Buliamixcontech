@@ -249,7 +249,7 @@ import { initStockInsights } from "./admin-stock-insights.mjs?v=20261221a";
 import { confirmDialog, alertDialog, formDialog, previewDialog } from "./ui.js?v=20261221a";
 import { whatsappText, smsText, whatsappUrl, smsUrl } from "./notify.js?v=20261221c";
 import { setupCatalogueExports } from "./catalogue-export.mjs?v=20261221c";
-import { initThemeManager } from "./admin-theme-manager.mjs?v=20261227b";
+import { initThemeManager } from "./admin-theme-manager.mjs?v=20261227c";
 import { makeSpin } from "./spin.mjs?v=1";
 import { mountModel } from "./model3d.mjs?v=1";
 import { initFinance } from "./admin-finance.mjs?v=20261222j";
@@ -1673,6 +1673,6 @@ $("ol").addEventListener("click", e => {
 });
 $("ol").addEventListener("focusout", () => { if (ordersDirty) { ordersDirty = false; setTimeout(renderOrders, 0); } });
 </script>
-<script type="module" src="./theme-runtime.mjs?v=20261227b"></script>
+<script type="module" src="./theme-runtime.mjs?v=20261227c"></script>
 </body>
 </html>
