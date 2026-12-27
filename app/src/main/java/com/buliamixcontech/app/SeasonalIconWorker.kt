@@ -60,18 +60,12 @@ class SeasonalIconWorker(context: Context, params: WorkerParameters) :
             }
             val saved = prefs.getString(KEY_SETTINGS, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
             val settings = fresh ?: saved
-            val webEvent = prefs.getString(KEY_WEB_EVENT, "").orEmpty()
-
             val eventId: String?
             val source: String
             when {
                 settings != null -> {
                     eventId = ThemeCalendar.resolve(settings)
                     source = if (fresh != null) "server" else "saved settings"
-                }
-                webEvent.isNotEmpty() -> {
-                    eventId = webEvent
-                    source = "the website"
                 }
                 else -> {
                     IconStatus.save(ctx, "No theme data yet: $problem", announce)
@@ -163,18 +157,15 @@ object SeasonalIconSync {
         WorkManager.getInstance(context).enqueueUniqueWork("buliamix_seasonal_icon_midnight", ExistingWorkPolicy.KEEP, request)
     }
 
-    /** The website is open and says which festival it is showing. */
+    /**
+     * A website report can come from stale local theme cache during page startup.
+     * Never switch the launcher icon from that report; use it only to trigger
+     * a fresh read of the authoritative Firestore theme settings.
+     */
     fun onWebReport(context: Context, eventId: String) {
-        val prefs = context.getSharedPreferences(SeasonalIconWorker.PREFS, Context.MODE_PRIVATE)
-        if (eventId.isNotEmpty()) {
-            prefs.edit().putString(SeasonalIconWorker.KEY_WEB_EVENT, eventId).apply()
-            val alias = ThemeCalendar.aliasFor(eventId)
-            val ok = LauncherIcon.apply(context, alias)
-            IconStatus.save(context, if (ok) "Icon $alias (from the open website)." else "Could not switch to $alias.", false)
-        } else {
-            prefs.edit().remove(SeasonalIconWorker.KEY_WEB_EVENT).apply()
-        }
-        runNow(context, announce = false)       // also refreshes the saved server settings
+        context.getSharedPreferences(SeasonalIconWorker.PREFS, Context.MODE_PRIVATE)
+            .edit().remove(SeasonalIconWorker.KEY_WEB_EVENT).apply()
+        runNow(context, announce = false)
     }
 
     /** Debug app only: shows the result of the last check when the app opens. */
