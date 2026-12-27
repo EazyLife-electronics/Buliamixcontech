@@ -140,6 +140,7 @@ button{min-height:44px}
 <label for="spinUrl">360° file link (clear this to remove the view)</label><input id="spinUrl" type="url">
 <label for="modelFile">3D model (optional): upload a .glb file of the product (max 25 MB)</label>
 <input id="modelFile" type="file" accept=".glb,model/gltf-binary">
+<div style="margin:6px 0"><button type="button" class="sec" id="uploadModel">Upload 3D model</button></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><button type="button" class="sec" id="browseModels">Choose 3D model from library</button><button type="button" class="sec" id="previewModel">Preview 3D model</button></div>
 <select id="modelLibrary" hidden></select>
 <div class="mut" id="modelStatus" role="status"></div>
@@ -1279,6 +1280,15 @@ $("modelFile").onchange = async () => {
     $("modelStatus").textContent = error?.message || "3D model upload failed.";
   }
 };
+// Upload button for adding and editing, and a record of the running upload so Save can wait for it
+let modelBusy = null;
+const sendModel = $("modelFile").onchange;
+$("modelFile").onchange = () => {
+  if (!$("modelFile").files.length) return;
+  $("uploadModel").disabled = true;
+  modelBusy = sendModel().finally(() => { modelBusy = null; $("uploadModel").disabled = false; });
+};
+$("uploadModel").onclick = () => { if ($("modelFile").files.length) $("modelFile").onchange(); else $("modelFile").click(); };
 $("browseModels").onclick = async () => {
   try {
     $("modelStatus").textContent = "Loading 3D model library…";
@@ -1337,6 +1347,7 @@ if (productForm) productForm.onsubmit = async e => {
   if (tr.warn.length && !(await confirmDialog({ title: "Check these prices", text: tr.warn.join("\n"), ok: "Save anyway" }))) return;
   saving = true; $("fs").disabled = true; $("fs").textContent = "Saving…"; $("ferr").textContent = "";
   try {
+    if (modelBusy) { $("ferr").textContent = "Finishing the 3D upload…"; await modelBusy; $("ferr").textContent = ""; }
     if ($("spinVideos").files.length) { $("ferr").textContent = "Upload the selected 360° videos first, then save the product."; return; }
     if (selectedPhotoFiles.length) {          // photos picked but not uploaded yet: upload them now, so they are never lost
       $("ferr").textContent = "Uploading photos…";
