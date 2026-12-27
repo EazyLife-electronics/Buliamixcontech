@@ -87,7 +87,7 @@ class SeasonalIconWorker(context: Context, params: WorkerParameters) :
 
     private fun downloadSettings(): JSONObject {
         val url = URL(
-            "https://firestore.googleapis.com/v1/projects/smart-homes-buliamix/databases/(default)/documents/siteSettings/theme" +
+            "https://firestore.googleapis.com/v1/projects/smart-homes-buliamix/databases/default/documents/siteSettings/theme" +
                 "?key=AIzaSyDg3BtX-5K7MH4yv10oDbsmZIZZUXxKab4"
         )
         val connection = (url.openConnection() as HttpURLConnection).apply {
@@ -98,8 +98,6 @@ class SeasonalIconWorker(context: Context, params: WorkerParameters) :
         }
         try {
             val code = connection.responseCode
-            // No settings document yet means the admin has never saved the theme page: the website then uses its defaults.
-            if (code == 404) return JSONObject()
             if (code !in 200..299) {
                 val detail = runCatching { connection.errorStream?.bufferedReader()?.use { it.readText() } }
                     .getOrNull().orEmpty().replace(Regex("\\s+"), " ").take(160)
