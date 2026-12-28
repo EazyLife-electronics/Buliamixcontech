@@ -107,19 +107,19 @@ button{min-height:44px}
 <button id="addNew" type="button" style="margin-top:14px">+ Add a product</button>
 <h2 id="ft" hidden>Add a product</h2>
 <form class="card" id="f" hidden>
-<label for="nm">Name</label><input id="nm" required placeholder="Rice, 50kg bag">
+<label for="nm">Name</label><input id="nm" required placeholder="Dell Latitude 5420 laptop">
 <div class="two">
-<div><label for="ct">Category</label><input id="ct" required placeholder="Grains"></div>
-<div><label for="un">Unit (singular, e.g. bag)</label><input id="un" required placeholder="bag"></div>
+<div><label for="ct">Category</label><input id="ct" required placeholder="Laptops &amp; Computers"></div>
+<div><label for="un">Unit (e.g. unit, piece, pair)</label><input id="un" required placeholder="unit"></div>
 </div>
 <label>Price breaks: the price per unit when a customer buys at least this quantity</label>
 <div id="tierRows"></div>
 <button type="button" class="sec" id="addTier" style="margin-bottom:6px">+ Add price break</button>
 <div class="err" id="tierWarn" role="status"></div>
 <label for="de">Description (shown on the product page)</label>
-<textarea id="de" rows="4" maxlength="1500" placeholder="Parboiled long-grain rice, 50kg bag. Clean and stone-free. Good for shops and restaurants."></textarea>
+<textarea id="de" rows="4" maxlength="1500" placeholder="Business-class laptop with Intel Core i5, 16GB RAM and 512GB SSD. Include condition, specifications and warranty details."></textarea>
 <label for="sk">Search keywords and alternative names (comma-separated)</label>
-<input id="sk" placeholder="e.g. soda, fizzy drink, coke, carbonated drink">
+<input id="sk" placeholder="e.g. Dell, Latitude, Core i5, 16GB RAM, 512GB SSD">
 <div class="mut" style="margin:-4px 0 6px">Add words customers may search for even when they are not in the product name.</div>
 <button type="button" class="sec" id="skSuggest" style="margin-bottom:6px">Suggest keywords</button><div id="skIdeas" class="mut" style="margin-bottom:10px"></div>
 <label for="photoFiles">Upload product photos from your phone or computer (up to 6 total)</label>
@@ -146,7 +146,7 @@ button{min-height:44px}
 <div class="mut" id="modelStatus" role="status"></div>
 <div id="modelPreview" hidden style="height:340px;margin-bottom:8px"></div>
 <label for="modelUrl">3D model link (clear this to remove the view)</label><input id="modelUrl" type="url">
-<label for="em2">Emoji (shown when there is no photo)</label><input id="em2" placeholder="🌾">
+<label for="em2">Emoji (shown when there is no photo)</label><input id="em2" placeholder="💻">
 <label><input id="pk" type="checkbox" style="width:auto;margin-right:6px">Price by packs (each full pack gets its own price)</label>
 <div class="mut" id="packPreview" style="margin:-2px 0 10px"></div>
 <label><input id="st" type="checkbox" checked style="width:auto;margin-right:6px">In stock</label>
@@ -177,14 +177,14 @@ button{min-height:44px}
 </section>
 <h2>Your products</h2>
 <label for="productManagerSearch">Search products by name, category, brand or keyword</label>
-<input id="productManagerSearch" type="search" placeholder="Try: soda, indomi, rice under 50000, out of stock…">
+<input id="productManagerSearch" type="search" placeholder="Try: Dell Latitude, 16GB RAM, SSD, charger, out of stock…">
 <div id="productManagerCount" class="mut" aria-live="polite"></div>
 <div id="pl"></div>
 </div>
 
 <div id="cv" hidden><h2>Customers</h2>
 <label for="clientSearch">Search customers</label>
-<input id="clientSearch" type="search" placeholder="Name, shop, phone, address, salesman…">
+<input id="clientSearch" type="search" placeholder="Name, business, phone, address, sales associate…">
 <label for="clientSalesman">Salesman</label>
 <select id="clientSalesman"><option value="">All salesmen</option></select>
 <div id="clientChips"></div><div id="clientCount" class="mut" aria-live="polite"></div><div id="clientList"></div></div>
@@ -428,7 +428,7 @@ function clearBulkPreview() {
 $("bulkTemplate").onclick = async () => {
   try {
     const XLSX = await getXlsx();
-    const example = {id:"",name:"Example Soft Drink",category:"Beverages",unit:"carton",emoji:"🥤",description:"Optional product description",search_terms:"soda, soft drink, fizzy drink",in_stock:"TRUE",pricing_mode:"tier",tiers_json:'[{"min":1,"price":12000}]',images_json:"[]"};
+    const example = {id:"",name:"Example Business Laptop",category:"Laptops & Computers",unit:"unit",emoji:"💻",description:"Business laptop · Intel Core i5 · 16GB RAM · 512GB SSD. Replace this example with your actual product details.",search_terms:"Dell, Latitude, Core i5, 16GB RAM, 512GB SSD",in_stock:"TRUE",pricing_mode:"tier",tiers_json:'[{"min":1,"price":250000}]',images_json:"[]"};
     bulkWorkbook(XLSX,[example],"buliamix-products-template.xlsx");
     $("bulkStatus").textContent = "Template downloaded. Replace the example row with your products.";
   } catch (e) { $("bulkStatus").textContent = "Could not prepare the Excel template. Check your connection and try again."; }
