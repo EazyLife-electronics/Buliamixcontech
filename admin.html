@@ -1256,7 +1256,7 @@ renderTiers([]);
 let saving = false;
 async function imageKitUpload(file, folder, fallbackName) {
   const idToken = await auth.currentUser.getIdToken();
-  const res = await fetch(IMAGEKIT_AUTH_URL, { method: "POST", headers: { Authorization: "Bearer " + idToken } });
+  const res = await fetch(IMAGEKIT_AUTH_URL + "?nonce=" + encodeURIComponent(crypto.randomUUID()), { method: "POST", cache: "no-store", headers: { Authorization: "Bearer " + idToken, "Cache-Control": "no-cache" } });
   const a = await res.json(); if (!res.ok) throw new Error(a.error || "Could not authorise media upload.");
   const body = new FormData();
   Object.entries({ fileName: (file.name || fallbackName).replace(/[^a-zA-Z0-9._-]/g, "_"), publicKey: a.publicKey, token: a.token, expire: a.expire, signature: a.signature, folder, useUniqueFileName: "true" }).forEach(([k, v]) => body.append(k, v));
