@@ -1,7 +1,7 @@
 // Buliamix Contech Firebase configuration.
 // Dedicated Firebase project: smart-homes-buliamix.
 // Keep this project's app data, Authentication users, Firestore rules and collections
-// separate from ÀtẹMart and EazyLife. Firebase web config values identify the project;
+// dedicated to Buliamix Contech. Firebase web config values identify the project;
 // enforce access through Firebase Authentication and Firestore Security Rules.
 const liveConfig = {
   apiKey: "AIzaSyDg3BtX-5K7MH4yv10oDbsmZIZZUXxKab4",
