@@ -4,14 +4,14 @@
  * No server, no paid service, no AI call: everything runs in the browser, instantly, offline.
  *
  * What it understands
- *  - Yoruba accents and punctuation:  "Ọbẹ", "Coca-Cola", "7 UP"  ->  plain comparable text
- *  - Sizes written differently:       "50 kilos", "50KG", "50 kg"  ->  50kg ;  "2 litres", "2L"  ->  2l
- *  - Plurals and endings:             "noodles", "tomatoes", "biscuits"
- *  - Typing mistakes:                 "riice", "indomi", "bornvita", "sunlite", "kokacola"
- *  - Several words in any order:      "oil groundnut 5l"
- *  - Local and brand vocabulary:      "mineral", "ewa", "eba", "omo", "peak", "maggi" ... (GROUPS below)
- *  - Words the shop owner adds per product (searchTerms)
- *  - Shopper intent:                  "rice under 80000", "cheapest sugar", "milk in stock", "noodles -indomie"
+ *  - Yoruba accents and punctuation: product names and local search terms -> plain comparable text
+ *  - Technical specifications: 16 GB RAM, 16GB, SSD sizes and model numbers
+ *  - Plurals and endings: laptops, chargers, batteries and accessories
+ *  - Typing mistakes: common misspellings of technology brands and product names
+ *  - Several words in any order: "Dell Latitude 16GB"
+ *  - Technology vocabulary: laptop, notebook, SSD, RAM, charger, screen, repair ... (GROUPS below)
+ *  - Words the business adds per product (searchTerms)
+ *  - Shopper intent: "Dell laptop under 300000", "cheapest SSD", "charger in stock"
  *  - Rare words matter more than common ones (IDF), names matter more than descriptions
  *  - As-you-type suggestions, "showing results for ...", and keyword ideas for the admin
  *  - Orders (admin): by name, phone (any format), tracking code, item, amount, status, "today"
