@@ -49,7 +49,7 @@ export function stem(w) {
   return w;
 }
 
-// Rough "how does it sound" key, so spelling variants collide: indomie/indomi, bournvita/bornvita, sunlight/sunlite.
+// Rough "how does it sound" key, so common spelling variants can still match.
 export function sound(w) {
   if (w.length < 4 || hasDigit(w)) return "";
   let s = w.replace(/ph/g, "f").replace(/ck/g, "k").replace(/ight/g, "it").replace(/gh/g, "g")
@@ -89,56 +89,49 @@ const closeEnough = (a, b) => {                 // typo test for two plain words
 };
 
 /* ------------------------------------------------------------------ shop vocabulary */
-// Words that mean "the same kind of thing". Searching any member also finds the others (at a lower rank
-// than an exact match). Brand names are included on purpose: people search "omo" meaning washing powder.
-// Edit freely: it is just a list.
+// Technology product, accessory and repair vocabulary. Searching one term can find related terms
+// at a lower rank than an exact match. Keep brand names only where they identify a product family.
 export const GROUPS = [
-  ["soft drinks", "soda", "mineral", "fizzy drinks", "carbonated drinks", "coke", "coca cola", "cola", "fanta", "sprite", "pepsi", "mirinda", "7up", "7 up", "schweppes", "limca"],
-  ["bottled water", "table water", "pure water", "drinking water", "sachet water", "water"],
-  ["energy drinks", "power drink", "red bull", "fearless", "monster", "lucozade", "predator", "power horse"],
-  ["malt drinks", "malt", "maltina", "malta guinness", "amstel malta", "supermalt"],
-  ["juice", "fruit juice", "chivita", "five alive", "hollandia", "ribena"],
-  ["washing powder", "laundry detergent", "detergent", "laundry soap", "omo", "ariel", "sunlight", "so klin", "klin", "elephant", "bonus"],
-  ["dishwashing liquid", "dish soap", "dish wash", "morning fresh", "mama lemon"],
-  ["toilet soap", "bath soap", "bar soap", "body soap", "soap", "lux", "dettol soap", "premier", "camay", "dove", "imperial leather", "black soap", "dudu osun", "safeguard"],
-  ["toothpaste", "tooth paste", "colgate", "close up", "oral b", "aquafresh", "sensodyne", "pepsodent"],
-  ["body cream", "body lotion", "lotion", "cream", "vaseline", "petroleum jelly", "nivea"],
-  ["tissue", "toilet roll", "toilet paper", "tissue paper", "toilet tissue", "paper towel", "kitchen towel"],
-  ["sanitary pad", "pad", "always", "molped", "sanitary towel"],
-  ["diapers", "diaper", "nappies", "nappy", "pampers", "molfix", "huggies", "baby diapers"],
-  ["bleach", "hypo", "jik", "parazone", "hypochlorite"],
-  ["antiseptic", "dettol", "izal", "disinfectant"],
-  ["insecticide", "mosquito spray", "mosquito coil", "raid", "baygon", "mortein", "hit"],
-  ["cooking oil", "vegetable oil", "kings oil", "power oil", "mamador", "soya oil", "sunflower oil", "groundnut oil"],
-  ["palm oil", "red oil"],
-  ["tomato paste", "tomato puree", "tin tomato", "gino", "tasty tom"],
-  ["milk", "powdered milk", "milk powder", "evaporated milk", "condensed milk", "peak", "dano", "three crowns", "cowbell", "carnation", "loya"],
-  ["instant noodles", "noodles", "indomie", "minimie"],
-  ["pasta", "spaghetti", "macaroni", "vermicelli"],
-  ["semovita", "semo", "semolina"],
-  ["yam flour", "elubo", "amala", "poundo", "pounded yam"],
-  ["flour", "wheat flour", "baking flour", "all purpose flour"],
-  ["rice", "parboiled rice", "basmati rice", "ofada rice", "long grain rice", "foreign rice", "local rice", "mama gold", "caprice"],
-  ["beans", "ewa", "honey beans", "oloyin", "brown beans", "white beans"],
-  ["garri", "gari", "ijebu garri", "yellow garri", "white garri", "cassava flakes", "eba"],
-  ["sugar", "cube sugar", "brown sugar", "granulated sugar"],
-  ["salt", "table salt", "iodised salt", "iodized salt"],
-  ["seasoning", "seasoning cubes", "stock cube", "bouillon", "maggi", "knorr", "royco", "onga", "jago", "ajinomoto"],
-  ["tea", "tea bag", "lipton", "top tea", "green tea"],
-  ["coffee", "instant coffee", "nescafe"],
-  ["chocolate drink", "cocoa drink", "milo", "bournvita", "ovaltine", "cocoa", "beverage"],
-  ["cereal", "corn flakes", "cornflakes", "golden morn", "oats", "quaker oats", "weetabix"],
-  ["custard", "ogi", "pap", "akamu"],
-  ["biscuits", "cookies", "crackers", "digestive", "cabin", "mcvities", "oreo"],
-  ["snacks", "chips", "crisps", "plantain chips", "popcorn", "chin chin"],
-  ["margarine", "butter", "blue band", "blueband", "simas", "spread"],
-  ["sardine", "tin fish", "canned fish", "titus", "geisha", "mackerel", "tuna"],
-  ["stockfish", "stock fish", "okporoko", "panla", "dried fish"],
-  ["crayfish", "cray fish"],
-  ["eggs", "egg", "egg crate", "crate of eggs"],
-  ["carton", "ctn", "case"],
-  ["bag", "sack"],
-  ["dozen", "doz"]
+  ["laptop", "laptops", "notebook", "notebook computer", "portable computer", "pc laptop"],
+  ["desktop computer", "desktop pc", "tower computer", "all in one pc", "workstation"],
+  ["macbook", "mac book", "apple laptop", "macbook air", "macbook pro"],
+  ["hp laptop", "hewlett packard", "dell laptop", "lenovo laptop", "thinkpad", "ideapad", "asus laptop", "acer laptop", "microsoft surface"],
+  ["smartphone", "smart phone", "mobile phone", "cell phone", "android phone", "iphone", "feature phone"],
+  ["tablet", "ipad", "android tablet", "samsung tab"],
+  ["laptop charger", "computer charger", "power adapter", "ac adapter", "charging adapter", "charger"],
+  ["laptop battery", "computer battery", "replacement battery", "battery"],
+  ["laptop keyboard", "computer keyboard", "replacement keyboard", "keyboard"],
+  ["mouse", "wireless mouse", "bluetooth mouse", "computer mouse"],
+  ["laptop screen", "laptop display", "lcd screen", "led screen", "replacement screen", "display panel", "monitor"],
+  ["solid state drive", "ssd", "nvme", "m2 drive"],
+  ["hard disk drive", "hard drive", "hdd", "external hard drive"],
+  ["ram", "memory", "laptop memory", "ddr4", "ddr5"],
+  ["graphics card", "gpu", "video card"],
+  ["webcam", "computer camera", "usb camera"],
+  ["headphones", "headset", "earphones", "earbuds", "airpods"],
+  ["speaker", "bluetooth speaker", "computer speakers"],
+  ["usb cable", "charging cable", "type c cable", "usb c", "lightning cable", "hdmi cable", "ethernet cable"],
+  ["usb hub", "type c hub", "docking station", "dock"],
+  ["power bank", "portable charger"],
+  ["router", "wifi router", "wireless router", "modem", "mifi"],
+  ["printer", "laser printer", "inkjet printer", "all in one printer"],
+  ["laptop bag", "computer bag", "laptop sleeve", "laptop case", "computer case"],
+  ["laptop repair", "computer repair", "pc repair", "laptop servicing", "computer servicing", "technical support"],
+  ["screen replacement", "display replacement", "screen repair", "broken screen"],
+  ["keyboard replacement", "keyboard repair"],
+  ["battery replacement", "battery repair"],
+  ["charging port repair", "dc jack repair", "power jack repair", "charging problem"],
+  ["software installation", "operating system installation", "windows installation", "os installation"],
+  ["data recovery", "file recovery", "backup and recovery"],
+  ["virus removal", "malware removal", "computer virus", "system cleanup"],
+  ["ram upgrade", "memory upgrade", "ssd upgrade", "storage upgrade", "laptop upgrade"],
+  ["diagnostics", "diagnostic check", "fault diagnosis", "troubleshooting"],
+  ["phone repair", "smartphone repair", "mobile phone repair"],
+  ["screen protector", "tempered glass", "phone protector"],
+  ["phone case", "mobile case", "phone cover"],
+  ["sim card", "memory card", "micro sd", "sd card"],
+  ["power supply", "desktop psu", "computer power supply"],
+  ["computer accessories", "laptop accessories", "pc accessories", "electronics accessories"]
 ];
 
 const SYN = new Map();     // phrase key (stemmed, or squashed) -> [group index]
