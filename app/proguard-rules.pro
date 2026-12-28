@@ -1,1 +1,1 @@
-# ÀtẹMart WebView wrapper currently requires no custom ProGuard rules.
+# Buliamix Contech WebView wrapper currently requires no custom ProGuard rules.
