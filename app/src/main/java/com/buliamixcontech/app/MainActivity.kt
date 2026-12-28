@@ -59,8 +59,20 @@ class MainActivity : ComponentActivity() {
         if (callback != null) {
             val data = result.data
             val uris = if (result.resultCode == RESULT_OK && data != null) {
-                WebChromeClient.FileChooserParams.parseResult(result.resultCode, data)
+                // Some Android document providers return multiple selections in ClipData
+                // without setting Intent.data. Parse both forms explicitly so WebView
+                // receives the selected files when the picker closes.
+                val selected = LinkedHashSet<Uri>()
+                data.clipData?.let { clip ->
+                    for (index in 0 until clip.itemCount) {
+                        clip.getItemAt(index).uri?.let { selected.add(it) }
+                    }
+                }
+                data.data?.let { selected.add(it) }
+                if (selected.isNotEmpty()) selected.toTypedArray()
+                else WebChromeClient.FileChooserParams.parseResult(result.resultCode, data)
             } else null
+            Log.d("BuliamixFilePicker", "Picker result=\u0024{result.resultCode}, selected=\u0024{uris?.size ?: 0}, hasData=\u0024{data != null}, hasClipData=\u0024{data?.clipData != null}")
             callback.onReceiveValue(uris)
         }
     }
